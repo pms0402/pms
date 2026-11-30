@@ -4,6 +4,12 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      skip_tests:
+        description: 'Skip test suites and post-deployment checks for this manual release'
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -30,6 +36,7 @@ jobs:
         run: npm ci --no-audit --no-fund
 
       - name: Test balance rules
+        if: ${{ !inputs.skip_tests }}
         run: npm test
 
       - name: Build static game
@@ -38,16 +45,22 @@ jobs:
       - name: Build self-contained HTML
         run: npm run build:standalone -- dist/VOIDRUN.html
 
+      - name: Test ELDERMERE
+        if: ${{ !inputs.skip_tests }}
+        run: npm --prefix eldermere test
+
       - name: Build ELDERMERE game website
         run: |
-          npm --prefix eldermere test
           npm --prefix eldermere run build:website
           mkdir -p dist/eldermere
           cp -R eldermere/dist/. dist/eldermere/
 
+      - name: Test Echoes of the Seventh Bell
+        if: ${{ !inputs.skip_tests }}
+        run: npm --prefix seventh-bell test
+
       - name: Build Echoes of the Seventh Bell
         run: |
-          npm --prefix seventh-bell test
           npm --prefix seventh-bell run build
           mkdir -p dist/seventh-bell
           cp -R seventh-bell/dist/. dist/seventh-bell/
@@ -81,6 +94,7 @@ jobs:
   verify:
     name: Check public game
     needs: deploy
+    if: ${{ !inputs.skip_tests }}
     runs-on: ubuntu-latest
     permissions:
       contents: read

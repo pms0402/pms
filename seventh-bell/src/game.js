@@ -45,7 +45,7 @@ export class Game{
  const replay=!!this.trainingReturn;if(replay){const original=this.trainingReturn;this.trainingReturn=null;Object.assign(this,original);}else{const hp=this.p.hp,focus=this.p.stamina;if(!skip)this.profile.flasks=POTION.capacity;this.profile.tutorial=newTutorial(true);this.profile.position={x:190,y:302};this.profile.hp=hp;this.world=createWorld();this.resetPlayer(this.profile.position);this.p.stamina=focus;this.bossActive=false;this.effects=[];this.projectiles=[];this.zone='';this.restoreEnemies();this.selectBoss();this.save();}this.bladeEchoes=[];if(!replay)this.abilityWaves=[];this.paused=false;this.event('tutorialExit',{replay,skipped:skip});return true;}
 
  start(){this.profile.started=true;this.paused=false;this.save();}
- tell(text){this.event('notice',{text});}sound(name){this.event('sound',{name});}
+ tell(text){this.event('notice',{text});}sound(name,details={}){this.event('sound',{name,...details});}
  // Existing bindings stay intact. Direction and dash/parry state select the
  // technique; all attacks still pay once and use the visible steel segment.
  canRecover(){const a=this.p.action;return !a||a.kind==='charge'||a.kind==='dash'||a.kind==='plunge'&&a.landed||!!a.spec&&a.kind!=='heal'&&a.t>=a.spec.end;}

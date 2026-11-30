@@ -1,3 +1,5 @@
+import {BOSS_INKS,inks} from './boss-pixels.js';
+import {detailedCharge,detailedSteel,detailedField,detailedWake,detailedRing,detailedTether} from './boss-spectacle.js';
 import {sprite,paintSprite,drawBoss} from './art.js';
 import {registeredWeaponTip} from './boss-strikes.js';
 import {fieldActive} from './combat-fields.js';
@@ -7,9 +9,8 @@ import {MINIBOSSES} from './miniboss-data.js';
 import {attackSeconds,BOSS_ATTACK_RATE} from './boss-tempo.js';
 
 const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));
-const PALETTES={edran:['#d5d9c4','#a69064','#4b5b64'],marie:['#d5f5df','#80c6c1','#385b70'],brag:['#fff0b1','#e98a4e','#7c3c36'],leonel:['#f0dbf6','#b79bcf','#5f4d7d'],arkein:['#fff0bd','#ddbd75','#82704e'],neris:['#e5eee1','#83c5c8','#496477'],carillon:['#fff1c6','#a9d1c5','#766583']};
-const owners={rook:'carillon',censer:'brag',slag:'brag',folio:'leonel',seren:'arkein',ballast:'neris',pendulum:'carillon'};
-const palette=id=>PALETTES[owners[id]||id]||PALETTES.carillon;
+const PALETTES=BOSS_INKS;
+const palette=id=>inks(id);
 
 // Rasterized strokes keep diagonals on the same pixel grid as the sprite art.
 function line(c,ax,ay,bx,by,width=1){ax=Math.round(ax);ay=Math.round(ay);bx=Math.round(bx);by=Math.round(by);const dx=Math.abs(bx-ax),sx=ax<bx?1:-1,dy=-Math.abs(by-ay),sy=ay<by?1:-1;let error=dx+dy;for(let n=0;n<2400;n++){c.fillRect(ax-Math.floor(width/2),ay-Math.floor(width/2),width,width);if(ax===bx&&ay===by)break;const e=error*2;if(e>=dy){error+=dy;ax+=sx;}if(e<=dx){error+=dx;ay+=sy;}}}
@@ -22,13 +23,16 @@ function capsule(c,a,b,r,p,active,fade=1){const dx=b.x-a.x,dy=b.y-a.y,len=Math.h
 
 function followupCharge(e,a){if(e.state!=='attack')return null;const t=e.t*BOSS_ATTACK_RATE;if(e.miniboss&&a.kind==='double'){const remaining=a.active*.57-e.t;return remaining>0&&remaining<attackSeconds(.2)?1-remaining/attackSeconds(.2):null;}
  const periods={knightThree:[.73,.3,3],royalProcession:[.8,.35,3],royalFour:[.76,.33,4]};if(periods[e.pattern]){const[period,impact,count]=periods[e.pattern],beat=Math.min(count-1,Math.floor(t/period)),local=t-beat*period;return local<impact?local/impact:null;}if(e.pattern==='royalFirst'&&t>=.38&&t<.68)return(t-.38)/.3;if(e.pattern==='royalGuard'&&e.counterAt!==undefined&&e.t<e.counterAt)return 1-(e.counterAt-e.t)/attackSeconds(.6);if(e.pattern==='seventhPeal'){const period=e.pealInterval||.85,beat=Math.max(0,Math.floor((t-.2)/period)+1),remaining=.2+beat*period-t;return beat<7&&remaining>0&&remaining<.24?1-remaining/.24:null;}return null;}
-export function bossPreparation(r,e){if(!e.boss&&!e.miniboss||e.dead)return false;const d=e.miniboss?MINIBOSSES[e.type].attacks[e.attackIndex]:BOSS_ACTIONS[e.pattern];if(!d)return false;const following=followupCharge(e,d);if(e.state!=='windup'&&following===null)return false;const p=palette(e.miniboss?e.type:e.id),f=clamp(following===null?e.t/(e.prep||d.windup):following),tip=registeredWeaponTip(e)||{x:e.x+e.dir*18,y:e.y-e.h*.65},c=r.c;c.save();
- const style=owners[e.type]||e.id;colour(c,p[1],.2+f*.5);ellipse(c,tip.x,tip.y,3+f*4,2+f*3);if(f>.4)glint(c,tip.x,tip.y,p,2+f*5);
- if(['marie','leonel','carillon'].includes(style)){for(let n=0;n<3;n++){const a=n*Math.PI*2/3-f*.7,x=tip.x+Math.cos(a)*(13-f*5),y=tip.y+Math.sin(a)*8;colour(c,p[n%2],.3+f*.4);if(style==='leonel')glyph(c,x,y,p,'page',3);else{c.fillRect(Math.round(x),Math.round(y),2,2);line(c,x,y,x,y-4);}}}
- if(style==='brag')for(let n=0;n<5;n++){colour(c,p[n%2],.3+f*.5);const x=tip.x+(n-2)*3,y=tip.y-((e.t*24+n*4)%12);c.fillRect(Math.round(x),Math.round(y),1,n%2+1);}
- c.restore();return true;}
+export function bossPreparation(r,e){
+ if((!e.boss&&!e.miniboss)||e.dead)return false;
+ const d=e.miniboss?MINIBOSSES[e.type].attacks[e.attackIndex]:BOSS_ACTIONS[e.pattern];if(!d)return false;
+ const following=followupCharge(e,d);if(e.state!=='windup'&&following===null)return false;
+ const progress=clamp(following===null?e.t/(e.prep||d.windup):following);
+ const tip=registeredWeaponTip(e)||{x:e.x+e.dir*18,y:e.y-e.h*.65};
+ detailedCharge(r,e,tip,progress);return true;
+}
 
-export function bossSteelEffect(r,e){const s=e.steel;if(!s||s.life<=0||e.dead)return;const c=r.c,p=palette(e.miniboss?e.type:e.id||'carillon'),fade=clamp(s.life/(s.max||.14));c.save();capsule(c,{x:s.ax,y:s.ay},{x:s.bx,y:s.by},s.radius||4,p,true,fade*.8);
+export function bossSteelEffect(r,e){const s=e.steel;if(!s||s.life<=0||e.dead)return;const c=r.c,p=palette(e.miniboss?e.type:e.id||'carillon'),fade=clamp(s.life/(s.max||.14));c.save();detailedSteel(r,e,s,fade);
  if(e.miniboss){const dx=s.bx-s.ax,dy=s.by-s.ay,length=Math.hypot(dx,dy)||1,nx=-dy/length,ny=dx/length;colour(c,p[0],fade*.8);for(let n=1;n<=5;n++){const x=s.ax+dx*n/6,y=s.ay+dy*n/6;if(e.type==='rook'||e.type==='ballast'){for(const side of[-1,1]){line(c,x+nx*side*7,y+ny*side*7,x+nx*side*3+dx/length*2,y+ny*side*3+dy/length*2);}}else if(['censer','pendulum'].includes(e.type)){line(c,x-nx*2,y-ny*2,x+nx*2+dx/length*2,y+ny*2+dy/length*2);line(c,x+nx*2+dx/length*2,y+ny*2+dy/length*2,x-nx*2+dx/length*4,y-ny*2+dy/length*4);}}
   if(e.type==='censer')art(c,2,0,s.bx,s.by,12,12);if(e.type==='pendulum')art(c,2,3,s.bx,s.by,12,12);if(e.type==='folio')art(c,3,0,(s.ax+s.bx)/2,(s.ay+s.by)/2,19,10);
  }
@@ -44,10 +48,11 @@ function inkBlades(c,f,p,time){veil(c,f,p,.16);for(let n=0;n<4;n++){const x=f.x+
 // Rectangle-shaped hazards keep their exact collision footprint. The marks,
 // embers, pages and rays are all clipped to it, rather than replacing its range.
 export function bossFieldEffect(r,f){if(!PALETTES[f.owner])return false;const c=r.c,p=palette(f.owner),active=fieldActive(f),progress=clamp(f.age/Math.max(.001,f.warning)),time=r.g.clock;c.save();
- if(f.kind==='ring'){if(active){const radius=(f.age-f.warning)*f.speed;for(const n of[-1,0,1]){colour(c,p[n+1],.75);ellipse(c,f.x,f.y,Math.max(1,radius+n*(f.thickness||6)*.6),f.ry||24);}for(const dir of[-1,1]){colour(c,p[0],.7);for(let n=0;n<4;n++)c.fillRect(Math.round(f.x+dir*radius-dir*n*3),Math.round(f.y-3+n%2),2,2);}}c.restore();return true;}
+ if(Number.isFinite(f.w)&&Number.isFinite(f.h)&&detailedField(r,f,active,progress)){c.restore();return true;}
+ if(f.kind==='ring'){if(active)detailedRing(r,f);c.restore();return true;}
  if(['bladeEcho','beam','ropeOrbit'].includes(f.kind)){const clip=f.kind==='bladeEcho'?1:projectileWallTime(r.g,{radius:1},f.ax,f.ay,f.bx,f.by),a={x:f.ax,y:f.ay},b={x:f.ax+(f.bx-f.ax)*clip,y:f.ay+(f.by-f.ay)*clip};
   if(f.kind==='bladeEcho'&&f.ghost){c.save();c.globalAlpha=active?.3:.15;drawBoss(c,{...r.g.world.boss,x:f.ghost.x,y:f.ghost.y,dir:f.ghost.dir,dead:false,state:'attack',pattern:'leftAttack',t:.2,poseRow:f.ghost.row,poseCol:f.ghost.col,stagger:0,hit:0});c.restore();}
-  capsule(c,a,b,f.radius||5,p,active);if(f.kind==='ropeOrbit'){colour(c,'#cdb98c',active?1:.5);line(c,a.x,a.y,b.x,b.y,2);art(c,3,1,b.x,b.y,12,12);}else if(f.kind==='beam'){glint(c,a.x,a.y,p,7);if(!active&&f.scan){for(const angle of[f.scan.from,f.scan.to]){const end={x:a.x+Math.cos(angle)*f.scan.length,y:a.y+Math.sin(angle)*f.scan.length},t=projectileWallTime(r.g,{radius:1},a.x,a.y,end.x,end.y);colour(c,p[1],.25);line(c,a.x,a.y,a.x+(end.x-a.x)*t,a.y+(end.y-a.y)*t);}}}c.restore();return true;
+  capsule(c,a,b,f.radius||5,p,active);if(active&&f.kind!=='ropeOrbit')detailedSteel(r,{id:f.owner},{ax:a.x,ay:a.y,bx:b.x,by:b.y,radius:f.radius||5},.9);if(f.kind==='ropeOrbit'){detailedTether(c,a,b,p,active);art(c,3,1,b.x,b.y,12,12);}else if(f.kind==='beam'){glint(c,a.x,a.y,p,7);if(!active&&f.scan){for(const angle of[f.scan.from,f.scan.to]){const end={x:a.x+Math.cos(angle)*f.scan.length,y:a.y+Math.sin(angle)*f.scan.length},t=projectileWallTime(r.g,{radius:1},a.x,a.y,end.x,end.y);colour(c,p[1],.25);line(c,a.x,a.y,a.x+(end.x-a.x)*t,a.y+(end.y-a.y)*t);}}}c.restore();return true;
  }
  if(!Number.isFinite(f.w)||!Number.isFinite(f.h)){c.restore();return false;}c.beginPath();c.rect(f.x,f.y,f.w,f.h);c.clip();
  const type=f.owner==='arkein'?'crown':f.owner==='leonel'?'page':f.owner==='carillon'?'gear':'bell';
@@ -65,6 +70,6 @@ export function bossFieldEffect(r,f){if(!PALETTES[f.owner])return false;const c=
 export function bossObstacleTell(c,o){const p=palette(o.owner),f=clamp(o.age/o.warning);c.save();colour(c,p[1],.7);for(let x=o.x;x<o.x+o.w;x+=5)line(c,x,o.y+o.h-1,Math.min(x+2,o.x+o.w-1),o.y+o.h-1);glyph(c,o.x+o.w/2,o.y+o.h-10,p,'page',6);c.restore();return .25+f*.45;}
 export function clonePose(c,boss){const wind=attackSeconds(1.5),impact=attackSeconds(2.3),recover=attackSeconds(2.48),a=BOSS_ACTIONS.leftAttack;return{...boss,x:0,y:0,dir:c.dir,dead:false,state:c.warned&&!c.struck?'windup':c.struck?'attack':'idle',pattern:'leftAttack',t:c.warned&&!c.struck?clamp((c.t-wind)/(impact-wind))*a.windup:attackSeconds(.2),stagger:0,hit:0,phase:2,poseRow:2,poseCol:c.struck?(c.t<recover?3:4):2};}
 
-export function bossProjectileAccent(c,q){if(!q.bossTempo)return;const p=palette(q.bossStyle),speed=Math.hypot(q.vx,q.vy)||1,dx=q.vx/speed,dy=q.vy/speed;c.save();colour(c,p[1],.45);for(let n=1;n<=3;n++)c.fillRect(Math.round(q.x-dx*n*4),Math.round(q.y-dy*n*4),1,1);colour(c,p[0],.9);c.fillRect(Math.round(q.x),Math.round(q.y),1,1);c.restore();}
+export function bossProjectileAccent(c,q){detailedWake(c,q);}
 
 export function bossRetirementEffect(r,e){if(e.kind!=='bossDisperse')return false;const c=r.c,f=e.field,p=palette(f.owner),t=1-e.life/e.max;c.save();colour(c,p[1],.4*(1-t));for(let n=0;n<10;n++){const fraction=(n+.5)/10,x=Number.isFinite(f.ax)?f.ax+(f.bx-f.ax)*fraction:f.x+(f.w||20)*fraction,y=Number.isFinite(f.ay)?f.ay+(f.by-f.ay)*fraction:f.y+(f.h||10)*.7;c.fillRect(Math.round(x+Math.sin(n*2.3)*t*7),Math.round(y-t*(4+n%3)),1,n%2+1);}c.restore();return true;}

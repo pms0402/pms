@@ -1,4 +1,5 @@
 import {BOSS_ATTACK_RATE,attackSeconds,attackTime,bossFieldTiming,quickenBossShot} from './boss-tempo.js';
+import {bossCutCue,bossCastCue} from './boss-cues.js';
 import {bossSteel} from './boss-strikes.js';
 import {BOSS_ACTIONS,selectBossAction} from './boss-actions.js';
 import {BOSS_DEFS} from './bosses.js';
@@ -9,14 +10,14 @@ import {bladeTouches} from './blade.js';
 import {addField,clearArena} from './combat-fields.js';
 
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),toward=(v,target,amount)=>v<target?Math.min(target,v+amount):Math.max(target,v-amount);
-function field(g,e,config){return addField(g,{owner:e.id,pattern:e.pattern,sourceX:e.x,...bossFieldTiming(config)});}
-function platform(g,e,x,y,w=100,life=13,extra={}){g.arenaPlatforms??=[];const p={owner:e.id,id:e.id+'-step-'+g.arenaPlatforms.length,x,y,w,h:18,oneway:true,age:0,life,tile:e.id==='carillon'?2:0,...extra};g.arenaPlatforms.push(p);return p;}
-function shot(g,e,kind,x,y,vx,vy,damage,range=450,extra={}){g.spawnShot(x,y,vx,vy,damage,e.id,kind,range);const q=g.projectiles.at(-1);Object.assign(q,{destructible:false,radius:6,...extra});return quickenBossShot(q,e.id);}
+function field(g,e,config){const f=addField(g,{owner:e.id,pattern:e.pattern,sourceX:e.x,...bossFieldTiming(config)});if(f)bossCastCue(g,e);return f;}
+function platform(g,e,x,y,w=100,life=13,extra={}){g.arenaPlatforms??=[];const p={owner:e.id,id:e.id+'-step-'+g.arenaPlatforms.length,x,y,w,h:18,oneway:true,age:0,life,tile:e.id==='carillon'?2:0,...extra};g.arenaPlatforms.push(p);bossCastCue(g,e);return p;}
+function shot(g,e,kind,x,y,vx,vy,damage,range=450,extra={}){g.spawnShot(x,y,vx,vy,damage,e.id,kind,range);const q=g.projectiles.at(-1);Object.assign(q,{destructible:false,radius:6,...extra});bossCastCue(g,e);return quickenBossShot(q,e.id);}
 function aimShot(g,e,kind,damage,angleOffset=0,speed=180,origin=null,extra={}){const x=origin?.x??e.x+e.dir*20,y=origin?.y??e.y-49,angle=Math.atan2(e.aim.y-y,e.aim.x-x)+angleOffset;return shot(g,e,kind,x,y,Math.cos(angle)*speed,Math.sin(angle)*speed,damage,500,extra);}
 function onceAt(e,key,at,fn){if(e.t>=at&&!e.events.has(key)){e.events.add(key);fn();}}
 function once(e,key,at,fn){onceAt(e,key,attackSeconds(at),fn);}
 function harm(g,e,damage,segment){if(!e.hitBeats.has(e.beat||0)&&bladeTouches(segment,body(g.p),4)&&clearLine(g,segment.ax,segment.ay,g.p.x,g.p.y-25)){e.hitBeats.add(e.beat||0);g.hurt(damage,e);}}
-function cut(g,e,damage,length=110,y=42,extra={}){const segment=bossSteel(e,length,y,extra.slope||0);e.steel={...segment,life:attackSeconds(.16),max:attackSeconds(.16),at:g.clock,radius:4,kind:extra.kind||'cut'};harm(g,e,damage,segment);if(!e.events.has('swordSound'+(e.beat||0))){e.events.add('swordSound'+(e.beat||0));g.sound('heavy');}return segment;}
+function cut(g,e,damage,length=110,y=42,extra={}){const segment=bossSteel(e,length,y,extra.slope||0);e.steel={...segment,life:attackSeconds(.16),max:attackSeconds(.16),at:g.clock,radius:4,kind:extra.kind||'cut'};harm(g,e,damage,segment);if(!e.events.has('swordSound'+(e.beat||0))){e.events.add('swordSound'+(e.beat||0));bossCutCue(g,e,segment);}return segment;}
 function scheduled(g,e,delay,fn){e.pending??=[];e.pending.push({at:g.clock+attackSeconds(delay),fn});}
 function prepareSteps(g,e,style='voice'){
  const d=BOSS_DEFS[e.id],mid=(d.left+d.right)/2;
@@ -58,7 +59,7 @@ const CONTROLLERS={
  leonel(g,e,a){
   if(e.pattern==='recordBlades')for(let i=0;i<3;i++)once(e,'paper'+i,.06+i*.22,()=>aimShot(g,e,'paperKnife',a.damage,0,195,{x:e.x-e.dir*(i*17),y:e.y-48-i*23}));
   if(e.pattern==='eraseSentence')once(e,'erase',.13,()=>{const x=clamp(e.aim.x-55,BOSS_DEFS.leonel.left+90,BOSS_DEFS.leonel.right-210);field(g,e,{kind:'erase',x,y:302,w:110,h:10,warning:1.25,duration:e.phase===2?3.2:4.5,color:'#bda5dc'});platform(g,e,x-30,430,170,8,{style:'book'});});
-  if(e.pattern==='bookMaze')once(e,'maze',.1,()=>{const x=clamp((e.x+e.aim.x)/2,BOSS_DEFS.leonel.left+140,BOSS_DEFS.leonel.right-180);g.arenaObstacles.push({owner:e.id,x:x-22,y:197,w:44,h:105,age:0,warning:attackSeconds(1.25),life:7.5,style:'bookcase'});});
+  if(e.pattern==='bookMaze')once(e,'maze',.1,()=>{const x=clamp((e.x+e.aim.x)/2,BOSS_DEFS.leonel.left+140,BOSS_DEFS.leonel.right-180);g.arenaObstacles.push({owner:e.id,x:x-22,y:197,w:44,h:105,age:0,warning:attackSeconds(1.25),life:7.5,style:'bookcase'});bossCastCue(g,e);});
   if(e.pattern==='futureRecord')once(e,'future',.12,()=>{field(g,e,{kind:'future',x:e.aim.x-32,y:e.aim.y-73,w:64,h:97,warning:1.05,duration:.22,damage:a.damage,color:'#dbc2ed'});if(e.phase===2){const x=clamp(e.aim.x+(e.dir*140),BOSS_DEFS.leonel.left+65,BOSS_DEFS.leonel.right-100);field(g,e,{kind:'future',x:x-32,y:205,w:64,h:97,warning:1.9,duration:.22,damage:a.damage,color:'#c1a2e3'});}});
   if(e.pattern==='invertedPage')once(e,'page',.15,()=>{prepareSteps(g,e,'book');e.x=e.destination.x;e.y=e.destination.y;e.elevation=e.y;e.elevatedUntil=g.clock+6;e.teleportFade=.22;e.exposedUntil=g.clock+1.4;e.state='recover';e.t=0;});
  },
@@ -96,7 +97,7 @@ const CONTROLLERS={
  carillon(g,e,a){
   if(e.pattern==='bellVibration')for(let i=0;i<3;i++)once(e,'bellwave'+i,.08+i*.57,()=>{const y=e.y-(e.phase===2&&i===1?88:10);for(const dir of [-1,1])shot(g,e,'bellWave',e.x+dir*25,y,dir*210,0,a.damage,280,{radius:8});g.sound('bell');});
   if(e.pattern==='leftAttack')once(e,'left',.08,()=>{const steel=cut(g,e,a.damage,119,43);if(e.state!=='attack')return;field(g,e,{kind:'bladeEcho',...steel,warning:1.05,duration:.2,damage:a.damage,color:'#a5d2d1',radius:5});if(e.phase===2&&e.lastCut)field(g,e,{kind:'bladeEcho',...e.lastCut,warning:1.8,duration:.2,damage:55,color:'#c6b3e1',radius:5});e.lastCut={...steel};});
-  if(e.pattern==='resonanceClones')once(e,'clones',.15,()=>{const d=BOSS_DEFS.carillon;for(const x of [d.left+210,d.right-210])g.arenaClones.push({id:'clone-'+(++g.fieldSerial|| (g.fieldSerial=1)),clone:true,type:'carillon',x,y:302,w:37,h:75,dir:Math.sign(g.p.x-x)||1,hp:3,maxHp:3,t:0,age:0,life:13,dead:false});});
+  if(e.pattern==='resonanceClones')once(e,'clones',.15,()=>{const d=BOSS_DEFS.carillon;for(const x of [d.left+210,d.right-210])g.arenaClones.push({id:'clone-'+(++g.fieldSerial|| (g.fieldSerial=1)),clone:true,type:'carillon',x,y:302,w:37,h:75,dir:Math.sign(g.p.x-x)||1,hp:3,maxHp:3,t:0,age:0,life:13,dead:false});bossCastCue(g,e);});
   if(e.pattern==='gearRotation')once(e,'rotate',.15,()=>{const d=BOSS_DEFS.carillon,cx=(d.left+d.right)/2;for(let i=0;i<4;i++)platform(g,e,cx,220,112,15,{orbit:true,cx,cy:206,rx:190,ry:70,angle:i*Math.PI/2,rate:.35,style:'gear'});});
   if(e.pattern==='seventhPeal')for(let i=0;i<7;i++)once(e,'peal'+i,.2+i*(e.pealInterval||.85),()=>{
    e.beat=i;e.poseRow=i%2?7:5;e.poseCol=i%2?3:4;g.sound('bell');const d=BOSS_DEFS.carillon,dir=i%2?-e.dir:e.dir;
@@ -107,7 +108,7 @@ const CONTROLLERS={
  }
 };
 function finish(e){e.endCol=e.poseCol??4;e.endRow=e.poseRow??BOSS_ACTIONS[e.pattern]?.row;if(e.phase===2&&e.pattern==='gateRush'&&e.hp<e.maxHp*.28&&!e.wallStun)e.followup='gateBlade';if(e.phase===2&&e.pattern==='chainCast')e.followup='anvilStrike';if(e.phase===2&&e.pattern==='bookMaze')e.followup='recordBlades';if(e.phase===2&&e.pattern==='voiceStairs')e.followup='choirShards';if(e.phase===2&&e.pattern==='anchorThrow')e.followup='lighthouseAim';if(e.phase===2&&e.pattern==='royalFirst'&&e.attackIndex%2===0)e.followup='dawnThrust';e.state='recover';e.t=0;e.vx=0;e.shielding=false;e.poseRow=null;e.poseCol=null;}
-export function beginNativeBoss(g,e,pattern){const a=BOSS_ACTIONS[pattern];if(!a)return false;const d=BOSS_DEFS[e.id];e.native=true;e.wallStun=false;e.pattern=pattern;e.state='windup';e.t=0;e.vx=0;e.dir=Math.sign(g.p.x-e.x)||e.dir;e.aim={x:clamp(g.p.x,d.left+70,d.right-70),y:g.p.y-25};e.events=new Set();e.hitBeats=new Set();e.beat=0;e.attackSerial=(e.attackSerial||0)+1;e.counterAt=undefined;e.shielding=!!a.guard&&e.phase===1;e.poseRow=null;e.poseCol=null;e.endRow=null;e.endCol=null;e.history??=[];e.history.push(pattern);e.history=e.history.slice(-4);e.attackIndex++;if(pattern==='invertedPage')e.destination={x:g.p.x<(d.left+d.right)/2?d.right-170:d.left+170,y:170};if(pattern==='seventhPeal'){e.moveTo={x:(d.left+d.right)/2,y:302};e.pealInterval=e.phase===2&&e.hp<e.maxHp*.27?.78:.85;}g.sound('parry');return true;}
+export function beginNativeBoss(g,e,pattern){const a=BOSS_ACTIONS[pattern];if(!a)return false;const d=BOSS_DEFS[e.id];e.native=true;e.wallStun=false;e.pattern=pattern;e.state='windup';e.t=0;e.vx=0;e.dir=Math.sign(g.p.x-e.x)||e.dir;e.aim={x:clamp(g.p.x,d.left+70,d.right-70),y:g.p.y-25};e.events=new Set();e.hitBeats=new Set();e.beat=0;e.attackSerial=(e.attackSerial||0)+1;e.counterAt=undefined;e.shielding=!!a.guard&&e.phase===1;e.poseRow=null;e.poseCol=null;e.endRow=null;e.endCol=null;e.history??=[];e.history.push(pattern);e.history=e.history.slice(-4);e.attackIndex++;if(pattern==='invertedPage')e.destination={x:g.p.x<(d.left+d.right)/2?d.right-170:d.left+170,y:170};if(pattern==='seventhPeal'){e.moveTo={x:(d.left+d.right)/2,y:302};e.pealInterval=e.phase===2&&e.hp<e.maxHp*.27?.78:.85;}g.sound('bossPrepare',{bossStyle:e.id});return true;}
 
 export function updateNativeBoss(g,e,dt){
  if(e.pattern&&!BOSS_ACTIONS[e.pattern])return false;
