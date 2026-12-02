@@ -1,4 +1,3 @@
-import {terrainArt} from './terrain-art.js';
 import {CATHEDRAL_BAY as BAY,CATHEDRAL_INK as INK,inCathedralBay} from './cathedral-presentation.js';
 import {drawCell} from './art.js';
 import {ECHO_LIFE,ribbonEdges} from './afterimages.js';
@@ -9,9 +8,10 @@ import {projectileWallTime} from './projectile-combat.js';
 function pixelLine(c,x0,y0,x1,y1){x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);const dx=Math.abs(x1-x0),sx=x0<x1?1:-1,dy=-Math.abs(y1-y0),sy=y0<y1?1:-1;let error=dx+dy;for(let n=0;n<1024;n++){c.fillRect(x0,y0,1,1);if(x0===x1&&y0===y1)break;const twice=2*error;if(twice>=dy){error+=dy;x0+=sx;}if(twice<=dx){error+=dx;y0+=sy;}}}
 function pixelPolygon(c,points){const top=Math.floor(Math.min(...points.map(p=>p.y))),bottom=Math.ceil(Math.max(...points.map(p=>p.y)));for(let y=top;y<=bottom;y++){const xs=[];for(let i=0;i<points.length;i++){const a=points[i],b=points[(i+1)%points.length];if((a.y>y+.5)!==(b.y>y+.5))xs.push(a.x+(y+.5-a.y)*(b.x-a.x)/(b.y-a.y));}xs.sort((a,b)=>a-b);for(let n=0;n+1<xs.length;n+=2){const x=Math.ceil(xs[n]-.5),right=Math.floor(xs[n+1]-.5);if(right>=x)c.fillRect(x,y,right-x+1,1);}}}
 
-export function cathedralTerrain(r,q){
- const left=Math.max(q.x,BAY.left),right=Math.min(q.x+q.w,BAY.right),top=Math.max(q.y,q.id==='choir-hoist'?-Infinity:BAY.top),bottom=Math.min(q.y+q.h,q.id==='choir-hoist'?Infinity:BAY.bottom);if(left>=right||top>=bottom)return false;
- r.c.save();r.c.beginPath();r.c.rect(left,top,right-left,bottom-top);r.c.clip();terrainArt(r,{...q,skin:1});r.c.restore();return true;
+export function cathedralTerrain(r,q){const left=Math.max(q.x,BAY.left,r.x),right=Math.min(q.x+q.w,BAY.right,r.x+r.width),top=Math.max(q.y,q.id==='choir-hoist'?-Infinity:BAY.top,r.y),bottom=Math.min(q.y+q.h,q.id==='choir-hoist'?Infinity:BAY.bottom,r.y+r.height);if(left>=right||top>=bottom)return false;const c=r.c;c.save();c.beginPath();c.rect(left,top,right-left,bottom-top);c.clip();c.fillStyle=INK.shadow;c.fillRect(left,top,right-left,bottom-top);
+ for(let y=q.y+7+Math.floor((top-q.y-7)/64)*64;y<bottom;y+=64)for(let x=Math.floor(left/64)*64;x<right;x+=64){const variant=((Math.floor(x/64)+Math.floor(y/64)*3)%4+4)%4;drawCell(c,'cathedral-detail',variant,0,x,y);}
+ if(!q.ceiling&&(q.y>=BAY.top||q.id==='choir-hoist')){for(let x=q.x+Math.max(0,Math.floor((left-q.x)/64))*64;x<right;x+=64)drawCell(c,'cathedral-detail',0,1,0,10,64,8,x,q.y,64,8);if(q.w>=64){drawCell(c,'cathedral-detail',1,1,0,10,64,8,q.x,q.y,64,8);drawCell(c,'cathedral-detail',2,1,0,10,64,8,q.x+q.w-64,q.y,64,8);}c.fillStyle='#8c9b9e';c.fillRect(q.x,q.y,q.w,1);c.fillStyle='#586f78';c.fillRect(q.x,q.y+1,q.w,1);}
+ c.fillStyle='#1a2d37';if(q.x>=BAY.left)c.fillRect(q.x,q.y+2,1,q.h-2);if(q.x+q.w<=BAY.right)c.fillRect(q.x+q.w-1,q.y+2,1,q.h-2);if(q.h<30)c.fillRect(q.x,q.y+q.h-2,q.w,2);if(q.mover){c.fillStyle=INK.gold;c.fillRect(q.x+4,q.y+2,2,2);c.fillRect(q.x+q.w-6,q.y+2,2,2);}c.restore();return true;
 }
 export function cathedralPortal(c,x,y){for(let row=0;row<2;row++)for(let col=0;col<2;col++)drawCell(c,'cathedral-detail',col,row+2,x-64+col*64,y-128+row*64);}
 

@@ -1,0 +1,29 @@
+[
+  {
+    "key": "region-1",
+    "chapter": 1,
+    "position": [
+      1559.2250000000001,
+      302
+    ],
+    "hash": "74d947e2a22b9c0ad3c78ccd474b415c69046df88d55d9adc5c2665cc6a720ba"
+  },
+  {
+    "key": "region-5",
+    "chapter": 5,
+    "position": [
+      26089.225,
+      302
+    ],
+    "hash": "b2390fef5ec72cf7cc72192b2d2ab16481af97ffe45840ede3070a697f96f60d"
+  },
+  {
+    "key": "region-6",
+    "chapter": 6,
+    "position": [
+      32007.32911702818,
+      478
+    ],
+    "hash": "30b08fd14f780f5bbd590dc93e0d042118742f50f99ee2f9fef8a96d6c6c55ea"
+  }
+]

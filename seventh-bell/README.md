@@ -1,6 +1,8 @@
 # 잔향: 일곱 번째 종
 
-**ECHOES OF THE SEVENTH BELL · 0.21.0**
+**ECHOES OF THE SEVENTH BELL · 0.21.1**
+
+0.21.1은 벽돌·발판·벽·승강기에 이전의 이끼, 균열, 거친 돌과 목재 원화를 다시 적용한다. 발판 위치와 충돌 경계, 카메라·조작·UI 개선은 유지한다. [같은 위치의 재질 전후 비교](review-weathered/index.html).
 
 0.21.0은 기존 일곱 지역의 폴리싱이다. 지역별 타일 원화 64칸, 일반 적의 발 기준점, 카메라, 접촉 타격음, 지역별 사운드와 모바일 UI·지도·수첩을 다듬었다. [화면·실제 점프 비교](review-polish/index.html), [작업 범위와 남은 부분](POLISH_021.md)을 볼 수 있다.
 
@@ -26,7 +28,7 @@ cd seventh-bell
 npm run dev                 # http://localhost:4191/
 npm test                    # 348개 전투·지형·저장·프레임 복구 검사
 npm run test:death-coins     # 실제 적에게 사망 → 부활·귀환 → 저장된 동전 1회 회수
-npm run test:loading         # 준비 파일·3,389칸/배경 픽셀·재접속 캐시·저장 차단
+npm run test:loading         # 준비 파일·3,325칸/배경 픽셀·재접속 캐시·저장 차단
 npm run test:combo           # J/Z·마우스·터치의 늦은 입력·연타·모션 완료·기력 소비
 npm run test:passages        # 6통로 왕복·실제 문/승강기 선택·불투명 벽 픽셀·충돌 경계
 npm run test:lifts           # 27개 고정 호출·중간층 낙하·재호출·재접속·재탑승
