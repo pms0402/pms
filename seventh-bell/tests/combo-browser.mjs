@@ -6,7 +6,7 @@ import {engine,launchBrowser} from './browser-engine.mjs';
 
 const base=process.env.BASE_URL||'http://127.0.0.1:4191/',out=new URL('../test-results/',import.meta.url),errors=[],report=[];
 await mkdir(out,{recursive:true});const browser=await launchBrowser();
-const seed=newProfile();Object.assign(seed,{started:true,position:{x:145,y:302},tutorial:newTutorial(true)});seed.flags.letter=true;
+const seed=newProfile();Object.assign(seed,{started:true,position:{x:145,y:302},tutorial:newTutorial(true)});seed.flags.letter=true;seed.story.scenes=['homecoming','arrival-1'];
 async function boot(context){const p=await context.newPage();p.on('pageerror',e=>errors.push(e.stack));await p.addInitScript(({seed,key})=>localStorage.setItem(key,JSON.stringify(seed)),{seed,key:SAVE_KEY});await p.goto(base+'?test=1');await p.waitForFunction(()=>window.__seventh,null,{timeout:120000});await p.click('#begin');await p.evaluate(()=>{const g=window.__seventh.game,press=g.press.bind(g),start=g.startAttack.bind(g);window.attackInputs=[];window.attackStarts=[];g.press=(kind,...args)=>{const before=g.p.action,a=before?{kind:before.kind,t:before.t,duration:before.spec?.duration}:null,ok=press(kind,...args);if(kind==='attack')window.attackInputs.push({clock:g.clock,before:a,ok});return ok;};g.startAttack=(kind,...args)=>{const before=g.p.stamina,ok=start(kind,...args);if(ok)window.attackStarts.push({kind,clock:g.clock,spent:before-g.p.stamina});return ok;};});return p;}
 async function waitDone(p){await p.waitForFunction(()=>window.__seventh.game.p.action===null);}
 async function late(p,kind){await p.waitForFunction(kind=>{const a=window.__seventh.game.p.action;return a?.kind===kind&&a.t>=a.spec.duration-.17;},kind,{timeout:5000});}

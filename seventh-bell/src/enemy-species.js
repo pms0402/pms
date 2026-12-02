@@ -1,3 +1,4 @@
+import {FOE_POSES} from './foe-pose-registration.js';
 import {stageValue} from './stage-difficulty.js';
 import {creatureGaitPose,FOE_GAIT_SOURCES} from './creature-motion.js';
 const rows=[
@@ -20,5 +21,5 @@ export function nativeEnemyPose(e){const d=SPECIES[e.type];if(!d)return null;let
  else if(e.state==='attack'){row++;col=e.t<.12?3:4;if(['rhythm','duelist'].includes(d.role))col=Math.min(5,(e.beat||0)*2+1);}
  else if(e.state==='recover'&&e.t<.2){row++;col=5;}
  else return creatureGaitPose(e,FOE_GAIT_SOURCES[d.id]||d.sheet+'-gait',FOE_GAIT_SOURCES[d.id]?0:d.slot*4,d.role==='cart'?66:44,d.role==='cart'?140:d.role==='ink'?96:112);
- return{sheet:d.sheet,row,col,size:d.role==='cart'?140:d.role==='ink'?96:112};
+ const rig=FOE_POSES[d.id],anchor=rig.rows[row-d.slot*3][col];return{sheet:d.sheet,row,col,size:rig.size,root:anchor.root,foot:anchor.foot};
 }

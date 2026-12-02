@@ -1,3 +1,4 @@
+import {terrainArt} from './terrain-art.js';
 import {sheet,sprite,paintSprite,draw,drawBoss,prop,drawCell} from './art.js';
 import {BOSS_DEFS} from './bosses.js';
 import {ATTACK_RIG} from './attack-registration.js';
@@ -8,16 +9,16 @@ function sister(c,col,row,x,y,alpha=1){
  c.save();c.globalAlpha=alpha;c.translate(Math.round(x),Math.round(y));paintSprite(c,im,-rig.root*scale,-rig.foot*scale,size,size);c.restore();
 }
 function repairer(c,x,y,t,walking=false){draw(c,'repairman',walking?Math.floor(t*10)%8:Math.floor(t*3)%8,walking?1:0,x,y,72,72,false,1,true);}
-export function renderStoryStage(c,shot,{w,h,t,total,reduced=false}){
+export function renderStoryStage(c,shot,{w,h,t,total,reduced=false,camera=null}){
  if(!shot.stage)return false;
  c.fillStyle='#101e29';c.fillRect(0,0,w,h);
  const scale=Math.min(w/640,h*.78/360),left=(w-640*scale)/2,top=Math.max(4,(h*.78-360*scale)/2),chapter=shot.chapter||1,home=shot.setting==='home',progress=clamp(t/Math.max(1,shot.duration));
  c.save();c.translate(left,top);c.scale(scale,scale);c.beginPath();c.rect(0,0,640,360);c.clip();
- const zoom=reduced?1:1+(shot.action==='trace'||shot.action==='letter'?.10:.025)*progress;
- c.translate(320,180);c.scale(zoom,zoom);c.translate(-320-(reduced?0:Math.sin(progress*Math.PI)*6),-180);
+ const cam=camera||{zoom:1,pan:0,last:total},dt=Math.max(0,Math.min(.1,total-cam.last)),ease=1-Math.exp(-3*dt),target=shot.action==='trace'||shot.action==='letter'?1.075:1.02;cam.last=total;cam.zoom+=(target-cam.zoom)*ease;cam.pan+=((shot.boss&&shot.speaker!=='수리공'?12:-4)-cam.pan)*ease;const zoom=reduced?1:cam.zoom;
+ c.translate(320,180);c.scale(zoom,zoom);c.translate(-320-(reduced?0:cam.pan),-180);
  const bg=sheet(backgrounds[chapter-1]);c.drawImage(bg,0,0,bg.width,bg.height,-50,-105,780,439);
  c.fillStyle=shot.memory?'#ac8c4726':'#07132530';c.fillRect(-20,-20,680,400);
- for(let x=-128;x<768;x+=128){drawCell(c,'masonry',chapter===3?2:0,0,x,300,128,128);}
+ terrainArt({c,x:-128,y:0,width:896,height:430},{x:-128,y:300,w:896,h:128,material:chapter===4?'archive':chapter===6?'harbor':chapter===7?'tower':undefined,skin:chapter-1});
  prop(c,'lantern',85,227,48);prop(c,'shrine',home?477:555,302,home?104:90,.9);
  if(home){
   prop(c,'workshop',376,302,125);prop(c,'letter',401,259,26);
@@ -30,7 +31,7 @@ export function renderStoryStage(c,shot,{w,h,t,total,reduced=false}){
    if(['deny','trace'].includes(a))prop(c,'npc',482,302,76);
    if(['letter','vow'].includes(a)){prop(c,'letter',365,252,34);c.fillStyle='#b6cfd448';c.fillRect(362,250,2,2);}
   }
-  if(a==='search'||a==='trace'){c.strokeStyle='#cdbb84';c.lineWidth=1;c.strokeRect(387,216,29,47);}
+
  }else{
   const walking=shot.action==='approach'&&t<1.4;repairer(c,walking?190+Math.min(1,t/1.4)*75:265,302,total,walking);
   if(shot.boss){

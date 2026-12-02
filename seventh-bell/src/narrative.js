@@ -67,4 +67,16 @@ export function knownFacts(p){
  if(f.carillon)out.push('누나는 종을 다른 방식으로 잇기 위해 스스로 종탑에 들어갔다. 그 과정에서 사람들의 기억에서 지워졌다.');
  return out;
 }
-export const guideLines=p=>{const chapter=NARRATIVE_ORDER.findIndex(id=>!p.flags[id]);if(chapter<0)return[p.flags.ending==='night'?'종은 멎었어. 사람들은 겁을 내면서도 자기 불을 켜더라.':p.flags.ending==='dawn'?'빛은 전보다 약해. 그런데 골목에서 새 노래가 들려.':'안쪽에서 누나를 만났니? 무슨 말을 나눴는지는 네가 말하고 싶을 때 들을게.','장비는 이쪽에 놓아. 오늘 할 일은 네가 골라.'];return entrances[chapter];};
+export const guideLines=(p,localChapter=null)=>{const chapter=NARRATIVE_ORDER.findIndex(id=>!p.flags[id]);if(chapter<0)return[p.flags.ending==='night'?'종은 멎었어. 사람들은 겁을 내면서도 자기 불을 켜더라.':p.flags.ending==='dawn'?'빛은 전보다 약해. 그런데 골목에서 새 노래가 들려.':'안쪽에서 누나를 만났니? 무슨 말을 나눴는지는 네가 말하고 싶을 때 들을게.','장비는 이쪽에 놓아. 오늘 할 일은 네가 골라.'];if(localChapter&&p.flags[NARRATIVE_ORDER[localChapter-1]]){
+ const repaired=p.flags[NARRATIVE_ORDER[localChapter-1]]==='freed';
+ const changed=[
+  ['문지기가 내려왔더라. 문고리를 한참 만지다 가던데.','문은 열렸어. 그런데 밖으로 나가는 사람은 아직 없어.'],
+  ['아까 한 사람이 자기 이름을 말했어. 소리가 나니까 본인도 놀라더라.','목에 찬 종들이 한꺼번에 울렸어. 사람들은 아직 입을 열지 못해.'],
+  ['브라그가 장갑부터 벗었어. 손바닥에 온기가 남았는지 보려는 것 같더라.','불은 약해졌는데 밸브는 멎지 않아. 아직 안에서 누가 돌리는 걸까.'],
+  ['레오넬이 지웠던 줄을 다시 쓰고 있어. 자기 이름부터 적더라.','기록은 남았어. 이제 그걸 읽고 기억할 사람이 필요하겠지.'],
+  ['왕이 처음으로 옥좌에서 내려왔어. 무릎이 아프다고 하더라.','옥좌는 비었는데 종은 울려. 누군가 계속 맡고 있겠지.'],
+  ['네리스가 등불을 부두 쪽으로 돌려놨어. 이번엔 기다리려는 게 아니래.','등불은 남았어. 바람이 잦아들면, 불 꺼진 집에도 나눠 주려고.'],
+  ['이제 네 목소리로 불러 봐. 나는 여기서 들을게.','마지막 종 안쪽으로 가 봐. 아직 누군가 기다리는 것 같아.']
+ ];return[changed[localChapter-1][repaired?0:1],'검은 이쪽에 놓아. 나가기 전에 손볼 데가 있는지 볼게.'];
+ }
+ const lines=entrances[(localChapter?localChapter-1:chapter)];return[lines[0],lines[2]];};

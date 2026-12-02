@@ -1,3 +1,4 @@
+import {combatContact} from './contact-feedback.js';
 import {bossCastCue,minibossCutCue} from './boss-cues.js';
 import {MINIBOSSES} from './miniboss-data.js';
 import {BOSS_ATTACK_RATE,attackSeconds} from './boss-tempo.js';
@@ -28,8 +29,8 @@ export function updateMiniboss(g,e,dt){const d=MINIBOSSES[e.type];e.hit=Math.max
  else{e.dir=Math.sign(dx)||e.dir;const desired=Math.abs(dx)>100?e.dir*d.speed:0;e.vx=oldVX+clamp(desired-oldVX,-d.speed*6*dt,d.speed*6*dt);if(e.cooldown<=0&&canBeginEnemyAttack(g,e)&&Math.abs(dx)<330&&Math.abs(dy)<110&&clearLine(g,e.x,e.y-25,p.x,p.y-24)){const choices=d.attacks.map((a,i)=>({a,i})).filter(({a})=>Math.abs(dx)>180?['rush','cast'].includes(a.kind):true);const choice=choices.length?choices[e.cycle++%choices.length].i:e.cycle++%3;beginMiniboss(g,e,choice);}}
  e.vy=Math.min(500,e.vy+1100*dt);moveBody(e,dt,solids(g));e.x=clamp(e.x,e.homeX-d.half,e.homeX+d.half);e.walk+=Math.abs(e.x-oldX);advanceCreatureGait(e,dt,e.x-oldX,d.stride);
 }
-export function damageMiniboss(g,e,n,dir,push,kind){if(e.dead)return;const d=MINIBOSSES[e.type];if(e.shielding&&(g.p.x-e.x)*e.dir>0){e.counterQueued=true;e.t=Math.min(e.t,e.prep-.8);n=Math.max(1,Math.round(n*(['heavy','plunge'].includes(kind)?.65:.35)));g.fx(e.x+e.dir*20,e.y-35,'parry',.3);}e.active=true;e.hp=Math.max(0,e.hp-n);e.hit=.13;e.hitDir=dir;e.poise+=(['heavy','plunge','counter'].includes(kind)?2:1);if(e.poise>=4&&!e.shielding){e.poise=0;e.stagger=.7;e.state='recover';e.t=0;e.vx=0;}
- g.hitPause(.055,kind);g.fx(e.x,e.y-e.h*.5,'hit',.3);g.effects.push({kind:'number',x:e.x,y:e.y-e.h-6,text:String(n),life:.65,max:.65});g.sound('hit');if(e.hp>0)return;
+export function damageMiniboss(g,e,n,dir,push,kind,contact){if(e.dead)return;const d=MINIBOSSES[e.type];if(e.shielding&&(g.p.x-e.x)*e.dir>0){e.counterQueued=true;e.t=Math.min(e.t,e.prep-.8);n=Math.max(1,Math.round(n*(['heavy','plunge'].includes(kind)?.65:.35)));g.fx(e.x+e.dir*20,e.y-35,'parry',.3);}e.active=true;e.hp=Math.max(0,e.hp-n);e.hit=.13;e.hitDir=dir;e.poise+=(['heavy','plunge','counter'].includes(kind)?2:1);if(e.poise>=4&&!e.shielding){e.poise=0;e.stagger=.7;e.state='recover';e.t=0;e.vx=0;}
+ g.hitPause(.055,kind);if(!combatContact(g,e,kind,contact)){g.fx(e.x,e.y-e.h*.5,'hit',.3);g.sound('hit');}g.effects.push({kind:'number',x:e.x,y:e.y-e.h-6,text:String(n),life:.65,max:.65});if(e.hp>0)return;
  e.dead=true;e.active=false;e.deathT=0;e.vx=0;e.shielding=false;g.projectiles=g.projectiles.filter(q=>q.owner!==e.id);g.combatFields=(g.combatFields||[]).filter(f=>f.owner!==e.id);
  if(g.profile.minibosses.includes(e.type))return;g.profile.minibosses.push(e.type);const coins=80+d.chapter*40;g.profile.marks=Math.min(Number.MAX_SAFE_INTEGER,g.profile.marks+coins);g.profile.points++;g.gainXp(45+d.chapter*20);g.profile.points=Math.min(100,g.profile.points);g.tell(d.name+' · '+coins+' 동전, 기술 점수 +1');g.event('miniClear',{id:e.type,text:d.lore});g.sound('bell');g.save();
 }

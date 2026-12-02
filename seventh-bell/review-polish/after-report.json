@@ -1,0 +1,119 @@
+[
+  {
+    "key": "region-1",
+    "chapter": 1,
+    "position": [
+      1559.2250000000001,
+      302
+    ],
+    "hash": "74d947e2a22b9c0ad3c78ccd474b415c69046df88d55d9adc5c2665cc6a720ba"
+  },
+  {
+    "key": "region-2",
+    "chapter": 2,
+    "position": [
+      6919.225,
+      -420
+    ],
+    "hash": "022bd7bd83ca8cdc3f596b4fdb8b8194880ce1bb2369569bbe1379fcd37b5ac1"
+  },
+  {
+    "key": "region-3",
+    "chapter": 3,
+    "position": [
+      13219.225,
+      302
+    ],
+    "hash": "81be1e3d347e9af913bbbed0c60ac260ef5df6a6b974f2cb285dee72ffd7fb15"
+  },
+  {
+    "key": "region-4",
+    "chapter": 4,
+    "position": [
+      19039.225,
+      -121
+    ],
+    "hash": "982641f22f0777a48f595e46b5cf45ef25e49fd2f377e510a27c052a99925490"
+  },
+  {
+    "key": "region-5",
+    "chapter": 5,
+    "position": [
+      26089.225,
+      302
+    ],
+    "hash": "b2390fef5ec72cf7cc72192b2d2ab16481af97ffe45840ede3070a697f96f60d"
+  },
+  {
+    "key": "region-6",
+    "chapter": 6,
+    "position": [
+      32007.32911702818,
+      478
+    ],
+    "hash": "30b08fd14f780f5bbd590dc93e0d042118742f50f99ee2f9fef8a96d6c6c55ea"
+  },
+  {
+    "key": "region-7",
+    "chapter": 7,
+    "position": [
+      36529.225,
+      -120
+    ],
+    "hash": "0ae26457a81eb4c2e1416abf22011fef3430fcc5ce007178439604550b93c14a"
+  },
+  {
+    "key": "boss-edran",
+    "chapter": 1,
+    "position": [
+      5330,
+      302
+    ],
+    "hash": "6a20b8e74c9d11ce1486b2029aa6c8d6a2f5ce3d18aa5e62f2ab93b4170c2b7f"
+  },
+  {
+    "key": "boss-brag",
+    "chapter": 3,
+    "position": [
+      15830,
+      378
+    ],
+    "hash": "235729479684fa7c2f76fd355aeffd5cc883dcf3f9a2d4aaf41b5bf0cd8ee891"
+  },
+  {
+    "key": "boss-carillon",
+    "chapter": 7,
+    "position": [
+      40320,
+      302
+    ],
+    "hash": "f9baa5b68f6620c03e7b0415c7b8ee8bc1d500713e3cefae89951ce73437d9c8"
+  },
+  {
+    "key": "journey-0",
+    "chapter": 1,
+    "position": [
+      43641.525000000016,
+      422
+    ],
+    "hash": "564cfcbf39f0e7134e9ece9dadd0c73f6f32d448d540d822e1fb57ab55080dee"
+  },
+  {
+    "key": "journey-3",
+    "chapter": 4,
+    "position": [
+      49190.525000000016,
+      434
+    ],
+    "hash": "b269c3ffb4ecb28f3ea34fd7552ff70b0987b0b46415f76b45bea046ed64c9b6"
+  },
+  {
+    "key": "journey-5",
+    "chapter": 6,
+    "position": [
+      53496.525000000016,
+      122
+    ],
+    "hash": "ea21894b3cc584ef3dc1da0c40c90457320eaa1cdd99d215a50089a96f06f594"
+  }
+]
