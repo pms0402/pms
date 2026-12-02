@@ -1,13 +1,13 @@
 {
   "name": "echoes-of-the-seventh-bell",
-  "version": "0.20.0",
+  "version": "0.20.1",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "node server.mjs",
     "build": "node build.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:browser": "npm run test:loading && npm run test:cathedral && npm run test:combo && npm run test:healing && npm run test:tutorial-recovery && npm run test:lifts && npm run test:passages && npm run test:abilities && npm run test:runtime && npm run test:boss-presentation && npm run test:death-coins && npm run test:minibosses && npm run test:inputs && npm run test:encounters && npm run test:narrative && npm run test:authored-attacks",
+    "test:browser": "npm run test:loading && npm run test:cathedral && npm run test:combo && npm run test:healing && npm run test:tutorial-recovery && npm run test:lifts && npm run test:passages && npm run test:abilities && npm run test:runtime && npm run test:boss-presentation && npm run test:death-coins && npm run test:minibosses && npm run test:inputs && npm run test:encounters && npm run test:narrative && npm run test:authored-attacks && npm run test:boss-silhouette",
     "verify:live": "node verify-live.mjs",
     "test:tutorial-recovery": "node tests/tutorial-recovery-browser.mjs",
     "test:lifts": "node tests/lifts-browser.mjs",
@@ -53,6 +53,7 @@
     "test:boss-presentation": "node tests/boss-presentation-browser.mjs",
     "test:death-coins": "node tests/death-coins-browser.mjs",
     "test:narrative": "node tests/narrative-browser.mjs",
+    "test:boss-silhouette": "node tests/boss-silhouette-browser.mjs",
     "test:authored-attacks": "node tests/authored-attacks-browser.mjs"
   }
 }

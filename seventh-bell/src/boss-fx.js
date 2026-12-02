@@ -1,6 +1,6 @@
 import {BOSS_INKS,inks} from './boss-pixels.js';
 import {detailedCharge,detailedSteel,detailedField,detailedWake,detailedRing,detailedTether} from './boss-spectacle.js';
-import {sprite,paintSprite,drawBoss} from './art.js';
+import {sprite,paintSprite} from './art.js';
 import {registeredWeaponTip} from './boss-strikes.js';
 import {fieldActive} from './combat-fields.js';
 import {projectileWallTime} from './projectile-combat.js';
@@ -52,7 +52,6 @@ export function bossFieldEffect(r,f){if(!PALETTES[f.owner])return false;const c=
  if(Number.isFinite(f.w)&&Number.isFinite(f.h)&&detailedField(r,f,active,progress)){c.restore();return true;}
  if(f.kind==='ring'){if(active)detailedRing(r,f);c.restore();return true;}
  if(['bladeEcho','beam','ropeOrbit'].includes(f.kind)){const clip=f.kind==='bladeEcho'?1:projectileWallTime(r.g,{radius:1},f.ax,f.ay,f.bx,f.by),a={x:f.ax,y:f.ay},b={x:f.ax+(f.bx-f.ax)*clip,y:f.ay+(f.by-f.ay)*clip};
-  if(f.kind==='bladeEcho'&&f.ghost){c.save();c.globalAlpha=active?.3:.15;drawBoss(c,{...r.g.world.boss,x:f.ghost.x,y:f.ghost.y,dir:f.ghost.dir,dead:false,state:'attack',pattern:'leftAttack',t:.2,poseRow:f.ghost.row,poseCol:f.ghost.col,stagger:0,hit:0});c.restore();}
   capsule(c,a,b,f.radius||5,p,active);if(active&&f.kind!=='ropeOrbit')detailedSteel(r,{id:f.owner},{ax:a.x,ay:a.y,bx:b.x,by:b.y,radius:f.radius||5},.9);if(f.kind==='ropeOrbit'){detailedTether(c,a,b,p,active);art(c,3,1,b.x,b.y,12,12);}else if(f.kind==='beam'){glint(c,a.x,a.y,p,7);if(!active&&f.scan){for(const angle of[f.scan.from,f.scan.to]){const end={x:a.x+Math.cos(angle)*f.scan.length,y:a.y+Math.sin(angle)*f.scan.length},t=projectileWallTime(r.g,{radius:1},a.x,a.y,end.x,end.y);colour(c,p[1],.25);line(c,a.x,a.y,a.x+(end.x-a.x)*t,a.y+(end.y-a.y)*t);}}}c.restore();return true;
  }
  if(!Number.isFinite(f.w)||!Number.isFinite(f.h)){c.restore();return false;}c.beginPath();c.rect(f.x,f.y,f.w,f.h);c.clip();

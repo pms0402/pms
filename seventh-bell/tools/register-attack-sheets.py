@@ -9,6 +9,18 @@ targets={'marie':101,'brag':120,'leonel':104,'arkein':109,'neris':102,'carillon'
 for id,size in sizes.items():names[id+'-actions']=(8,8,targets[id]*192/size)
 names['edran-phase2-attack']=(8,4,104*192/219)
 names['arkein-phase2-attack']=(8,4,109*192/207)
+def connected_actor(points):
+ remaining=set(points);largest=[]
+ while remaining:
+  todo=[remaining.pop()];component=[]
+  while todo:
+   x,y=todo.pop();component.append((x,y))
+   for dy in range(-2,3):
+    for dx in range(-2,3):
+     q=(x+dx,y+dy)
+     if q in remaining:remaining.remove(q);todo.append(q)
+  if len(component)>len(largest):largest=component
+ return largest
 layouts={};meta={}
 for name,(cols,rows,height) in names.items():
  im=Image.open(root/'assets'/f'{name}.png').convert('RGBA');fw=im.width/cols;fh=im.height/rows;cells=[];tips=[];roots=[];idle=None
@@ -17,6 +29,7 @@ for name,(cols,rows,height) in names.items():
   for col in range(cols):
    fx=round(col*fw);fy=round(row*fh);right=round((col+1)*fw);bottom=round((row+1)*fh)
    ps=[(x,y) for y in range(fy,bottom) for x in range(fx,right) if im.getpixel((x,y))[3]>=150]
+   ps=connected_actor(ps)
    x0=min(x for x,y in ps);x1=max(x for x,y in ps);y0=min(y for x,y in ps);y1=max(y for x,y in ps)
    if idle is None: idle=y1-y0+1
    feet=[x for x,y in ps if y>=y1-9 and sum(im.getpixel((x,y))[:3])/3<145]

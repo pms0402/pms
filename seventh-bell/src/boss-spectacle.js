@@ -1,33 +1,4 @@
-import {bossPose} from './boss-motion.js';
-import {minibossPose} from './miniboss-motion.js';
-import {sprite,paintSprite} from './art.js';
 import {bossStyle,inks,clamp,ink,pixel,stroke,polygon,arc,stamp,spark,mote,page,seal} from './boss-pixels.js';
-
-// All history is renderer-owned and bounded. It never changes the enemy, save,
-// damage volume, attack timer or camera exposure.
-const echoes=new WeakMap();
-export function bossMotionEchoes(r,e){
- if(!e.boss&&!e.miniboss||e.training)return;
- const now=r.g.clock,attack=e.state==='attack'&&!e.dead&&!(e.stagger>.12),pose=e.miniboss?minibossPose(e):bossPose(e);
- let track=echoes.get(e);
- if(!track||now<track.time||e.dead){track={time:now,samples:[],key:''};echoes.set(e,track);}
- track.time=now;track.samples=track.samples.filter(q=>now-q.time<.16);
- if(!pose||e.dead||e.stagger>.12){track.samples=[];track.key='';return;}
- const key=[e.attackSerial,e.attackIndex,e.pattern,pose.sheet,pose.row,pose.col,e.dir].join(':');
- if(attack&&(key!==track.key||!track.samples.length||Math.abs(e.x-(track.samples.at(-1)?.x??e.x))>9)){
-  track.key=key;track.samples.push({pose:{...pose},x:e.x,y:e.y,dir:e.dir,time:now});
-  if(track.samples.length>4)track.samples.shift();
- }else if(attack&&track.samples.length){
-  track.samples.at(-1).time=now;
- }
- const c=r.c;let drawn=0;
- for(let n=track.samples.length-(attack?2:1);n>=0&&drawn<2;n--){
-  const q=track.samples[n],age=now-q.time;if(age<.015||age>.16)continue;
-  const im=sprite(q.pose.sheet,q.pose.col,q.pose.row),scale=q.pose.size/(e.miniboss?128:192);
-  c.save();c.globalAlpha=(pose.authored?.035:.11)*(1-age/.16);c.translate(Math.round(q.x),Math.round(q.y));if(q.dir<0)c.scale(-1,1);
-  paintSprite(c,im,-q.pose.root*scale,-q.pose.foot*scale,q.pose.size,q.pose.size);c.restore();drawn++;
- }
-}
 
 export function detailedCharge(r,e,tip,progress){
  const c=r.c,p=inks(e),style=bossStyle(e),f=clamp(progress),x=tip.x,y=tip.y;

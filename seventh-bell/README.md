@@ -1,6 +1,8 @@
 # 잔향: 일곱 번째 종
 
-**ECHOES OF THE SEVENTH BELL · 0.20.0**
+**ECHOES OF THE SEVENTH BELL · 0.20.1**
+
+0.20.1에서는 보스의 몸 전체를 겹쳐 그리던 잔상을 제거하고, 에드란의 검·방패 팔 48프레임을 다시 그렸다. 이웃 칸에서 넘어온 검 조각도 원화 등록·압축 단계에서 정리한다. [수정 전후 화면](review-anatomy/index.html), [수정·검증 범위](UPDATE_0201.md)를 볼 수 있다.
 
 0.20.0에서는 누나와 함께 종을 고치던 기억부터 귀향, 사라진 자리, 편지와 첫 행선지까지 게임 안에서 보여 준다. 일곱 장의 도착 대화와 보스 대면, 진행에 따라 열리는 수첩과 다시 보기를 연결했다. 보스 공격 원본 프레임 520장과 누나의 움직임 12장을 추가하고 장별 난이도를 조정했다. [처음 시작하는 이야기](review-story/index.html), [에드란 공격 영상·전후 화면](review-motion/index.html), [변경·검증 범위](UPDATE_020.md)를 볼 수 있다.
 
@@ -20,7 +22,7 @@
 npm ci --no-audit --no-fund
 cd seventh-bell
 npm run dev                 # http://localhost:4191/
-npm test                    # 338개 전투·지형·저장·프레임 복구 검사
+npm test                    # 340개 전투·지형·저장·프레임 복구 검사
 npm run test:death-coins     # 실제 적에게 사망 → 부활·귀환 → 저장된 동전 1회 회수
 npm run test:loading         # 준비 파일·3,325칸/배경 픽셀·재접속 캐시·저장 차단
 npm run test:combo           # J/Z·마우스·터치의 늦은 입력·연타·모션 완료·기력 소비
@@ -28,6 +30,7 @@ npm run test:passages        # 6통로 왕복·실제 문/승강기 선택·불�
 npm run test:lifts           # 27개 고정 호출·중간층 낙하·재호출·재접속·재탑승
 npm run test:abilities       # 기술 나무 구매·실제 속박/피해·재사용 저장·터치 배치
 npm run test:healing         # 종 충전·R/H·전용 터치 버튼·키 반복·저장
+npm run test:boss-silhouette   # 일곱 보스·두 단계의 몸 중복 렌더링과 실제 재생 자세
 npm run test:boss-presentation # 37패턴 준비·발동·회복, 표시 범위, 실제 패링·모바일 회피
 npm run test:cathedral       # 성당 전후 입력·충돌 경계·접촉 효과·투사체 베기
 npm run review:cathedral     # 같은 입력의 일곱 장면 재촬영
