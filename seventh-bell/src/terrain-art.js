@@ -1,8 +1,9 @@
 import {drawCell,sprite,paintSprite} from './art.js';
 import {environmentAt} from './journey-data.js';
+import {terrainVariant} from './terrain-variants.js';
 
-// The worn source stones and timber are the pre-0.21 artwork. Keep their moss,
-// cracks and uneven joints; clipping/fill still match the physical collider.
+// Keep the worn stone architecture. Its six painted weathering variants share
+// one pixel scale; clipping/fill still match the physical collider.
 export const TERRAIN_INKS=[
  ['#24333c','#70828a','#15242e'],['#192d38','#8c9b9e','#12212a'],
  ['#2c2c30','#8b8278','#1c2229'],['#292d36','#8a8c94','#1b202a'],
@@ -30,7 +31,10 @@ export function terrainArt(r,q,{wall=false}={}){
   const staged=Number.isInteger(q.skin),late=!staged&&['harbor','tower'].includes(q.material),archive=!staged&&q.material==='archive';
   const sheet=late?'late-objects':archive?'archive-objects':'masonry',col=staged?(q.skin===2?2:0):(q.tile??0),row=late?2:archive?1:0;
   for(let x=Math.max(Math.floor(q.x/128)*128,Math.floor(r.x/128)*128);x<Math.min(q.x+q.w,r.x+r.width+128);x+=128)
-   for(let y=q.y+Math.max(0,Math.floor((r.y-q.y)/128))*128;y<bottom;y+=128)drawCell(c,sheet,col,row,x,y);
+   for(let y=q.y+Math.max(0,Math.floor((r.y-q.y)/128))*128;y<bottom;y+=128){
+    if(sheet==='masonry'&&col===0){const variant=terrainVariant(Math.floor(x/128),Math.floor(y/128));drawCell(c,'weathered-stone',variant%3,Math.floor(variant/3),x,y);}
+    else drawCell(c,sheet,col,row,x,y);
+   }
  }
  c.restore();
 }

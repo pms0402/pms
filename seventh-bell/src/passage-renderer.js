@@ -1,5 +1,6 @@
 import {drawCell} from './art.js';
 import {environmentAt} from './journey-data.js';
+import {terrainVariant} from './terrain-variants.js';
 
 const STONE={
  1:{base:'#24333c',edge:'#70828a',shade:'#15242e',sheet:'masonry',col:0,row:0},
@@ -16,7 +17,7 @@ export function solidTerrainBase(r,q){if(q.echo)return;const c=r.c,s=q.material=
 export function passageWall(r,q){
  const c=r.c,s=stoneAt(r.g.p.x),left=Math.max(q.x,r.x),right=Math.min(q.x+q.w,r.x+r.width),top=Math.max(q.y,r.y),bottom=Math.min(q.y+q.h,r.y+r.height);if(left>=right||top>=bottom)return;
  c.save();c.beginPath();c.rect(q.x,q.y,q.w,q.h);c.clip();c.fillStyle=s.base;c.fillRect(left,top,right-left,bottom-top);
- for(let y=Math.floor(top/64)*64;y<bottom;y+=64)for(let x=Math.floor(left/64)*64;x<right;x+=64){if(s.sheet==='cathedral-detail')drawCell(c,s.sheet,((Math.floor(x/64)+Math.floor(y/64))%4+4)%4,0,x,y);else drawCell(c,s.sheet,s.col,s.row,32,32,64,64,x,y,64,64);}
+ for(let y=Math.floor(top/64)*64;y<bottom;y+=64)for(let x=Math.floor(left/64)*64;x<right;x+=64){if(s.sheet==='cathedral-detail')drawCell(c,s.sheet,((Math.floor(x/64)+Math.floor(y/64))%4+4)%4,0,x,y);else if(s.sheet==='masonry'&&s.col===0){const variant=terrainVariant(Math.floor(x/64),Math.floor(y/64));drawCell(c,'weathered-stone',variant%3,Math.floor(variant/3),32,32,64,64,x,y,64,64);}else drawCell(c,s.sheet,s.col,s.row,32,32,64,64,x,y,64,64);}
  // The bright facing edge and dark inner joint stay inside the real collider.
  c.fillStyle=s.edge;c.fillRect(q.x,q.y,2,q.h);c.fillRect(q.x+q.w-2,q.y,1,q.h);c.fillStyle=s.shade;c.fillRect(q.x+2,q.y,2,q.h);c.fillRect(q.x+q.w-5,q.y,3,q.h);c.restore();
 }
