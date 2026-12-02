@@ -1,3 +1,4 @@
+import {authoredBossPose,bossReleaseAt} from './boss-animation.js';
 import {attackSeconds} from './boss-tempo.js';
 import {REGISTERED_RIG,REGISTERED_FEET} from './boss-registration.js';
 import {BOSS_ACTIONS} from './boss-actions.js';
@@ -27,10 +28,11 @@ for(const[id,m]of Object.entries(BOSS_MOTION))for(const[key,a]of Object.entries(
 export const BOSS_RECOVER_STEP=.32;
 const groundImpacts=new Set(['slam','hammer','royalFall','tide','footnote','anchorFall','pendulumFall'].map(k=>PATTERNS[k]));
 export function bossWindup(e){return e.second?(PATTERNS[e.pattern]?.secondWindup||.85):PATTERNS[e.pattern]?.windup||1;}
-export function bossImpactAt(pattern){const a=typeof pattern==='string'?PATTERNS[pattern]:pattern;return a?a.active*(groundImpacts.has(a)?.5:.18):0;}
+export function bossImpactAt(pattern){const native=typeof pattern==='string'?pattern:Object.keys(BOSS_ACTIONS).find(k=>BOSS_ACTIONS[k]===pattern);if(BOSS_ACTIONS[native])return bossReleaseAt(native);const a=typeof pattern==='string'?PATTERNS[pattern]:pattern;return a?a.active*(groundImpacts.has(a)?.5:.18):0;}
 export function bossRecovery(e){const a=PATTERNS[e.pattern];return a?.twice&&!e.second?.5:a?.recover||1;}
 export function bossAttackRow(e){const m=BOSS_MOTION[e.id];return(e.second?m?.second[e.pattern]:null)??m?.rows[e.pattern]??1;}
 export function bossPose(e){
+ const authored=authoredBossPose(e);if(authored)return authored;
  const native=e.boss&&nativeBossPose(e,BOSS_RIG[e.id],BOSS_FEET[e.id]);if(native)return native;
  if(!e.boss||e.dead||['weakened','transition'].includes(e.state))return null;
  const motion=BOSS_MOTION[e.id],rig=BOSS_RIG[e.id];if(!motion)return null;

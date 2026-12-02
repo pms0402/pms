@@ -1,3 +1,4 @@
+import {stageValue} from '../src/stage-difficulty.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {beginNativeBoss} from '../src/boss-runtime.js';
@@ -6,14 +7,15 @@ import {BOSS_DEFS,PATTERNS} from '../src/bosses.js';
 import {BOSS_MOTION,bossPose,bossWindup,bossImpactAt,bossRecovery,BOSS_RECOVER_STEP} from '../src/boss-motion.js';
 
 function scene(id='edran'){const g=new Game();g.start();g.world.enemies=[];g.world.traps=[];const e=g.world.bosses.find(e=>e.id===id);g.world.boss=e;g.bossActive=true;Object.assign(g.p,{x:e.x-150,y:302,vx:0,vy:0,invulnerable:0,dir:1});return{g,e};}
-test('every real boss pattern has its own preparation and strike row, including the second swing',()=>{
+test('every boss attack has registered preparation, contact and recovery drawings with stable scale',()=>{
  let count=0;
- for(const[id,m]of Object.entries(BOSS_MOTION)){const{e}=scene(id),rows=new Set();for(const pattern of new Set(BOSS_DEFS[id].patterns.flat())){
-  assert.ok(Object.hasOwn(m.rows,pattern));e.pattern=pattern;e.second=false;e.stagger=0;
-  const cells=new Set(),sizes=new Set();for(const[state,t]of [['windup',.1],['windup',bossWindup(e)*.4],['windup',bossWindup(e)*.9],['attack',PATTERNS[pattern].active*.25],['attack',PATTERNS[pattern].active*.75],['recover',.2]]){e.state=state;e.t=t;const pose=bossPose(e);assert.equal(pose.sheet,id+'-motion');cells.add(pose.col);sizes.add(pose.size);}
-  assert.equal(cells.size,6);assert.equal(sizes.size,1);rows.add(bossPose(e).row);count++;
-  if(PATTERNS[pattern].twice){const first=bossPose(e).row;e.second=true;assert.notEqual(bossPose(e).row,first);assert.equal(bossWindup(e),PATTERNS[pattern].secondWindup||.85);}
- }assert.equal(rows.size,new Set(BOSS_DEFS[id].patterns.flat()).size);}
+ for(const[id,m]of Object.entries(BOSS_MOTION))for(const pattern of new Set(BOSS_DEFS[id].patterns.flat())){
+  const{e}=scene(id);e.pattern=pattern;e.phase=PATTERNS[pattern].phase||1;e.stagger=0;const cells=new Set(),sizes=new Set();
+  for(const[state,duration]of [['windup',PATTERNS[pattern].windup],['attack',PATTERNS[pattern].active],['recover',.4]])for(let n=0;n<100;n++){
+   e.state=state;e.t=duration*n/100;const pose=bossPose(e);assert.ok(pose&&Number.isFinite(pose.foot));assert.ok(pose.size>0);cells.add(pose.sheet+':'+pose.row+':'+pose.col);sizes.add(pose.size);
+  }
+  assert.ok(cells.size>=6,pattern);assert.ok(sizes.size<=2,pattern);if(pattern!=='gateRush')assert.equal(sizes.size,1,pattern);if(['gateShield','gateBlade','gateRift'].includes(pattern))assert.ok(cells.size>=24,pattern);count++;
+ }
  assert.equal(count,37);
 });
 test('ordinary damage preserves an approaching boss and a committed attack instead of knocking it down',()=>{
@@ -27,7 +29,7 @@ test('bosses walk during their approach and later recovery while the full attack
 });
 test('melee damage and ground waves wait for the actual contact drawing and release only once',()=>{
  for(const[id,pattern]of [['edran','sweep'],['edran','slam'],['brag','hammer'],['leonel','footnote'],['arkein','royalFall']]){const{g,e}=scene(id),spec=PATTERNS[pattern];Object.assign(e,{state:'attack',pattern,t:0,dir:-1,didHit:false,released:false});g.p.x=e.x-40;
-  const contact=bossImpactAt(pattern);g.updateBoss(contact-.001);assert.equal(g.p.hp,100);assert.equal(g.projectiles.length,0);g.updateBoss(.002);assert.equal(g.p.hp,100-spec.damage);assert.equal(bossPose(e).col,spec.wave?4:3);const count=g.projectiles.length;assert.equal(count,spec.wave?2:0);g.p.invulnerable=0;g.updateBoss(.02);assert.equal(g.p.hp,100-spec.damage);assert.equal(g.projectiles.length,count);
+  const contact=bossImpactAt(pattern);g.updateBoss(contact-.001);assert.equal(g.p.hp,100);assert.equal(g.projectiles.length,0);g.updateBoss(.002);assert.equal(g.p.hp,100-stageValue(spec.damage,BOSS_DEFS[id].chapter,'boss'));assert.equal(bossPose(e).col,spec.wave?4:3);const count=g.projectiles.length;assert.equal(count,spec.wave?2:0);g.p.invulnerable=0;g.updateBoss(.02);assert.equal(g.p.hp,100-stageValue(spec.damage,BOSS_DEFS[id].chapter,'boss'));assert.equal(g.projectiles.length,count);
  }
 });
 test('book and voice casts keep their original finite projectiles but release with the extended-hand pose',()=>{

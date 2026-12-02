@@ -1,3 +1,4 @@
+import {stageValue} from './stage-difficulty.js';
 import {attackSeconds,recoverySeconds} from './boss-tempo.js';
 const attack=(kind,windup,active,recover,reach,damage,extra={})=>({kind,windup:attackSeconds(windup),active:attackSeconds(active),recover:recoverySeconds(recover),reach,damage,...extra});
 export const MINIBOSSES={
@@ -11,4 +12,4 @@ export const MINIBOSSES={
 };
 export const MINIBOSS_IDS=Object.keys(MINIBOSSES);
 export const MINIBOSS_SHEETS=Object.fromEntries(MINIBOSS_IDS.map(id=>['mini-'+id,[6,9,128]]));
-export function appendMinibosses(w){w.minibosses=Object.values(MINIBOSSES).map(d=>({id:'mini-'+d.id,type:d.id,miniboss:true,rank:d.chapter-1,x:d.x,y:d.y,homeX:d.x,homeY:d.y,w:d.w,h:d.h,hp:d.hp,maxHp:d.hp,vx:0,vy:0,dir:-1,state:'idle',t:0,cooldown:1.2,stagger:0,hit:0,walk:0,gaitPhase:0,dead:false,deathT:0,active:false,attackIndex:-1,cycle:0,poise:0,hits:new Set()}));}
+export function appendMinibosses(w){w.minibosses=Object.values(MINIBOSSES).map(d=>({id:'mini-'+d.id,type:d.id,miniboss:true,rank:d.chapter-1,x:d.x,y:d.y,homeX:d.x,homeY:d.y,w:d.w,h:d.h,chapter:d.chapter,hp:stageValue(d.hp,d.chapter,'mini','hp'),maxHp:stageValue(d.hp,d.chapter,'mini','hp'),vx:0,vy:0,dir:-1,state:'idle',t:0,cooldown:1.2,stagger:0,hit:0,walk:0,gaitPhase:0,dead:false,deathT:0,active:false,attackIndex:-1,cycle:0,poise:0,hits:new Set()}));}

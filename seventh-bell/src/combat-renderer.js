@@ -1,3 +1,5 @@
+import {detailedTether} from './boss-spectacle.js';
+import {inks} from './boss-pixels.js';
 import {bossFieldEffect,bossObstacleTell,bossProjectileAccent,clonePose,bossSteelEffect} from './boss-fx.js';
 import {inCathedralBay} from './cathedral-presentation.js';
 import {cathedralTerrain} from './cathedral-renderer.js';
@@ -12,7 +14,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function atlasObject(c,col,row,x,y,w,h){const im=sprite('combat-atlas',col,row),b=im.opaqueBounds;paintSprite(c,im,b.x,b.y,b.w,b.h,Math.round(x-w/2),Math.round(y-h),Math.round(w),Math.round(h));}
 const shotCells={arrow:[0,0],note:[1,0],lowNote:[0,2],fireball:[2,0],ember:[2,0],paperKnife:[3,0],page:[3,0],sunbolt:[4,0],harpoon:[5,0],lanternPearl:[0,1],resonance:[1,2],metalShard:[2,1],anchor:[3,1],ironWeight:[4,1],hook:[5,1],choirWave:[0,2],bellWave:[1,2]};
 export function renderProjectile(c,q,g){const coords=shotCells[q.kind];if(!coords)return false;
- if(q.tether){const owner=g.world.bosses.find(e=>e.id===q.owner);if(owner){c.save();c.strokeStyle='#242a2a';c.lineWidth=3;c.beginPath();c.moveTo(owner.x,owner.y-48);c.lineTo(q.x,q.y);c.stroke();c.strokeStyle='#c5b48c';c.lineWidth=1;c.setLineDash([3,3]);c.stroke();c.restore();}}
+ if(q.tether){const owner=g.world.bosses.find(e=>e.id===q.owner);if(owner){c.save();detailedTether(c,{x:owner.x+owner.dir*18,y:owner.y-Math.min(48,owner.h*.55)},q,inks(owner.id),true);c.restore();}}
  const long=['arrow','harpoon','paperKnife','hook'].includes(q.kind),big=['anchor','ironWeight'].includes(q.kind),wave=['choirWave','bellWave','lowNote'].includes(q.kind),w=big?34:long?29:wave?34:19,h=big?32:long?12:wave?28:19;
  c.save();c.translate(Math.round(q.x),Math.round(q.y));c.rotate(long?Math.atan2(q.vy,q.vx):0);atlasObject(c,...coords,0,h/2,w,h);if(q.destructible){c.fillStyle='#f1eed4';c.fillRect(-2,-h/2-4,4,1);}c.restore();bossProjectileAccent(c,q);return true;
 }

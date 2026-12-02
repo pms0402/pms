@@ -29,6 +29,7 @@ export function bossPreparation(r,e){
  const following=followupCharge(e,d);if(e.state!=='windup'&&following===null)return false;
  const progress=clamp(following===null?e.t/(e.prep||d.windup):following);
  const tip=registeredWeaponTip(e)||{x:e.x+e.dir*18,y:e.y-e.h*.65};
+ if(tip.pose?.authored){if(progress>.9){const c=r.c;c.save();glint(c,tip.x,tip.y,palette(e.miniboss?e.type:e.id),3);c.restore();}return true;}
  detailedCharge(r,e,tip,progress);return true;
 }
 

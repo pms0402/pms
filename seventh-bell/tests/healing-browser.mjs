@@ -9,7 +9,7 @@ const browser=await launchBrowser(),errors=[],report=[];
 async function boot(touch=false){
  const context=await browser.newContext({viewport:touch?{width:1024,height:768}:{width:1440,height:900},hasTouch:touch,isMobile:touch}),p=await context.newPage();
  p.on('pageerror',e=>errors.push(e.stack));
- const seed=newProfile();Object.assign(seed,{started:true,hp:30,flasks:0,position:{x:145,y:302}});seed.tutorial.state='done';seed.flags.letter=true;
+ const seed=newProfile();Object.assign(seed,{started:true,hp:30,flasks:0,position:{x:145,y:302}});seed.tutorial.state='done';seed.flags.letter=true;seed.story.scenes=['arrival-1'];
  await p.addInitScript(({seed,key})=>{if(!localStorage.getItem(key)){localStorage.setItem(key,JSON.stringify(seed));localStorage.setItem('eldermere.save.v1','untouched');localStorage.setItem('voidrun','untouched');}},{seed,key:SAVE_KEY});
  await p.goto(base+'?test=1');await p.waitForFunction(()=>window.__seventh,null,{timeout:120000});await p.click('#begin');
  return{p,context};

@@ -11,8 +11,8 @@ test('boss and miniboss HP, damage, range, defenses, rewards and walking statist
  for(const[id,d]of Object.entries(MINIBOSSES))d.attacks.forEach((a,i)=>{const b=baseline.miniTimings[id][i];assert.equal(a.windup,b[0]/BOSS_ATTACK_RATE);assert.equal(a.active,b[1]/BOSS_ATTACK_RATE);assert.equal(a.recover,b[2]/BOSS_RECOVERY_RATE);assert.ok(a.windup>.8);});
 });
 
-for(const type of Object.keys(SPECIES))test(type+' keeps the exact published 480-step movement, attacks, damage and projectile trace',()=>{
- const g=new Game();g.start();g.profile.tutorial.state='done';g.world.enemies=[];g.world.minibosses=[];g.world.traps=[];g.world.sanctuaries=[];g.world.gates=[];g.world.movers=[];g.world.routeWalls=[];g.world.waterAreas=[];g.world.waterPlatforms=[];g.world.platforms=[{x:0,y:302,w:2500,h:1800}];g.updateBoss=()=>{};g.resetPlayer({x:360,y:302});g.p.invulnerable=999;const e=makeSpecies(enemy('e2000','watchman',540,SPECIES[type].flying?250:302),type);g.world.enemies=[e];const trace=[];
+for(const type of Object.keys(SPECIES))test(type+' keeps the published 480-step AI and projectile trace at normalized HP',()=>{
+ const g=new Game();g.start();g.profile.tutorial.state='done';g.world.enemies=[];g.world.minibosses=[];g.world.traps=[];g.world.sanctuaries=[];g.world.gates=[];g.world.movers=[];g.world.routeWalls=[];g.world.waterAreas=[];g.world.waterPlatforms=[];g.world.platforms=[{x:0,y:302,w:2500,h:1800}];g.updateBoss=()=>{};g.resetPlayer({x:360,y:302});g.p.invulnerable=999;const e=makeSpecies(enemy('e2000','watchman',540,SPECIES[type].flying?250:302),type);Object.assign(e,{hp:SPECIES[type].hp,maxHp:SPECIES[type].hp});g.world.enemies=[e];const trace=[];
  for(let n=0;n<480;n++){if(n===120||n===300)g.press('attack');g.update(1/120,{right:n>=10&&n<55,left:n>=220&&n<250});if(n%4===0)trace.push([g.p.x,g.p.y,g.p.vx,g.p.hp,g.p.stamina,g.p.action?.kind,g.p.action?.t,e.x,e.y,e.vx,e.vy,e.state,e.t,e.hp,e.cooldown,g.projectiles.map(q=>[q.x,q.y,q.vx,q.vy,q.life,q.damage,q.range,q.kind])]);}assert.equal(hash(trace),baseline.normal[type]);
 });
 
@@ -27,6 +27,6 @@ test('every main boss releases only after its shortened windup and keeps a reada
 
 test('visible main and mini weapon trails use the very segment used for contact, and ending poses keep the final swing row',()=>{
  const g=new Game();g.start();g.world.enemies=[];g.world.minibosses=[];g.world.traps=[];g.world.sanctuaries=[];g.bossActive=true;const e=g.world.boss;e.phase=1;g.p.invulnerable=999;g.resetPlayer({x:e.x-70,y:302});beginNativeBoss(g,e,'gateBlade');tick(g,BOSS_ACTIONS.gateBlade.windup+.06);assert.ok(e.steel);const geometry=bossSteel(e,113,61);for(const k of['ax','ay','bx','by'])assert.equal(e.steel[k],geometry[k]);assert.equal(e.steel.radius,4);
- Object.assign(e,{phase:2,pattern:'royalFour',id:'arkein',state:'recover',endRow:1,t:.15,stagger:0});assert.equal(bossPose(e).row,1);e.t=.02;e.endCol=5;assert.equal(bossPose(e).col,5);e.endCol=2;assert.equal(bossPose(e).col,2);
+ Object.assign(e,{phase:2,pattern:'royalFour',id:'arkein',state:'recover',endRow:1,t:.15,stagger:0});assert.equal(bossPose(e).role,'recover');assert.equal(bossPose(e).sheet,'arkein-phase2-attack');assert.ok(bossPose(e).frame>=12);e.t=.02;assert.equal(bossPose(e).frame,12);
  const h=new Game();h.start();h.world.enemies=[];h.world.traps=[];h.world.sanctuaries=[];h.updateBoss=()=>{};const m=h.world.minibosses.find(e=>e.type==='censer');h.world.minibosses=[m];h.resetPlayer({x:m.x+40,y:m.y});h.p.invulnerable=999;m.active=true;beginMiniboss(h,m,0);for(let n=0;n<160&&!m.steel;n++){h.clock+=1/120;updateMiniboss(h,m,1/120);}assert.ok(m.steel);const s=minibossSteel(m,MINIBOSSES.censer.attacks[0]);for(const k of['ax','ay','bx','by'])assert.equal(m.steel[k],s[k]);assert.equal(m.steel.radius,8);
 });

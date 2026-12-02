@@ -1,3 +1,4 @@
+import {stageValue} from '../src/stage-difficulty.js';
 import {attackSeconds,recoverySeconds} from '../src/boss-tempo.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -43,7 +44,7 @@ test('context selection restricts counters, anchors and late combos and is not r
 });
 test('shield reductions, hit-triggered counters and shieldless/cloakless phase art are real',()=>{
  const{g,e}=scene();beginNativeBoss(g,e,'gateShield');e.shielding=true;e.dir=-1;assert.equal(g.damageEnemy(e,100,1),undefined);assert.equal(e.hp,818);g.p.x=e.x+30;g.damageEnemy(e,100,-1);assert.equal(e.hp,718);
- for(const id of ['edran','arkein']){const s=scene(id);s.e.phase=2;for(const key of ACTION_SETS[id][1]){beginNativeBoss(s.g,s.e,key);assert.equal(bossPose(s.e).sheet,id==='edran'?'edran-unshielded':'arkein-uncloaked');}}
+ for(const id of ['edran','arkein']){const s=scene(id);s.e.phase=2;for(const key of ACTION_SETS[id][1]){beginNativeBoss(s.g,s.e,key);assert.equal(bossPose(s.e).sheet,id+'-phase2-attack');}}
  const k=scene('arkein');k.g.p.x=k.e.x-40;beginNativeBoss(k.g,k.e,'royalGuard');bossTick(k.g,1.08);assert.equal(k.e.counterAt,undefined);const hp=k.e.hp;k.g.damageEnemy(k.e,100,1);assert.equal(k.e.hp,hp-15);assert.ok(k.e.counterAt-k.e.t>=attackSeconds(.59));bossTick(k.g,attackSeconds(.59));assert.ok(!k.e.events.has('riposte'));bossTick(k.g,attackSeconds(.03));assert.ok(k.e.events.has('riposte'));
 });
 test('silence blocks Q only inside the active zone and voice steps are real colliders',()=>{
@@ -91,7 +92,7 @@ test('ordinary projectile hits the body when it reaches the player before any re
  const{g}=smallScene('crossbow');g.p.x=300;g.p.dir=1;g.p.invulnerable=0;g.startAttack('light1');const a=g.p.action;a.t=(a.spec.windup+a.spec.end)/2;g.resolveAttack(a);g.spawnShot(240,275,24000,0,20,'native-fixture','arrow',1000);const q=g.projectiles.at(-1);q.destructible=true;g.updateProjectiles(1/120);assert.equal(q.destroyed,undefined);assert.equal(g.p.hp,80);
 });
 test('all 21 species inhabit their own chapters with separate movement and combat pose groups',()=>{
- const g=new Game();assert.equal(Object.keys(SPECIES).length,21);assert.deepEqual(CHAPTER_ENEMIES.map(a=>a.length),Array(7).fill(3));for(const id of Object.keys(SPECIES)){const d=SPECIES[id],members=g.world.enemies.filter(e=>e.type===id);assert.ok(members.length,id);assert.ok(members.every(e=>e.rank===d.chapter-1&&e.maxHp===d.hp));const e=members[0];e.state='idle';e.stagger=0;assert.equal(nativeEnemyPose(e).gait,true);assert.notEqual(nativeEnemyPose(e).sheet,d.sheet);e.state='windup';assert.equal(nativeEnemyPose(e).row,d.slot*3+1);e.dead=true;assert.equal(nativeEnemyPose(e).row,d.slot*3+2);}assert.equal(g.world.enemies.filter(e=>['watchman','cantor','wisp'].includes(e.type)).length,0);
+ const g=new Game();assert.equal(Object.keys(SPECIES).length,21);assert.deepEqual(CHAPTER_ENEMIES.map(a=>a.length),Array(7).fill(3));for(const id of Object.keys(SPECIES)){const d=SPECIES[id],members=g.world.enemies.filter(e=>e.type===id);assert.ok(members.length,id);assert.ok(members.every(e=>e.rank===d.chapter-1&&e.maxHp===stageValue(d.hp,d.chapter,'enemy','hp')));const e=members[0];e.state='idle';e.stagger=0;assert.equal(nativeEnemyPose(e).gait,true);assert.notEqual(nativeEnemyPose(e).sheet,d.sheet);e.state='windup';assert.equal(nativeEnemyPose(e).row,d.slot*3+1);e.dead=true;assert.equal(nativeEnemyPose(e).row,d.slot*3+2);}assert.equal(g.world.enemies.filter(e=>['watchman','cantor','wisp'].includes(e.type)).length,0);
 });
 test('ranged species fire different finite projectiles; homing pearls turn slowly and remain breakable',()=>{
  for(const [id,kind,count] of [['crossbow','arrow',1],['choirghost','note',3],['paperghost','paperKnife',1],['royalmage','sunbolt',1],['harpooner','harpoon',1],['lanternwraith','lanternPearl',1],['resonator','resonance',3]]){const{g,e}=smallScene(id);e.cooldown=0;updateNativeEnemy(g,e,.01);assert.equal(e.state,'windup',id);Object.assign(e,{t:e.prep-.001});updateNativeEnemy(g,e,.002);assert.equal(g.projectiles.length,count,id);assert.ok(g.projectiles.every(q=>q.kind===kind&&q.destructible&&q.range<=430));if(id==='royalmage')assert.equal(g.combatFields.length,1);if(id==='harpooner'){assert.ok(e.cooldown<=0);updateNativeEnemy(g,e,.3);assert.ok(e.cooldown>=1.3);}if(id==='lanternwraith'){const q=g.projectiles[0],angle=Math.atan2(q.vy,q.vx);g.p.y-=130;prepareProjectile(g,q,.1);assert.ok(Math.abs(Math.atan2(Math.sin(Math.atan2(q.vy,q.vx)-angle),Math.cos(Math.atan2(q.vy,q.vx)-angle)))<=.056);}}

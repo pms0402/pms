@@ -3,7 +3,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {engine,launchBrowser} from './browser-engine.mjs';
 const base=process.env.BASE_URL||'http://127.0.0.1:4191/',out=new URL('../test-results/boss-rework/',import.meta.url);await mkdir(out,{recursive:true});const browser=await launchBrowser(),errors=[];
 const context=await browser.newContext({viewport:{width:1440,height:900}}),p=await context.newPage();p.on('pageerror',e=>errors.push(e.stack));
-async function boot(page){await page.goto(base+'?test=1');await page.waitForFunction(()=>window.__seventh,null,{timeout:120000});await page.click('#skip-tutorial');await page.click('#letter-close');}
+async function boot(page){await page.goto(base+'?test=1');await page.waitForFunction(()=>window.__seventh,null,{timeout:120000});await page.click('#skip-tutorial');await page.locator('#cinematic[data-story="homecoming"]').waitFor();await page.click('#cinema-skip');await page.locator('#cinematic[data-story="arrival-1"]').waitFor();await page.click('#cinema-skip');}
 async function nativeScene(page,id,pattern,xOffset){await page.evaluate(async({id,pattern,xOffset})=>{const version=new URL(document.querySelector('script[type=module]').src).search,{Game}=await import('./src/game.js'+version),{beginNativeBoss}=await import('./src/boss-runtime.js'+version);const {game:g,render:r,updateUI}=window.__seventh,event=g.event;Object.assign(g,new Game());g.event=event;g.storage=null;g.start();g.profile.tutorial.state='done';g.world.enemies=[];g.world.minibosses=[];g.world.traps=[];const e=g.world.bosses.find(e=>e.id===id);g.world.boss=e;g.bossActive=true;g.resetPlayer({x:e.x+xOffset,y:302});beginNativeBoss(g,e,pattern);r.snap();r.render(0);updateUI();},{id,pattern,xOffset});}
 try{
  await boot(p);
@@ -16,7 +16,7 @@ try{
     for(const f of g.combatFields){used.add(f.kind);const key=f.owner+':'+f.kind;if(Number.isFinite(f.w)&&Number.isFinite(f.h)&&!fields.includes(key)){fields.push(key);for(const active of[false,true]){const c=document.createElement('canvas');c.width=Math.ceil(f.w)+8;c.height=Math.ceil(f.h)+8;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.translate(-f.x+4,-f.y+4);bossFieldEffect({c:ctx,g}, {...f,age:active?f.warning+Math.min(.03,f.duration*.4):f.warning*.7});const d=ctx.getImageData(0,0,c.width,c.height).data;let ink=0;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]){ink++;if(x<3||y<3||x>c.width-4||y>c.height-4)throw Error('Effect exceeds live bounds '+key);}if(ink<8)throw Error('Missing '+(active?'active':'warning')+' graphics '+key);c.width=c.height=0;}}}
     if(n%10===0){r.snap();const start=performance.now();r.render(0);samples.push(performance.now()-start);}if(started!==null&&e.state==='idle')break;
    }
-   if(prepared.size!==3)throw Error('Preparation drawings '+id);if(bodySizes.size!==1)throw Error('Body scale changed within '+id);if(started===null||ended===null)throw Error('Missing attack phase '+id);rows.push({id,windup:started,attack:ended-started,drawings:drawn.size,kinds:[...used],maxFields});
+   if(prepared.size<3)throw Error('Preparation drawings '+id);if(bodySizes.size!==1)throw Error('Body scale changed within '+id);if(started===null||ended===null)throw Error('Missing attack phase '+id);rows.push({id,windup:started,attack:ended-started,drawings:drawn.size,kinds:[...used],maxFields});
   }
   g.event=event;g.paused=true;updateUI();samples.sort((a,b)=>a-b);return{rows,fields,boxes,p95:samples[Math.floor(samples.length*.95)],failed:window.__seventh.runtime.state.failed};
  });

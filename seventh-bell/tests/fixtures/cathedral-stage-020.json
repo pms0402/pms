@@ -1,0 +1,17 @@
+{
+  "cycle": {
+    "canonicalHash": "0fd2776520018eea84e3ce4e826fa0d0b24c97d93ee479d8afc9870ed48ad463",
+    "hp": 86,
+    "enemy": 116
+  },
+  "combo": {
+    "canonicalHash": "4b8e83e82ed23c3047f7f9230c8e24fa8bc93d078bd1681521586ee2c496fa7b",
+    "hp": 118,
+    "enemy": 38
+  },
+  "plunge": {
+    "canonicalHash": "1e99e9f0a21ee81a263810e9536e9bb69c9762bafe1b5da7c6a073bb021d7db3",
+    "hp": 118,
+    "enemy": 72
+  }
+}

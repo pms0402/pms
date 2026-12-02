@@ -24,7 +24,7 @@ export function bossMotionEchoes(r,e){
  for(let n=track.samples.length-(attack?2:1);n>=0&&drawn<2;n--){
   const q=track.samples[n],age=now-q.time;if(age<.015||age>.16)continue;
   const im=sprite(q.pose.sheet,q.pose.col,q.pose.row),scale=q.pose.size/(e.miniboss?128:192);
-  c.save();c.globalAlpha=.11*(1-age/.16);c.translate(Math.round(q.x),Math.round(q.y));if(q.dir<0)c.scale(-1,1);
+  c.save();c.globalAlpha=(pose.authored?.035:.11)*(1-age/.16);c.translate(Math.round(q.x),Math.round(q.y));if(q.dir<0)c.scale(-1,1);
   paintSprite(c,im,-q.pose.root*scale,-q.pose.foot*scale,q.pose.size,q.pose.size);c.restore();drawn++;
  }
 }

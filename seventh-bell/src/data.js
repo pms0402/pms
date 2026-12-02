@@ -1,3 +1,4 @@
+import {NARRATIVE_IDS,narrativeAvailable} from './narrative.js';
 import {newStory,STORY_ORDER,ENDING_TITLES} from './story.js';
 import {MINIBOSS_IDS} from './miniboss-data.js';
 import {newWorkmanship,WORK_KEYS,workLimit,workLevel,trainingRank,bellCount} from './upgrades.js';
@@ -40,6 +41,8 @@ export function validProfile(p){
  const chapters=legacy||(['marie','brag'].every(k=>[null,'slain','freed'].includes(p.flags[k]))&&['voice','forge','choir','coolant','hymn','ledger','slag'].every(k=>typeof p.flags[k]==='boolean')&&(!p.flags.marie||!!p.flags.edran)&&(!p.flags.brag||!!p.flags.marie)&&(!p.flags.voice||!!p.flags.marie)&&(!p.flags.forge||!!p.flags.brag));
  if(!chapters)return false;
  if(p.version>=12&&(!p.story||!Array.isArray(p.story.seen)||new Set(p.story.seen).size!==p.story.seen.length||!p.story.seen.every(id=>STORY_ORDER.includes(id)&&!!p.flags[id])||p.story.pending!==null&&(!STORY_ORDER.includes(p.story.pending)||!p.flags[p.story.pending]||p.story.seen.includes(p.story.pending))||p.story.endingSeen!==null&&(!Object.hasOwn(ENDING_TITLES,p.story.endingSeen)||p.story.endingSeen!==p.flags.ending)))return false;
+ if(p.story?.scenes!==undefined&&(!Array.isArray(p.story.scenes)||p.story.scenes.length>NARRATIVE_IDS.length||new Set(p.story.scenes).size!==p.story.scenes.length||!p.story.scenes.every(id=>NARRATIVE_IDS.includes(id)&&narrativeAvailable(p,id))))return false;
+ if(p.story?.scenePending!==undefined&&p.story.scenePending!==null&&(!NARRATIVE_IDS.includes(p.story.scenePending)||!narrativeAvailable(p,p.story.scenePending)))return false;
  if(p.version>=11&&(!p.workmanship||!WORK_KEYS.every(k=>nat(p.workmanship[k],workLimit(p,k)))||!nat(p.training,Math.floor(Number.MAX_SAFE_INTEGER/16))||p.training>0&&!p.flags.brag))return false;
  if(p.version>=10&&(!p.journeys||!JOURNEYS.every(j=>typeof p.journeys[j.id]==='boolean')||!p.journeyDevices||typeof p.journeyDevices.railLatch!=='boolean'))return false;
  if(p.version>=9&&(!p.routes||!ROUTE_KEYS.every(k=>typeof p.routes[k]==='boolean')||!p.machines||typeof p.machines!=='object'||Array.isArray(p.machines)||!Object.entries(p.machines).every(([id,m])=>[...MACHINE_IDS,...(p.version>=10?JOURNEY_LIFTS:[])].includes(id)&&m&&Number.isFinite(m.x)&&m.x>=0&&(JOURNEY_LIFTS.includes(id)?validTravelX(m.x):m.x<=WORLD_WIDTH)&&Number.isFinite(m.y)&&m.y>=-1240&&m.y<=650&&Number.isFinite(m.target)&&m.target>=-1240&&m.target<=650&&Number.isFinite(m.time)&&m.time>=0&&m.time<1e9)))return false;

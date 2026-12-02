@@ -1,3 +1,4 @@
+import {stageValue} from './stage-difficulty.js';
 import {creatureGaitPose,FOE_GAIT_SOURCES} from './creature-motion.js';
 const rows=[
  ['patrol','성벽 순찰병','guard',88,22,48,46,.76,2,66],['crossbow','폐허 석궁병','ranged',68,22,46,42,1.05,1,250],['raven','성벽 까마귀','dive',58,32,26,85,.9,1,210],
@@ -10,7 +11,7 @@ const rows=[
 ];
 export const SPECIES=Object.fromEntries(rows.map(([id,name,role,hp,w,h,speed,windup,combo,reach],i)=>[id,{id,name,role,hp,w,h,speed,windup,combo,reach,chapter:1+Math.floor(i/3),slot:i%3,sheet:'foes-'+(1+Math.floor(i/3)),flying:['dive','notes','paper','lantern','resonator'].includes(role)}]));
 export const CHAPTER_ENEMIES=Array.from({length:7},(_,i)=>Object.keys(SPECIES).slice(i*3,i*3+3));
-export function makeSpecies(e,id){const d=SPECIES[id];return{...e,type:id,rank:d.chapter-1,w:d.w,h:d.h,hp:d.hp,maxHp:d.hp,flying:d.flying,cooldown:1.4,guardHits:0,attackCycle:0,beat:0,elite:!!e.elite};}
+export function makeSpecies(e,id){const d=SPECIES[id];return{...e,type:id,rank:d.chapter-1,w:d.w,h:d.h,hp:stageValue(d.hp,d.chapter,'enemy','hp'),maxHp:stageValue(d.hp,d.chapter,'enemy','hp'),flying:d.flying,cooldown:1.4,guardHits:0,attackCycle:0,beat:0,elite:!!e.elite};}
 export function nativeEnemyPose(e){const d=SPECIES[e.type];if(!d)return null;let row=d.slot*3,col=0;
  if(e.dead){row+=2;col=Math.min(5,3+Math.floor(e.deathT*3));}
  else if(e.stagger>0){row+=2;col=2;}

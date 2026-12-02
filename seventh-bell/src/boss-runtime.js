@@ -1,5 +1,6 @@
 import {BOSS_ATTACK_RATE,attackSeconds,attackTime,bossFieldTiming,quickenBossShot} from './boss-tempo.js';
 import {bossCutCue,bossCastCue} from './boss-cues.js';
+import {contactOnBody} from './cathedral-presentation.js';
 import {bossSteel} from './boss-strikes.js';
 import {BOSS_ACTIONS,selectBossAction} from './boss-actions.js';
 import {BOSS_DEFS} from './bosses.js';
@@ -16,8 +17,8 @@ function shot(g,e,kind,x,y,vx,vy,damage,range=450,extra={}){g.spawnShot(x,y,vx,v
 function aimShot(g,e,kind,damage,angleOffset=0,speed=180,origin=null,extra={}){const x=origin?.x??e.x+e.dir*20,y=origin?.y??e.y-49,angle=Math.atan2(e.aim.y-y,e.aim.x-x)+angleOffset;return shot(g,e,kind,x,y,Math.cos(angle)*speed,Math.sin(angle)*speed,damage,500,extra);}
 function onceAt(e,key,at,fn){if(e.t>=at&&!e.events.has(key)){e.events.add(key);fn();}}
 function once(e,key,at,fn){onceAt(e,key,attackSeconds(at),fn);}
-function harm(g,e,damage,segment){if(!e.hitBeats.has(e.beat||0)&&bladeTouches(segment,body(g.p),4)&&clearLine(g,segment.ax,segment.ay,g.p.x,g.p.y-25)){e.hitBeats.add(e.beat||0);g.hurt(damage,e);}}
-function cut(g,e,damage,length=110,y=42,extra={}){const segment=bossSteel(e,length,y,extra.slope||0);e.steel={...segment,life:attackSeconds(.16),max:attackSeconds(.16),at:g.clock,radius:4,kind:extra.kind||'cut'};harm(g,e,damage,segment);if(!e.events.has('swordSound'+(e.beat||0))){e.events.add('swordSound'+(e.beat||0));bossCutCue(g,e,segment);}return segment;}
+function harm(g,e,damage,segment){if(!e.hitBeats.has(e.beat||0)&&bladeTouches(segment,body(g.p),4)&&clearLine(g,segment.ax,segment.ay,g.p.x,g.p.y-25)){e.hitBeats.add(e.beat||0);if(g.hurt(damage,e))return contactOnBody([segment],body(g.p));}return null;}
+function cut(g,e,damage,length=110,y=42,extra={}){const segment=bossSteel(e,length,y,extra.slope||0);e.steel={...segment,life:attackSeconds(.16),max:attackSeconds(.16),at:g.clock,radius:4,kind:extra.kind||'cut'};const contact=harm(g,e,damage,segment);if(!e.events.has('swordSound'+(e.beat||0))){e.events.add('swordSound'+(e.beat||0));bossCutCue(g,e,segment,contact);}return segment;}
 function scheduled(g,e,delay,fn){e.pending??=[];e.pending.push({at:g.clock+attackSeconds(delay),fn});}
 function prepareSteps(g,e,style='voice'){
  const d=BOSS_DEFS[e.id],mid=(d.left+d.right)/2;
@@ -28,7 +29,7 @@ function bossBeatPose(e,beat,waiting){e.poseRow=7;e.poseCol=Math.min(5,beat*2+(w
 
 const CONTROLLERS={
  edran(g,e,a){
-  if(e.pattern==='gateShield'){e.shielding=true;e.vx=e.dir*42;if(Math.abs(g.p.x-e.x)<76||attackTime(e)>1.05){once(e,'bash',0,()=>{e.shielding=false;cut(g,e,a.damage,65,29);});if(attackTime(e)>.18+1.05)finish(e);}}
+  if(e.pattern==='gateShield'){e.shielding=true;e.vx=e.dir*42;if(Math.abs(g.p.x-e.x)<76||attackTime(e)>1.05){once(e,'bash',0,()=>{e.bashAt=e.t;e.shielding=false;cut(g,e,a.damage,65,29);});if(attackTime(e)>.18+1.05)finish(e);}}
   if(e.pattern==='gateBlade')once(e,'cut',.05,()=>cut(g,e,a.damage,113,61));
   if(e.pattern==='gateCounter')once(e,'counter',.06,()=>{e.queuedRiposte=false;e.shielding=false;cut(g,e,a.damage,91,39);});
   if(e.pattern==='gateRift')once(e,'ground',.18,()=>{cut(g,e,a.damage,83,30,{slope:26});if(e.state!=='attack')return;field(g,e,{kind:'crack',x:e.aim.x-42,y:292,w:84,h:10,warning:.45,duration:2.2,damage:23,color:'#e0b587'});});
@@ -108,7 +109,7 @@ const CONTROLLERS={
  }
 };
 function finish(e){e.endCol=e.poseCol??4;e.endRow=e.poseRow??BOSS_ACTIONS[e.pattern]?.row;if(e.phase===2&&e.pattern==='gateRush'&&e.hp<e.maxHp*.28&&!e.wallStun)e.followup='gateBlade';if(e.phase===2&&e.pattern==='chainCast')e.followup='anvilStrike';if(e.phase===2&&e.pattern==='bookMaze')e.followup='recordBlades';if(e.phase===2&&e.pattern==='voiceStairs')e.followup='choirShards';if(e.phase===2&&e.pattern==='anchorThrow')e.followup='lighthouseAim';if(e.phase===2&&e.pattern==='royalFirst'&&e.attackIndex%2===0)e.followup='dawnThrust';e.state='recover';e.t=0;e.vx=0;e.shielding=false;e.poseRow=null;e.poseCol=null;}
-export function beginNativeBoss(g,e,pattern){const a=BOSS_ACTIONS[pattern];if(!a)return false;const d=BOSS_DEFS[e.id];e.native=true;e.wallStun=false;e.pattern=pattern;e.state='windup';e.t=0;e.vx=0;e.dir=Math.sign(g.p.x-e.x)||e.dir;e.aim={x:clamp(g.p.x,d.left+70,d.right-70),y:g.p.y-25};e.events=new Set();e.hitBeats=new Set();e.beat=0;e.attackSerial=(e.attackSerial||0)+1;e.counterAt=undefined;e.shielding=!!a.guard&&e.phase===1;e.poseRow=null;e.poseCol=null;e.endRow=null;e.endCol=null;e.history??=[];e.history.push(pattern);e.history=e.history.slice(-4);e.attackIndex++;if(pattern==='invertedPage')e.destination={x:g.p.x<(d.left+d.right)/2?d.right-170:d.left+170,y:170};if(pattern==='seventhPeal'){e.moveTo={x:(d.left+d.right)/2,y:302};e.pealInterval=e.phase===2&&e.hp<e.maxHp*.27?.78:.85;}g.sound('bossPrepare',{bossStyle:e.id});return true;}
+export function beginNativeBoss(g,e,pattern){const a=BOSS_ACTIONS[pattern];if(!a)return false;const d=BOSS_DEFS[e.id];e.native=true;e.wallStun=false;e.bashAt=null;e.pattern=pattern;e.state='windup';e.t=0;e.vx=0;e.dir=Math.sign(g.p.x-e.x)||e.dir;e.aim={x:clamp(g.p.x,d.left+70,d.right-70),y:g.p.y-25};e.events=new Set();e.hitBeats=new Set();e.beat=0;e.attackSerial=(e.attackSerial||0)+1;e.counterAt=undefined;e.shielding=!!a.guard&&e.phase===1;e.poseRow=null;e.poseCol=null;e.endRow=null;e.endCol=null;e.history??=[];e.history.push(pattern);e.history=e.history.slice(-4);e.attackIndex++;if(pattern==='invertedPage')e.destination={x:g.p.x<(d.left+d.right)/2?d.right-170:d.left+170,y:170};if(pattern==='seventhPeal'){e.moveTo={x:(d.left+d.right)/2,y:302};e.pealInterval=e.phase===2&&e.hp<e.maxHp*.27?.78:.85;}g.sound('bossPrepare',{bossStyle:e.id});return true;}
 
 export function updateNativeBoss(g,e,dt){
  if(e.pattern&&!BOSS_ACTIONS[e.pattern])return false;
