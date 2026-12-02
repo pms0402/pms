@@ -48,6 +48,7 @@ export function narrativeScene(id){
  return null;
 }
 export function recordNarrative(p,id){if(!NARRATIVE_IDS.includes(id)||!narrativeAvailable(p,id))return false;const s=narrativeState(p);if(!s.scenes.includes(id))s.scenes.push(id);if(s.scenePending===id)s.scenePending=null;return true;}
+export function arrivalNeeded(p,chapter){return !p.flags[NARRATIVE_ORDER[chapter-1]]&&!(p.story.scenes||[]).includes('arrival-'+chapter)&&narrativeAvailable(p,'arrival-'+chapter);}
 export function storyPurpose(p){
  const i=NARRATIVE_ORDER.findIndex(id=>!p.flags[id]);
  if(i<0)return p.flags.ending?'내가 고른 종의 미래를 지켜본다.':'빈 종 안에서 누나를 만나, 종을 어떻게 할지 결정한다.';
