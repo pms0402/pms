@@ -33,3 +33,7 @@ test('background matting clears border-connected white while retaining enclosed 
  for(let y=1;y<6;y++)for(let x=1;x<6;x++)data.set(x===1||x===5||y===1||y===5?[35,45,48,255]:[239,238,229,255],(y*w+x)*4);
  clearEdranBackdrop(data,w,w);assert.equal(data[3],0);assert.equal(data[(3*w+3)*4+3],255);assert.equal(data[(w+1)*4+3],255);
 });
+
+test('shield feedback sits on the visible shield rather than the body damage box',()=>{
+ const{g,e}=scene('gateShield',1,40);e.shielding=true;e.dir=-1;const hp=e.hp;g.damageEnemy(e,100,1,80,'light1',{x:e.x-20,y:e.y-35});const spark=g.effects.find(f=>f.kind==='edranBlock');assert.equal(e.hp,hp-22);assert.ok(spark);assert.ok(spark.x<e.x-e.w/2-5);assert.equal(spark.y,e.y-35);
+});

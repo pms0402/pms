@@ -1,7 +1,9 @@
+import {edranBlade} from './edran-animation.js';
 export function edranPlayerContact(g,e,kind,contact){
  if(e.id!=='edran'||!e.boss)return false;
  const guard=e.phase===1&&e.shielding&&(g.p.x-e.x)*e.dir>0;
- const at=contact&&Number.isFinite(contact.x)&&Number.isFinite(contact.y)?contact:{x:e.x+e.dir*24,y:e.y-39};
+ let at=contact&&Number.isFinite(contact.x)&&Number.isFinite(contact.y)?contact:{x:e.x+e.dir*24,y:e.y-39};
+ if(guard){const edge=edranBlade(e,undefined,true);if(edge)at={x:edge.bx,y:Math.max(e.y-e.h+15,Math.min(e.y-12,at.y))};}
  g.effects.push({kind:guard?'edranBlock':'edranArmor',x:at.x,y:at.y,heavy:['heavy','light3','plunge','counter'].includes(kind),life:.16,max:.16});
  g.sound(guard?'edranShield':'edranArmor');return true;
 }
