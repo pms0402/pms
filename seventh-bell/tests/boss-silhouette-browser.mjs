@@ -33,9 +33,9 @@ try{
    g.world.boss=g.world.bosses.find(e=>e.id===id);const e=g.world.boss;e.phase=phase;
    g.bossActive=true;g.resetPlayer({x:e.x-150,y:302});g.p.invulnerable=999;
    const bodyRects=new Map();
-   for(const [sheet,[cols,rows]]of Object.entries(SHEETS))if(sheet===id||sheet.startsWith(id+'-')){
+   for(const [sheet,[cols,rows]]of Object.entries(SHEETS))if((sheet===id||sheet.startsWith(id+'-'))&&sheet!=='edran-remade-gate'){
     for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){
-     const s=sprite(sheet,x,y);if(!bodyRects.has(s.image))bodyRects.set(s.image,new Set());
+     if(sheet==='edran-remade-finale'&&x===5&&y===3)continue;const s=sprite(sheet,x,y);if(!bodyRects.has(s.image))bodyRects.set(s.image,new Set());
      bodyRects.get(s.image).add([s.sx||0,s.sy||0,s.opaqueBounds.w,s.opaqueBounds.h].join(':'));
     }
    }

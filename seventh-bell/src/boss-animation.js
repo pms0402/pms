@@ -1,3 +1,4 @@
+import {edranPose} from './edran-animation.js';
 import {ATTACK_RIG} from './attack-registration.js';
 import {BOSS_ACTIONS} from './boss-actions.js';
 import {attackSeconds} from './boss-tempo.js';
@@ -40,6 +41,7 @@ function choreographedPose(e){
  return{...rig,sheet,row:Math.floor(absolute/rig.cols),col:absolute%rig.cols,frame,role,authored:true};
 }
 export function authoredBossPose(e){
+ const rebuilt=edranPose(e);if(rebuilt)return rebuilt;
  if(e.id==='edran'&&e.pattern==='gateRush'&&e.state==='attack'&&!e.dead&&e.stagger<=.12)return{...creatureGaitPose(e,'edran-gait',e.phase===2?4:0,54,206),role:'rush'};
  const detailed=choreographedPose(e);if(detailed)return detailed;
  const entry=CLIPS[e.pattern];if(!entry||e.phase===2||e.dead||e.stagger>.12)return null;
@@ -57,5 +59,5 @@ export function authoredBossPose(e){
 export function authoredWeaponTip(e,pose){
  const rig=ATTACK_RIG[pose?.sheet],tip=rig?.tips[pose.row]?.[pose.col];if(!tip)return null;
  const scale=pose.size/192;
- return{x:e.x+(tip[0]-pose.root)*scale*e.dir,y:e.pattern==='gateShield'?e.y-27:e.y+(tip[1]-pose.foot)*scale,pose};
+ return{x:e.x+(tip[0]-pose.root)*scale*e.dir,y:e.pattern==='gateShield'&&!pose.remade?e.y-27:e.y+(tip[1]-pose.foot)*scale,pose};
 }

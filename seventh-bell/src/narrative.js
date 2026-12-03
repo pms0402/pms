@@ -13,7 +13,7 @@ const entrances=[
  ['등대 연결선이 여기까지 왔어. 누나가 쓰던 배선 표기와 같아.','이제 정말 만날 수 있겠지. 무슨 말을 해야 할지도 모르겠어.','찾았다는 말부터 해. 그다음은 만나서 생각해도 돼.']
 ];
 const parleys=[
- [['수리공','이 종을 고친 사람을 찾고 있어. 내 누나야.'],['에드란','이 문으로는 아무도 못 나간다.'],['수리공','들어가려는 거야. 누나는 왜 명부에서 지워졌지?'],['에드란','밖으로 보낸 사람들은 돌아오지 않았다. 네게도 같은 문을 열 순 없어.']],
+ [['수리공','누나가 이 종을 고쳤어. 명부에 이름이 있었는데 지워졌어.'],['에드란','명부는 두고 가라. 이 문은 열지 않는다.'],['수리공','누나는 안쪽에 있어. 밖으로 나가려는 게 아니야.'],['에드란','안으로 들어간 사람도, 밖으로 나간 사람도 돌아오지 않았다.'],['수리공','그래서 여기서 기다리라고? 없는 사람 취급을 받는데?'],['에드란','…살아 있는 동안은 기다릴 수 있다. 물러서라.']],
  [['수리공','누나가 여기 왔지? 네 종에서 사람 목소리가 들려.'],['마리에','작게 말해. 겨우 잠들었어.'],['수리공','이 사람들 목소리를 왜 가져갔어?'],['마리에','내가 안 맡으면 종이 다른 걸 가져가. 이걸 깨면 무슨 일이 생기는지 알아?']],
  [['수리공','성당에 보낸 고리, 네가 만들었지? 연료실을 봐야겠어.'],['브라그','돌아가. 여긴 일할 곳이 아니야.'],['수리공','그럼 왜 아직 불을 때고 있어?'],['브라그','내가 멈추면 다른 놈이 밸브를 연다. 그때는 사람부터 집어넣을 거야.']],
  [['수리공','지워진 입탑 명부를 찾으러 왔어. 누나 이름이 있어야 해.'],['레오넬','이름만 읽고 나갈 수는 없다.'],['수리공','왜 다들 내가 모르는 게 낫다고 하는 거야?'],['레오넬','알고 나면 종을 그대로 두기 힘들 테니까. 그 뒤의 밤까지 네가 맡을 수 있나?']],
@@ -44,7 +44,7 @@ export function narrativeScene(id){
  const n=/^arrival-(\d)$/.exec(id);
  if(n){const chapter=+n[1],lines=entrances[chapter-1];return{id,title:regions[chapter-1],kind:'scene',cue:'memory',shots:lines.map((text,i)=>shot(chapter,i===1?'수리공':'엘마',text,i===0?'approach':i===1?'inspect':'guide'))};}
  const index=NARRATIVE_ORDER.indexOf(id.replace('parley-',''));
- if(index>=0)return{id,title:people[index]+' 앞에서',kind:'scene',cue:'memory',shots:parleys[index].map(([speaker,text],i)=>shot(index+1,speaker,text,i===0?'approach':i===3?'bar-way':'speak',{boss:NARRATIVE_ORDER[index]}))};
+ if(index>=0)return{id,title:people[index]+' 앞에서',kind:'scene',cue:'memory',shots:parleys[index].map(([speaker,text],i)=>shot(index+1,speaker,text,i===0?'approach':i===parleys[index].length-1?'bar-way':'speak',{boss:NARRATIVE_ORDER[index]}))};
  return null;
 }
 export function recordNarrative(p,id){if(!NARRATIVE_IDS.includes(id)||!narrativeAvailable(p,id))return false;const s=narrativeState(p);if(!s.scenes.includes(id))s.scenes.push(id);if(s.scenePending===id)s.scenePending=null;return true;}

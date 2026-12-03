@@ -37,6 +37,10 @@ export function renderStoryStage(c,shot,{w,h,t,total,reduced=false,camera=null})
   if(shot.boss){
    const d=BOSS_DEFS[shot.boss],dead=shot.outcome==='slain',freed=shot.outcome==='freed';
    const boss={id:shot.boss,type:shot.boss,boss:true,native:true,x:451,y:302,dir:-1,phase:1,state:dead?'dead':freed?'freed':shot.action==='bar-way'?'windup':'idle',dead,deathT:dead?Math.min(2,t):0,t:shot.action==='bar-way'?.55:total,pattern:shot.action==='bar-way'?({edran:'gateShield',marie:'choirShards',brag:'anvilStrike',leonel:'recordBlades',arkein:'royalGuard',neris:'anchorThrow',carillon:'bellVibration'})[shot.boss]:null,stagger:0,hit:0,vx:0,walk:0,h:d.h||105};
+   if(shot.boss==='edran'&&shot.action==='bar-way'){
+    if(t<.9){boss.state='idle';boss.x=478-Math.min(1,t/.9)*27;boss.vx=-30;boss.walk=t*30;}
+    else{boss.state='windup';boss.t=Math.min(.79,(t-.9)*.75);}
+   }
    drawBoss(c,boss);
    if(shot.setting==='aftermath'){
     c.fillStyle=dead?'#020a1d44':'#8cb1a00d';c.fillRect(0,0,640,300);

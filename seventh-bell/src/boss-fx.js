@@ -1,3 +1,4 @@
+import {edranSteelEffect} from './edran-renderer.js';
 import {BOSS_INKS,inks} from './boss-pixels.js';
 import {detailedCharge,detailedSteel,detailedField,detailedWake,detailedRing,detailedTether} from './boss-spectacle.js';
 import {sprite,paintSprite} from './art.js';
@@ -33,7 +34,7 @@ export function bossPreparation(r,e){
  detailedCharge(r,e,tip,progress);return true;
 }
 
-export function bossSteelEffect(r,e){const s=e.steel;if(!s||s.life<=0||e.dead)return;const c=r.c,p=palette(e.miniboss?e.type:e.id||'carillon'),fade=clamp(s.life/(s.max||.14));c.save();detailedSteel(r,e,s,fade);
+export function bossSteelEffect(r,e){if(edranSteelEffect(r,e))return;const s=e.steel;if(!s||s.life<=0||e.dead)return;const c=r.c,p=palette(e.miniboss?e.type:e.id||'carillon'),fade=clamp(s.life/(s.max||.14));c.save();detailedSteel(r,e,s,fade);
  if(e.miniboss){const dx=s.bx-s.ax,dy=s.by-s.ay,length=Math.hypot(dx,dy)||1,nx=-dy/length,ny=dx/length;colour(c,p[0],fade*.8);for(let n=1;n<=5;n++){const x=s.ax+dx*n/6,y=s.ay+dy*n/6;if(e.type==='rook'||e.type==='ballast'){for(const side of[-1,1]){line(c,x+nx*side*7,y+ny*side*7,x+nx*side*3+dx/length*2,y+ny*side*3+dy/length*2);}}else if(['censer','pendulum'].includes(e.type)){line(c,x-nx*2,y-ny*2,x+nx*2+dx/length*2,y+ny*2+dy/length*2);line(c,x+nx*2+dx/length*2,y+ny*2+dy/length*2,x-nx*2+dx/length*4,y-ny*2+dy/length*4);}}
   if(e.type==='censer')art(c,2,0,s.bx,s.by,12,12);if(e.type==='pendulum')art(c,2,3,s.bx,s.by,12,12);if(e.type==='folio')art(c,3,0,(s.ax+s.bx)/2,(s.ay+s.by)/2,19,10);
  }

@@ -125,3 +125,18 @@ Version 0.16.1 adds derived runtime files in `assets/packed/`. These contain the
 Version 0.16.2 adds two original image-tool-generated sheets for the cathedral entrance/hoist bay. `cathedral-detail.png` is copied unchanged from `/workspace/generated_images/exec-09b51591-f40d-464e-9721-6027ac324dc1.png`: a 4 × 4 logical 64px atlas of cool stone, ledge caps and a two-by-two-cell pointed doorway. `cathedral-monk.png` is copied unchanged from `/workspace/generated_images/exec-3f9ea638-46ca-45c1-823e-f30f9057ab47.png`: 24 profile drawings (6 × 4 logical 128px cells) of a bell-staff monk settling, preparing, striking and recovering. Its anatomy scale, soles and pivots are measured in `cathedral-monk-rig.js`; the existing 24-frame gait is retained. The sources are generated pixel-style sprite art, not photographs or a claim of hand-pixelled commercial assets. The lossless runtime atlas now contains 2,793 cells in the same six pages. Pixel-aligned contact stars, blade ribbons and warnings are rendered in code. Impact sounds are synthesized in Web Audio; no outside recordings or commercial game assets were added.
 
 Version 0.21.2 adds `weathered-stone.png`, copied unchanged from `/workspace/generated_images/exec-f049e467-560b-4353-86ff-e202d27fd5c2.png`. The image tool used this project's original `masonry.png` as a style reference to create six distinct crack, moss, ivy and lichen arrangements in a 3 × 2 atlas. Each square is displayed at 128 logical pixels with nearest-neighbour sampling. These are generated pixel-art tiles, with no external photography or commercial game artwork. A separate lossless runtime page adds six cells while retaining the exact earlier 3,325 cells and their eight prepared page files.
+
+Version 0.22.0 adds nine image-tool-generated, 6 × 4 Edran motion atlases and one 3 × 2 arena-object atlas. These are original pixel-style game illustrations using this project's earlier Edran/masonry artwork as references, not external photography or commercial game assets. Their source PNGs are copied unchanged. Registration, matte cleanup and removal of detached neighbouring-cell fragments happen in the offline preparation pipeline. Existing artwork pixels and page files are retained.
+
+| Source atlas | Generated original in `/workspace/generated_images/` |
+| --- | --- |
+| edran-remade-body.png | exec-5195dcf1-a9fc-4512-bba2-d479eb66dc60.png |
+| edran-remade-cleave.png | exec-54211c17-00b8-4b7e-aa0d-1efffacf0ddc.png |
+| edran-remade-slam.png | exec-d4b1be8b-13cd-4676-aee1-8445a3fe4e38.png |
+| edran-remade-rush.png | exec-b20b1f3d-8fda-4842-a571-4b17070f55d9.png |
+| edran-remade-unbound.png | exec-a8e7141c-33ba-43ef-b5a6-1297eb731991.png |
+| edran-remade-finale.png | exec-8d88636e-86ae-4b6d-85c9-85e4ae6249de.png |
+| edran-remade-unbound-slam.png | exec-492cec31-2b3a-40b5-b53f-0a1880ed2363.png |
+| edran-remade-unbound-body.png | exec-7093e420-34ed-4ca9-a90b-7e35758442f9.png |
+| edran-remade-unbound-cleave.png | exec-f2639114-ea81-4dd9-acb1-edfd2d7b1443.png |
+| edran-remade-gate.png | exec-d5fa727d-c6ca-4253-bcda-b1f163b7a84a.png |

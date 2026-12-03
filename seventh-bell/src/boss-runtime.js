@@ -109,22 +109,23 @@ const CONTROLLERS={
  }
 };
 function finish(e){e.endCol=e.poseCol??4;e.endRow=e.poseRow??BOSS_ACTIONS[e.pattern]?.row;if(e.phase===2&&e.pattern==='gateRush'&&e.hp<e.maxHp*.28&&!e.wallStun)e.followup='gateBlade';if(e.phase===2&&e.pattern==='chainCast')e.followup='anvilStrike';if(e.phase===2&&e.pattern==='bookMaze')e.followup='recordBlades';if(e.phase===2&&e.pattern==='voiceStairs')e.followup='choirShards';if(e.phase===2&&e.pattern==='anchorThrow')e.followup='lighthouseAim';if(e.phase===2&&e.pattern==='royalFirst'&&e.attackIndex%2===0)e.followup='dawnThrust';e.state='recover';e.t=0;e.vx=0;e.shielding=false;e.poseRow=null;e.poseCol=null;}
-export function beginNativeBoss(g,e,pattern){const a=BOSS_ACTIONS[pattern];if(!a)return false;const d=BOSS_DEFS[e.id];e.native=true;e.wallStun=false;e.bashAt=null;e.pattern=pattern;e.state='windup';e.t=0;e.vx=0;e.dir=Math.sign(g.p.x-e.x)||e.dir;e.aim={x:clamp(g.p.x,d.left+70,d.right-70),y:g.p.y-25};e.events=new Set();e.hitBeats=new Set();e.beat=0;e.attackSerial=(e.attackSerial||0)+1;e.counterAt=undefined;e.shielding=!!a.guard&&e.phase===1;e.poseRow=null;e.poseCol=null;e.endRow=null;e.endCol=null;e.history??=[];e.history.push(pattern);e.history=e.history.slice(-4);e.attackIndex++;if(pattern==='invertedPage')e.destination={x:g.p.x<(d.left+d.right)/2?d.right-170:d.left+170,y:170};if(pattern==='seventhPeal'){e.moveTo={x:(d.left+d.right)/2,y:302};e.pealInterval=e.phase===2&&e.hp<e.maxHp*.27?.78:.85;}g.sound('bossPrepare',{bossStyle:e.id});return true;}
+export function beginNativeBoss(g,e,pattern){const a=BOSS_ACTIONS[pattern];if(!a)return false;const d=BOSS_DEFS[e.id];e.native=true;e.wallStun=false;e.bashAt=null;e.pattern=pattern;e.state='windup';e.t=0;e.vx=0;e.dir=Math.sign(g.p.x-e.x)||e.dir;e.aim={x:clamp(g.p.x,d.left+70,d.right-70),y:g.p.y-25};e.events=new Set();e.hitBeats=new Set();e.beat=0;e.attackSerial=(e.attackSerial||0)+1;e.counterAt=undefined;e.shielding=!!a.guard&&e.phase===1;e.poseRow=null;e.poseCol=null;e.endRow=null;e.endCol=null;if(e.id==='edran'){e.stepStart=e.x;e.stepDistance=0;}e.history??=[];e.history.push(pattern);e.history=e.history.slice(-4);e.attackIndex++;if(pattern==='invertedPage')e.destination={x:g.p.x<(d.left+d.right)/2?d.right-170:d.left+170,y:170};if(pattern==='seventhPeal'){e.moveTo={x:(d.left+d.right)/2,y:302};e.pealInterval=e.phase===2&&e.hp<e.maxHp*.27?.78:.85;}g.sound('bossPrepare',{bossStyle:e.id});return true;}
 
 export function updateNativeBoss(g,e,dt){
  if(e.pattern&&!BOSS_ACTIONS[e.pattern])return false;
- const d=BOSS_DEFS[e.id],p=g.p,m=BOSS_MOTION[e.id];e.hit=Math.max(0,e.hit-dt);e.teleportFade=Math.max(0,(e.teleportFade||0)-dt);if(e.steel)e.steel.life-=dt;
+ const d=BOSS_DEFS[e.id],p=g.p,m=BOSS_MOTION[e.id];e.hit=Math.max(0,e.hit-dt);if(e.id==='edran')e.guardRecoil=Math.max(0,(e.guardRecoil||0)-dt);e.teleportFade=Math.max(0,(e.teleportFade||0)-dt);if(e.steel)e.steel.life-=dt;
  if(e.dead){e.deathT+=dt;return true;}
- if(!g.bossActive){if(p.x>d.left+65&&p.x<d.right-25&&p.y<350){g.bossActive=true;g.projectiles=[];g.event('bossIntro',{id:e.id,text:d.intro});g.sound('bell');}else return true;}
+ if(!g.bossActive){if(p.x>d.left+65&&p.x<d.right-25&&p.y<350){g.bossActive=true;g.projectiles=[];g.event('bossIntro',{id:e.id,text:d.intro});g.sound('bell');if(e.id==='edran'&&!e.entered){e.entered=true;e.introX=e.x;e.x-=e.dir*27;e.state='entrance';e.t=0;}}else return true;}
  g.arenaPlatforms??=[];g.arenaObstacles??=[];g.arenaClones??=[];g.combatFields??=[];e.pending??=[];e.aim??={x:p.x,y:p.y-24};e.events??=new Set();e.hitBeats??=new Set();
  for(const pending of e.pending.filter(q=>q.at<=g.clock))pending.fn();e.pending=e.pending.filter(q=>q.at>g.clock);
  e.cooldown-=dt;e.t+=dt;e.stagger=Math.max(0,e.stagger-dt);
+ if(e.id==='edran'&&e.state==='entrance'){const old=e.x,f=Math.min(1,e.t/.8),ease=f*f*(3-2*f);e.x=e.introX-e.dir*27*(1-ease);e.vx=(e.x-old)/dt;e.walk+=Math.abs(e.x-old);advanceCreatureGait(e,dt,e.x-old,m.stride);if(e.t>=1.1){e.state='idle';e.t=0;e.cooldown=attackSeconds(.55);e.vx=0;}return true;}
  if(e.state==='weakened'){e.grace=Math.max(0,(e.grace||0)-dt);e.vx=0;e.y=302;return true;}
  if(e.phase===1&&e.hp<e.maxHp*.52&&['idle','recover'].includes(e.state)){
   e.phase=2;e.state='transition';e.t=0;e.vx=0;e.shielding=false;e.pending=[];g.projectiles=[];g.combatFields=[];e.poseRow=null;e.poseCol=null;
   if(e.id==='edran')e.shieldDiscarded=true;g.tell(d.phaseText||({edran:'에드란이 금 간 방패를 내려놓았다.',marie:'목에 달린 종이 멎었다. 마리에가 숨을 들이켰다.',brag:'화로의 불이 망치 속으로 흘러들었다.'}[e.id]));g.sound('bell');
  }
- if(e.state==='transition'){if(e.t>=1.6){e.state='idle';e.t=0;e.cooldown=attackSeconds(.75);}return true;}
+ if(e.state==='transition'){if(e.id==='edran'&&e.t>=1.05&&!e.shieldDrop){e.shieldDrop={x:e.x+e.dir*62,y:e.y+1,dir:e.dir};g.sound('edranDrop');}if(e.t>=1.6){e.state='idle';e.t=0;e.cooldown=attackSeconds(.75);}return true;}
  if(e.wasHot&&e.overheatUntil<=g.clock){e.wasHot=false;e.stagger=1.3;finish(e);e.exhaustedUntil=g.clock+1.5;}
  if(e.stagger>.12){e.vx=0;return true;}
  const oldX=e.x,oldVX=e.vx;e.vx=0;if(e.vault){const v=e.vault;v.t+=dt;const f=Math.min(1,v.t/1.1),horizontal=clamp((f-.25)/.5,0,1);e.x=v.from+(v.to-v.from)*horizontal;e.y=302-Math.sin(f*Math.PI)*165;e.walk+=Math.abs(e.x-oldX);advanceCreatureGait(e,dt,e.x-oldX,m.stride);if(f>=1){e.y=302;e.vault=null;}return true;}
@@ -136,6 +137,11 @@ export function updateNativeBoss(g,e,dt){
   if(e.cooldown<=0&&Math.abs(distance)<(e.id==='edran'?430:720)&&(!e.exhaustedUntil||e.exhaustedUntil<=g.clock)){const next=e.followup||selectBossAction(g,e);e.followup=null;beginNativeBoss(g,e,next);}
  }else if(e.state==='windup'){
   const a=BOSS_ACTIONS[e.pattern];e.shielding=!!a.guard&&!(e.id==='edran'&&e.phase===2);
+  if(e.id==='edran'&&['gateBlade','gateCounter','gateRift','knightThree'].includes(e.pattern)&&e.stepStart!==undefined){
+   const f=clamp((e.t/a.windup-.55)/.35,0,1),distance=Math.min(32,Math.max(0,Math.abs(e.aim.x-(e.stepStart||e.x))-55)),target=(e.stepStart||e.x)+e.dir*distance*f;
+   const blocked=solids(g).some(q=>!q.oneway&&q.y<e.y-5&&q.y+q.h>e.y-e.h&&target+e.w/2>q.x&&target-e.w/2<q.x+q.w);
+   if(!blocked)e.x=clamp(target,d.left+75,d.right-70);
+  }
   if(e.t>=a.windup){e.state='attack';e.t=0;e.events=new Set();e.hitBeats=new Set();}
  }else if(e.state==='attack'){
   const a=BOSS_ACTIONS[e.pattern];CONTROLLERS[e.id](g,e,a);if(e.state==='attack'&&e.t>=a.active&&!(e.pattern==='royalGuard'&&e.counterAt>e.t))finish(e);
@@ -146,14 +152,14 @@ export function updateNativeBoss(g,e,dt){
  if(e.state==='idle'||e.state==='recover'&&e.t>attackSeconds(.4))e.vx=toward(oldVX,e.vx,m.speed*6*dt);else if(e.state==='windup')e.vx=0;
  if(e.state==='attack')e.vx*=BOSS_ATTACK_RATE;const proposed=clamp(e.x+e.vx*dt,d.left+75,d.right-70),blocking=solids(g).some(q=>!q.oneway&&q.y<e.y-5&&q.y+q.h>e.y-e.h&&proposed+e.w/2>q.x&&proposed-e.w/2<q.x+q.w);
  const floorAhead=['marie','leonel'].includes(e.id)||e.y<290||solids(g).some(q=>q.x<=proposed-e.w/2&&q.x+q.w>=proposed+e.w/2&&Math.abs(q.y-e.y)<8);if(!blocking&&floorAhead)e.x=proposed;else if(blocking&&e.id==='neris'&&['idle','recover'].includes(e.state)&&Math.abs(p.x-e.x)>120){const cover=(g.world.routeWalls||[]).find(w=>w.owner==='neris');if(cover)e.vault={from:e.x,to:e.x<cover.x?cover.x+cover.w+e.w:cover.x-e.w,t:0};}else if(e.pattern==='gateRush'&&e.state==='attack'){e.wallStun=true;finish(e);e.followup=null;e.stagger=1.8;}
- e.walk+=Math.abs(e.x-oldX);advanceCreatureGait(e,dt,e.x-oldX,m.stride);if(Math.abs(e.x-oldX)<1e-6)e.vx=0;
+ const oldWalk=e.walk;e.walk+=Math.abs(e.x-oldX);advanceCreatureGait(e,dt,e.x-oldX,m.stride);if(e.id==='edran'&&Math.abs(e.x-oldX)>.01&&Math.floor(oldWalk/27)!==Math.floor(e.walk/27))g.sound('edranStep');if(Math.abs(e.x-oldX)<1e-6)e.vx=0;
  return true;
 }
 
 export function nativeBossDamage(g,e,n){
  if(!BOSS_ACTIONS[e.pattern])return n;
  const front=(g.p.x-e.x)*e.dir>0;
- if(e.id==='edran'&&e.phase===1&&e.shielding&&front){e.guardHits=(e.guardHits||0)+1;if(e.guardHits%3===0)e.queuedRiposte=true;g.fx(e.x+e.dir*21,e.y-42,'parry',.22);return Math.max(1,Math.round(n*.22));}
+ if(e.id==='edran'&&e.phase===1&&e.shielding&&front){e.guardHits=(e.guardHits||0)+1;if(e.guardHits%3===0)e.queuedRiposte=true;e.guardRecoil=.22;return Math.max(1,Math.round(n*.22));}
  if(e.id==='arkein'&&e.pattern==='royalGuard'&&e.state==='attack'&&front&&e.shielding){if(e.counterAt===undefined)e.counterAt=e.t+attackSeconds(.6);g.fx(e.x+e.dir*18,e.y-40,'parry',.25);return Math.max(1,Math.round(n*.15));}
  return n;
 }

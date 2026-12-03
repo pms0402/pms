@@ -1,0 +1,4644 @@
+[
+  {
+    "pattern": "gateShield",
+    "phase": 1,
+    "frames": 76,
+    "poses": [
+      {
+        "frame": 0,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 1,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 2,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 3,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 4,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 5,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 6,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 7,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 8,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 9,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 10,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 11,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 12,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 13,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 14,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 15,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 16,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 17,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 18,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 19,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 20,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 21,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 22,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 23,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 24,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 25,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 26,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 27,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 28,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 29,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 30,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 31,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 32,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 33,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 34,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 35,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 36,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 37,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 38,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "frame": 39,
+        "role": "guard",
+        "sheet": "edran-remade-rush",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "frame": 40,
+        "role": "strike",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 41,
+        "role": "inertia",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 42,
+        "role": "inertia",
+        "sheet": "edran-remade-rush",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 43,
+        "role": "recover",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 3
+      },
+      {
+        "frame": 44,
+        "role": "recover",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 3
+      },
+      {
+        "frame": 45,
+        "role": "recover",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 3
+      },
+      {
+        "frame": 46,
+        "role": "recover",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 47,
+        "role": "recover",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 48,
+        "role": "recover",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 49,
+        "role": "recover",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 3
+      },
+      {
+        "frame": 50,
+        "role": "recover",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 3
+      },
+      {
+        "frame": 51,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 52,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 53,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 54,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 55,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 56,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 57,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 58,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 59,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 60,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 61,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 62,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 63,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 64,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 65,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 66,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 67,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 68,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 69,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 70,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 71,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 72,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 73,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 74,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 75,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 0
+      }
+    ],
+    "actions": {
+      "owner": "edran",
+      "name": "성문 방패",
+      "row": 1,
+      "windup": 0.7916666666666666,
+      "active": 1.2916666666666667,
+      "recover": 1.0434782608695652,
+      "damage": 30,
+      "ideal": 90,
+      "native": true,
+      "guard": true
+    },
+    "keyFrames": [
+      12,
+      15,
+      40,
+      41,
+      43
+    ],
+    "hash": "b97449a879dc74ec64fdc556e2775b91d007e09c3ba9fcb1af30ecf5cd5a9500"
+  },
+  {
+    "pattern": "gateBlade",
+    "phase": 1,
+    "frames": 58,
+    "poses": [
+      {
+        "frame": 0,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 1,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 2,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 3,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 4,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 5,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 6,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 7,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 8,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 9,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 10,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 11,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 12,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 13,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 14,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 15,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 16,
+        "role": "accelerate",
+        "sheet": "edran-remade-cleave",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 17,
+        "role": "accelerate",
+        "sheet": "edran-remade-cleave",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 18,
+        "role": "accelerate",
+        "sheet": "edran-remade-cleave",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 19,
+        "role": "accelerate",
+        "sheet": "edran-remade-cleave",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 20,
+        "role": "accelerate",
+        "sheet": "edran-remade-cleave",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 21,
+        "role": "accelerate",
+        "sheet": "edran-remade-cleave",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 22,
+        "role": "strike",
+        "sheet": "edran-remade-cleave",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 23,
+        "role": "inertia",
+        "sheet": "edran-remade-cleave",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "frame": 24,
+        "role": "inertia",
+        "sheet": "edran-remade-cleave",
+        "col": 4,
+        "row": 2
+      },
+      {
+        "frame": 25,
+        "role": "inertia",
+        "sheet": "edran-remade-cleave",
+        "col": 4,
+        "row": 2
+      },
+      {
+        "frame": 26,
+        "role": "inertia",
+        "sheet": "edran-remade-cleave",
+        "col": 5,
+        "row": 2
+      },
+      {
+        "frame": 27,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 28,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 29,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 30,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 31,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 32,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 3,
+        "row": 3
+      },
+      {
+        "frame": 33,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 34,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 5,
+        "row": 3
+      },
+      {
+        "frame": 35,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 36,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 37,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 38,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 39,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 40,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 41,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 42,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 43,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 44,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 45,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 46,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 47,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 48,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 49,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 50,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 51,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 52,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 53,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 54,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 55,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 56,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 57,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      }
+    ],
+    "actions": {
+      "owner": "edran",
+      "name": "수평 대검격",
+      "row": 2,
+      "windup": 0.8750000000000001,
+      "active": 0.2833333333333334,
+      "recover": 1.2173913043478262,
+      "damage": 42,
+      "ideal": 95,
+      "native": true
+    },
+    "keyFrames": [
+      10,
+      16,
+      22,
+      23,
+      27
+    ],
+    "hash": "f037f77cd1ce11dab9296fe9aaef837c16789e43a95e8319408d2b8b69ebf178"
+  },
+  {
+    "pattern": "gateRift",
+    "phase": 1,
+    "frames": 73,
+    "poses": [
+      {
+        "frame": 0,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 1,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 2,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 3,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 4,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 5,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 6,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 7,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 8,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 9,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 10,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 11,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 12,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 13,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 14,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 15,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 16,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 17,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 18,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 19,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 20,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 21,
+        "role": "prepare",
+        "sheet": "edran-remade-slam",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 22,
+        "role": "accelerate",
+        "sheet": "edran-remade-slam",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 23,
+        "role": "accelerate",
+        "sheet": "edran-remade-slam",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 24,
+        "role": "accelerate",
+        "sheet": "edran-remade-slam",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 25,
+        "role": "accelerate",
+        "sheet": "edran-remade-slam",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 26,
+        "role": "accelerate",
+        "sheet": "edran-remade-slam",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 27,
+        "role": "accelerate",
+        "sheet": "edran-remade-slam",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 28,
+        "role": "accelerate",
+        "sheet": "edran-remade-slam",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 29,
+        "role": "accelerate",
+        "sheet": "edran-remade-slam",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 30,
+        "role": "accelerate",
+        "sheet": "edran-remade-slam",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 31,
+        "role": "strike",
+        "sheet": "edran-remade-slam",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 32,
+        "role": "inertia",
+        "sheet": "edran-remade-slam",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 33,
+        "role": "inertia",
+        "sheet": "edran-remade-slam",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "frame": 34,
+        "role": "inertia",
+        "sheet": "edran-remade-slam",
+        "col": 5,
+        "row": 2
+      },
+      {
+        "frame": 35,
+        "role": "recover",
+        "sheet": "edran-remade-slam",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 36,
+        "role": "recover",
+        "sheet": "edran-remade-slam",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 37,
+        "role": "recover",
+        "sheet": "edran-remade-slam",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 38,
+        "role": "recover",
+        "sheet": "edran-remade-slam",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 39,
+        "role": "recover",
+        "sheet": "edran-remade-slam",
+        "col": 3,
+        "row": 3
+      },
+      {
+        "frame": 40,
+        "role": "recover",
+        "sheet": "edran-remade-slam",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 41,
+        "role": "recover",
+        "sheet": "edran-remade-slam",
+        "col": 5,
+        "row": 3
+      },
+      {
+        "frame": 42,
+        "role": "recover",
+        "sheet": "edran-remade-slam",
+        "col": 5,
+        "row": 3
+      },
+      {
+        "frame": 43,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 44,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 45,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 46,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 47,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 48,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 49,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 50,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 51,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 52,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 53,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 54,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 55,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 56,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 57,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 58,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 59,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 60,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 61,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 62,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 63,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 64,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 65,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 66,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 67,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 68,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 69,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 70,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 71,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 72,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 0
+      }
+    ],
+    "actions": {
+      "owner": "edran",
+      "name": "성벽 내려찍기",
+      "row": 3,
+      "windup": 1.1666666666666667,
+      "active": 0.2916666666666667,
+      "recover": 1.565217391304348,
+      "damage": 49,
+      "ideal": 100,
+      "native": true
+    },
+    "keyFrames": [
+      14,
+      22,
+      31,
+      32,
+      35
+    ],
+    "hash": "fb7fd022e74376cb25596198bea98b30f905580e25b78b51ba02dd87118f85eb"
+  },
+  {
+    "pattern": "gateRush",
+    "phase": 1,
+    "frames": 75,
+    "poses": [
+      {
+        "frame": 0,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 1,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 2,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 3,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 4,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 5,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 6,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 7,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 8,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 9,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 10,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 11,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 12,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 13,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 14,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 15,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 16,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 17,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 18,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 19,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 20,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 21,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 22,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 23,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 24,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 25,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 26,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 27,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 28,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 29,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 4,
+        "row": 2
+      },
+      {
+        "frame": 30,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 31,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 32,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 33,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 34,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 35,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 4,
+        "row": 2
+      },
+      {
+        "frame": 36,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 5,
+        "row": 2
+      },
+      {
+        "frame": 37,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 38,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 39,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 40,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 41,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "frame": 42,
+        "role": "rush",
+        "sheet": "edran-remade-rush",
+        "col": 5,
+        "row": 2
+      },
+      {
+        "frame": 43,
+        "role": "recover",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 44,
+        "role": "recover",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 45,
+        "role": "recover",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 46,
+        "role": "recover",
+        "sheet": "edran-remade-rush",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 47,
+        "role": "recover",
+        "sheet": "edran-remade-rush",
+        "col": 3,
+        "row": 3
+      },
+      {
+        "frame": 48,
+        "role": "recover",
+        "sheet": "edran-remade-rush",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 49,
+        "role": "recover",
+        "sheet": "edran-remade-rush",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 50,
+        "role": "recover",
+        "sheet": "edran-remade-rush",
+        "col": 5,
+        "row": 3
+      },
+      {
+        "frame": 51,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 52,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 53,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 54,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 55,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 56,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 57,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 58,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 59,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 60,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 61,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 62,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 63,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 64,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 65,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 66,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 67,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 68,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 69,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 70,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 71,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 72,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 73,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 74,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 0
+      }
+    ],
+    "actions": {
+      "owner": "edran",
+      "name": "기사 돌격",
+      "row": 4,
+      "windup": 1,
+      "active": 0.7916666666666666,
+      "recover": 1.3043478260869565,
+      "damage": 44,
+      "ideal": 270,
+      "native": true
+    },
+    "keyFrames": [
+      15,
+      15,
+      30,
+      45,
+      43
+    ],
+    "hash": "98fd26b316766f446283dd53a3983055953b024e69d1fb3625145291f41f85be"
+  },
+  {
+    "pattern": "gateCounter",
+    "phase": 1,
+    "frames": 57,
+    "poses": [
+      {
+        "frame": 0,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 1,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 2,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 3,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 4,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 5,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 6,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 3
+      },
+      {
+        "frame": 7,
+        "role": "prepare",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 3
+      },
+      {
+        "frame": 8,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 9,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 10,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 11,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 12,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 13,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 14,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 15,
+        "role": "prepare",
+        "sheet": "edran-remade-cleave",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 16,
+        "role": "accelerate",
+        "sheet": "edran-remade-cleave",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 17,
+        "role": "accelerate",
+        "sheet": "edran-remade-cleave",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 18,
+        "role": "accelerate",
+        "sheet": "edran-remade-cleave",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 19,
+        "role": "accelerate",
+        "sheet": "edran-remade-cleave",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 20,
+        "role": "accelerate",
+        "sheet": "edran-remade-cleave",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 21,
+        "role": "accelerate",
+        "sheet": "edran-remade-cleave",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 22,
+        "role": "strike",
+        "sheet": "edran-remade-cleave",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 23,
+        "role": "inertia",
+        "sheet": "edran-remade-cleave",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "frame": 24,
+        "role": "inertia",
+        "sheet": "edran-remade-cleave",
+        "col": 4,
+        "row": 2
+      },
+      {
+        "frame": 25,
+        "role": "inertia",
+        "sheet": "edran-remade-cleave",
+        "col": 4,
+        "row": 2
+      },
+      {
+        "frame": 26,
+        "role": "inertia",
+        "sheet": "edran-remade-cleave",
+        "col": 5,
+        "row": 2
+      },
+      {
+        "frame": 27,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 28,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 29,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 30,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 31,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 3,
+        "row": 3
+      },
+      {
+        "frame": 32,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 33,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 34,
+        "role": "recover",
+        "sheet": "edran-remade-cleave",
+        "col": 5,
+        "row": 3
+      },
+      {
+        "frame": 35,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 36,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 37,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 38,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 39,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 40,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 41,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 42,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 43,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 44,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 45,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 46,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 47,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 48,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 49,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 50,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 51,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 52,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 53,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 54,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 55,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 56,
+        "role": "guard",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 0
+      }
+    ],
+    "actions": {
+      "owner": "edran",
+      "name": "방패 반격",
+      "row": 5,
+      "windup": 0.8750000000000001,
+      "active": 0.26666666666666666,
+      "recover": 1.2173913043478262,
+      "damage": 38,
+      "ideal": 70,
+      "native": true,
+      "guard": true
+    },
+    "keyFrames": [
+      10,
+      16,
+      22,
+      23,
+      27
+    ],
+    "hash": "a655388c060b7ec87e3433c87fba65edfd41c6dff835286110b357b463270154"
+  },
+  {
+    "pattern": "knightThree",
+    "phase": 2,
+    "frames": 107,
+    "poses": [
+      {
+        "frame": 0,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 1,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 2,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 3,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 4,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 5,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 6,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 7,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 8,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 9,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 10,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 11,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 12,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 13,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 14,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 15,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 16,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 17,
+        "role": "prepare",
+        "sheet": "edran-remade-unbound",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 18,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 19,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 20,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 21,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 22,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 23,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 24,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 25,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 26,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 27,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 28,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 29,
+        "role": "strike",
+        "sheet": "edran-remade-unbound",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 30,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 31,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 32,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 33,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 34,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 35,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 36,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 37,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 38,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 39,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 40,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 41,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 42,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 43,
+        "role": "strike",
+        "sheet": "edran-remade-unbound",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 44,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 45,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 46,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 47,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 48,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 49,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 50,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "frame": 51,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "frame": 52,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 53,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 54,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 55,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 56,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 57,
+        "role": "accelerate",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 58,
+        "role": "strike",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 59,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 60,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 61,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 62,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "frame": 63,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 4,
+        "row": 2
+      },
+      {
+        "frame": 64,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 4,
+        "row": 2
+      },
+      {
+        "frame": 65,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 5,
+        "row": 2
+      },
+      {
+        "frame": 66,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 5,
+        "row": 2
+      },
+      {
+        "frame": 67,
+        "role": "inertia",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 5,
+        "row": 2
+      },
+      {
+        "frame": 68,
+        "role": "recover",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 69,
+        "role": "recover",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 70,
+        "role": "recover",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 71,
+        "role": "recover",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 72,
+        "role": "recover",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 3,
+        "row": 3
+      },
+      {
+        "frame": 73,
+        "role": "recover",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 74,
+        "role": "recover",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 75,
+        "role": "recover",
+        "sheet": "edran-remade-unbound-slam",
+        "col": 5,
+        "row": 3
+      },
+      {
+        "frame": 76,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 77,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 78,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 79,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 80,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 81,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 82,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 83,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 84,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 85,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 86,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 87,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 88,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 89,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 90,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 91,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 92,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 93,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 94,
+        "role": "guard",
+        "sheet": "edran-remade-unbound-body",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 95,
+        "role": "guard",
+        "sheet": "edran-remade-unbound-body",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 96,
+        "role": "guard",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 97,
+        "role": "guard",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 98,
+        "role": "guard",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 99,
+        "role": "guard",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 100,
+        "role": "guard",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 101,
+        "role": "guard",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 102,
+        "role": "guard",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 103,
+        "role": "guard",
+        "sheet": "edran-remade-unbound-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 104,
+        "role": "guard",
+        "sheet": "edran-remade-unbound-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 105,
+        "role": "guard",
+        "sheet": "edran-remade-unbound-body",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 106,
+        "role": "guard",
+        "sheet": "edran-remade-unbound-body",
+        "col": 1,
+        "row": 0
+      }
+    ],
+    "actions": {
+      "owner": "edran",
+      "name": "버린 방패",
+      "row": 7,
+      "windup": 0.9583333333333333,
+      "active": 1.875,
+      "recover": 1.6086956521739133,
+      "damage": 42,
+      "ideal": 100,
+      "native": true,
+      "phase": 2
+    },
+    "keyFrames": [
+      11,
+      18,
+      29,
+      30,
+      68
+    ],
+    "hash": "c0e6e373c70e3ae3780d5a2c0a6e0fcf4a4bc07e0feee2ee098107a5acd75420"
+  },
+  {
+    "pattern": "transition",
+    "phase": 2,
+    "frames": 51,
+    "poses": [
+      {
+        "frame": 0,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 1,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 2,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 3,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 4,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 5,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 6,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 7,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 8,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 9,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 10,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 11,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 2,
+        "row": 0
+      },
+      {
+        "frame": 12,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 13,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 14,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 15,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 3,
+        "row": 0
+      },
+      {
+        "frame": 16,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 17,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 18,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 19,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 20,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 0
+      },
+      {
+        "frame": 21,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 22,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 23,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 24,
+        "role": "transition",
+        "sheet": "edran-remade-finale",
+        "col": 5,
+        "row": 0
+      },
+      {
+        "frame": 25,
+        "role": "transition",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 26,
+        "role": "transition",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 27,
+        "role": "transition",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 28,
+        "role": "transition",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 29,
+        "role": "transition",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 30,
+        "role": "transition",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 31,
+        "role": "transition",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 32,
+        "role": "transition",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 33,
+        "role": "transition",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 34,
+        "role": "transition",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 35,
+        "role": "transition",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 36,
+        "role": "transition",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 37,
+        "role": "transition",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 38,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 39,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 40,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 41,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 42,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 43,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 44,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 45,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 46,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 47,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 48,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 49,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 50,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 4,
+        "row": 1
+      }
+    ],
+    "actions": {
+      "windup": 0,
+      "active": 2.1,
+      "recover": 0
+    },
+    "keyFrames": [
+      0,
+      10,
+      20,
+      30,
+      40
+    ],
+    "hash": "4fc9a11be4bca38953f6186e3b2bc8f2c63a1c0e7540ed9af88e00f5947b6d69"
+  },
+  {
+    "pattern": "walk",
+    "phase": 1,
+    "frames": 44,
+    "poses": [
+      {
+        "frame": 0,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 1,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 2,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 3,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 4,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 5,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 6,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 7,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 8,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 9,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 10,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 11,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 12,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 13,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 14,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 15,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 16,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 17,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 18,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 19,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 20,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 21,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 22,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 23,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 24,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "frame": 25,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "frame": 26,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "frame": 27,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 2
+      },
+      {
+        "frame": 28,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 2
+      },
+      {
+        "frame": 29,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 2
+      },
+      {
+        "frame": 30,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 2
+      },
+      {
+        "frame": 31,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 2
+      },
+      {
+        "frame": 32,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 33,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 34,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 35,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 36,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 37,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 38,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 39,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 40,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 41,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 42,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 43,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 1
+      }
+    ],
+    "actions": {
+      "windup": 0,
+      "active": 1.8,
+      "recover": 0
+    },
+    "keyFrames": [
+      0,
+      8,
+      17,
+      26,
+      35
+    ],
+    "hash": "50f4ffc9ecc28772357537fc18e4738ff647fae24f514f523f18b38a4cd58690"
+  },
+  {
+    "pattern": "entrance",
+    "phase": 1,
+    "frames": 44,
+    "poses": [
+      {
+        "frame": 0,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 1,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 2,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 3,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 4,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 5,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 6,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 7,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 8,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 9,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 10,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 11,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 12,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 13,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 14,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 15,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 16,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 17,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 18,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 19,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 20,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 3
+      },
+      {
+        "frame": 21,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 22,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 23,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 3
+      },
+      {
+        "frame": 24,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 25,
+        "role": "entrance",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 3
+      },
+      {
+        "frame": 26,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 27,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 28,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 29,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 30,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 0,
+        "row": 2
+      },
+      {
+        "frame": 31,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 32,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 1,
+        "row": 2
+      },
+      {
+        "frame": 33,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 34,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 35,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 2,
+        "row": 2
+      },
+      {
+        "frame": 36,
+        "role": "walk",
+        "sheet": "edran-remade-body",
+        "col": 3,
+        "row": 2
+      },
+      {
+        "frame": 37,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 38,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 39,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 40,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 0,
+        "row": 0
+      },
+      {
+        "frame": 41,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 42,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 0
+      },
+      {
+        "frame": 43,
+        "role": "prepare",
+        "sheet": "edran-remade-rush",
+        "col": 1,
+        "row": 0
+      }
+    ],
+    "actions": {
+      "windup": 0,
+      "active": 1.8,
+      "recover": 0
+    },
+    "keyFrames": [
+      41,
+      8,
+      17,
+      26,
+      35
+    ],
+    "hash": "c98b5de632fef6387aabb13af9a28387f9d9598061d4c77ff2e50bf65555b675"
+  },
+  {
+    "pattern": "victory",
+    "phase": 2,
+    "frames": 44,
+    "poses": [
+      {
+        "frame": 0,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 0,
+        "row": 1
+      },
+      {
+        "frame": 1,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 1,
+        "row": 1
+      },
+      {
+        "frame": 2,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 2,
+        "row": 1
+      },
+      {
+        "frame": 3,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 3,
+        "row": 1
+      },
+      {
+        "frame": 4,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 5,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 4,
+        "row": 1
+      },
+      {
+        "frame": 6,
+        "role": "walk",
+        "sheet": "edran-remade-unbound-body",
+        "col": 5,
+        "row": 1
+      },
+      {
+        "frame": 7,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 8,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 9,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 10,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 11,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 12,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 13,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 14,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 15,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 16,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 17,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 18,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 19,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 20,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 21,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 22,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 23,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 24,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 25,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 26,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 27,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 28,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 29,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 30,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 31,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 32,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 33,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 34,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 35,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 36,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 37,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 38,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 39,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 40,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 41,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 42,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      },
+      {
+        "frame": 43,
+        "role": "death",
+        "sheet": "edran-remade-finale",
+        "col": 4,
+        "row": 3
+      }
+    ],
+    "actions": {
+      "windup": 0,
+      "active": 1.8,
+      "recover": 0
+    },
+    "keyFrames": [
+      0,
+      8,
+      17,
+      26,
+      35
+    ],
+    "hash": "3ff448557b1bfb7e400f09e221819f9564a4583297ab0f6f6a24b6f32409e417"
+  }
+]

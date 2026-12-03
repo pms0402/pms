@@ -44,7 +44,7 @@ test('context selection restricts counters, anchors and late combos and is not r
 });
 test('shield reductions, hit-triggered counters and shieldless/cloakless phase art are real',()=>{
  const{g,e}=scene();beginNativeBoss(g,e,'gateShield');e.shielding=true;e.dir=-1;assert.equal(g.damageEnemy(e,100,1),undefined);assert.equal(e.hp,818);g.p.x=e.x+30;g.damageEnemy(e,100,-1);assert.equal(e.hp,718);
- for(const id of ['edran','arkein']){const s=scene(id);s.e.phase=2;for(const key of ACTION_SETS[id][1]){beginNativeBoss(s.g,s.e,key);assert.equal(bossPose(s.e).sheet,id+'-phase2-attack');}}
+ for(const id of ['edran','arkein']){const s=scene(id);s.e.phase=2;for(const key of ACTION_SETS[id][1]){beginNativeBoss(s.g,s.e,key);if(id==='edran')assert.ok(['edran-remade-unbound','edran-remade-unbound-cleave','edran-remade-unbound-slam','edran-remade-unbound-body'].includes(bossPose(s.e).sheet));else assert.equal(bossPose(s.e).sheet,id+'-phase2-attack');}}
  const k=scene('arkein');k.g.p.x=k.e.x-40;beginNativeBoss(k.g,k.e,'royalGuard');bossTick(k.g,1.08);assert.equal(k.e.counterAt,undefined);const hp=k.e.hp;k.g.damageEnemy(k.e,100,1);assert.equal(k.e.hp,hp-15);assert.ok(k.e.counterAt-k.e.t>=attackSeconds(.59));bossTick(k.g,attackSeconds(.59));assert.ok(!k.e.events.has('riposte'));bossTick(k.g,attackSeconds(.03));assert.ok(k.e.events.has('riposte'));
 });
 test('silence blocks Q only inside the active zone and voice steps are real colliders',()=>{

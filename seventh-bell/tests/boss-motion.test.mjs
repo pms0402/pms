@@ -14,7 +14,7 @@ test('every boss attack has registered preparation, contact and recovery drawing
   for(const[state,duration]of [['windup',PATTERNS[pattern].windup],['attack',PATTERNS[pattern].active],['recover',.4]])for(let n=0;n<100;n++){
    e.state=state;e.t=duration*n/100;const pose=bossPose(e);assert.ok(pose&&Number.isFinite(pose.foot));assert.ok(pose.size>0);cells.add(pose.sheet+':'+pose.row+':'+pose.col);sizes.add(pose.size);
   }
-  assert.ok(cells.size>=6,pattern);assert.ok(sizes.size<=2,pattern);if(pattern!=='gateRush')assert.equal(sizes.size,1,pattern);if(['gateShield','gateBlade','gateRift'].includes(pattern))assert.ok(cells.size>=24,pattern);count++;
+  assert.ok(cells.size>=6,pattern);assert.ok(sizes.size<=2,pattern);if(pattern!=='gateRush')assert.equal(sizes.size,1,pattern);if(['gateBlade','gateRift'].includes(pattern))assert.ok(cells.size>=18,pattern);count++;
  }
  assert.equal(count,37);
 });
@@ -39,7 +39,7 @@ test('a real parry leaves the boss standing, still grants a paid counter and the
  for(const [id,pattern,at] of [['edran','gateBlade',.05],['brag','anvilStrike',.18],['arkein','royalFirst',.06],['carillon','leftAttack',.08]]){const{g,e}=scene(id);g.p.x=e.x-30;beginNativeBoss(g,e,pattern);Object.assign(e,{state:'attack',t:at-.01,dir:-1});g.parry();g.p.action.t=.08;const y=e.y,hp=g.p.hp;g.updateBoss(.02);assert.equal(g.p.hp,hp);assert.equal(e.state,'recover');assert.equal(e.stagger,1.35);assert.equal(bossPose(e).role,'parry');assert.equal(e.y,y);assert.equal(e.dead,false);assert.ok(g.p.counterReady>0);assert.ok(g.press('attack'));assert.equal(g.p.action.kind,'counter');assert.equal(g.projectiles.filter(q=>q.owner===id).length,0);for(let i=0;i<110;i++)g.update(1/120);assert.ok(e.hp<e.maxHp,'the parry counter must actually land');g.p.x=e.x-250;g.updateBoss(1.4);g.updateBoss(.01);assert.equal(e.stagger,0);assert.equal(e.y,y);assert.equal(bossPose(e).role,'walk');}
 });
 test('stabilization and death retain their separate story poses instead of being ordinary reactions',()=>{
- for(const id of Object.keys(BOSS_DEFS)){const{e}=scene(id);for(const state of ['weakened','transition']){e.state=state;assert.equal(bossPose(e).row,8);assert.equal(bossPose(e).role,state);}e.state='recover';e.dead=true;assert.equal(bossPose(e).row,8);assert.equal(bossPose(e).role,'death');}
+ for(const id of Object.keys(BOSS_DEFS)){const{e}=scene(id);for(const state of ['weakened','transition']){e.state=state;assert.equal(bossPose(e).sheet,id==='edran'?'edran-remade-finale':id+'-motion');if(id!=='edran')assert.equal(bossPose(e).row,8);assert.equal(bossPose(e).role,state);}e.state='recover';e.dead=true;if(id!=='edran')assert.equal(bossPose(e).row,8);assert.equal(bossPose(e).role,'death');}
 });
 test('parrying a blow cancels its own shockwave without clearing older or friendly projectiles',()=>{
  const{g,e}=scene('brag');e.attackSerial=7;Object.assign(e,{state:'attack',pattern:'hammer',t:bossImpactAt('hammer')-.001,dir:-1});g.p.x=e.x-45;

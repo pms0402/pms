@@ -1,3 +1,4 @@
+import {edranGroundField} from './edran-renderer.js';
 import {bossStyle,inks,clamp,ink,pixel,stroke,polygon,arc,stamp,spark,mote,page,seal} from './boss-pixels.js';
 
 export function detailedCharge(r,e,tip,progress){
@@ -87,6 +88,7 @@ function fieldEdges(c,f,p,progress){
 }
 
 export function detailedField(r,f,active,progress){
+ if(edranGroundField(r,f,active,progress))return true;
  const c=r.c,p=inks(f.owner),time=r.g.clock,life=clamp((f.age-f.warning)/Math.max(.001,f.duration));
  if(!Number.isFinite(f.w)||!Number.isFinite(f.h))return false;
  c.save();c.beginPath();c.rect(f.x,f.y,f.w,f.h);c.clip();

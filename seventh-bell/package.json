@@ -1,6 +1,6 @@
 {
   "name": "echoes-of-the-seventh-bell",
-  "version": "0.21.2",
+  "version": "0.22.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -53,6 +53,7 @@
     "test:boss-presentation": "node tests/boss-presentation-browser.mjs",
     "test:death-coins": "node tests/death-coins-browser.mjs",
     "test:narrative": "node tests/narrative-browser.mjs",
+    "test:edran": "node tests/edran-browser.mjs",
     "test:polish": "node tests/polish-browser.mjs",
     "test:boss-silhouette": "node tests/boss-silhouette-browser.mjs",
     "test:authored-attacks": "node tests/authored-attacks-browser.mjs"

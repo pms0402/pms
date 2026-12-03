@@ -1,10 +1,11 @@
+import {edranCutCue} from './edran-feedback.js';
 // Presentation events only. Combat controllers remain the source of all hits,
 // timing, ranges, damage and projectile behaviour.
 const heavyCuts=new Set(['gateRift','anvilStrike']);
 const KIN={rook:'edran',censer:'marie',slag:'brag',folio:'leonel',seren:'arkein',ballast:'neris',pendulum:'carillon'};
 export function bossCutCue(g,e,segment,contact=null){
  const heavy=heavyCuts.has(e.pattern)||(e.pattern==='knightThree'&&e.beat===2)||(e.pattern==='royalFour'&&e.beat===3);
- e.cueSerial=e.attackSerial;
+ e.cueSerial=e.attackSerial;if(edranCutCue(g,e,segment,contact,heavy))return;
  g.effects.push({kind:'bossContact',style:e.id,x:contact?.x??segment.bx,y:contact?.y??segment.by,floorY:e.y,dir:e.dir,heavy,life:heavy?.5:.28,max:heavy?.5:.28});
  if(heavy&&Math.abs(segment.by-e.y)<14)g.shake=Math.max(g.shake,1.4);
  g.sound(heavy?'bossSlam':'bossSwing',{bossStyle:e.id});
