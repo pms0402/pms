@@ -1,7 +1,7 @@
 import {mkdir,writeFile,mkdtemp,rm,readFile} from 'node:fs/promises';
 import {execFile} from 'node:child_process';import {promisify} from 'node:util';import{createHash}from'node:crypto';
 import {launchBrowser} from '../tests/browser-engine.mjs';
-const run=promisify(execFile),base=process.env.BASE_URL||'http://127.0.0.1:4191/',label=process.env.REVIEW_LABEL||'after',reportOnly=!!process.env.REPORT_ONLY,out=new URL('../review-edran/',import.meta.url),temp=await mkdtemp('/tmp/edran-film-');
+const run=promisify(execFile),base=process.env.BASE_URL||'http://127.0.0.1:4191/',label=process.env.REVIEW_LABEL||'after',reportOnly=!!process.env.REPORT_ONLY,out=new URL('../'+(process.env.REVIEW_DIR||'review-edran')+'/',import.meta.url),temp=await mkdtemp('/tmp/edran-film-');
 await mkdir(out,{recursive:true});const browser=await launchBrowser(),report=[],errors=[];
 try{const page=await browser.newPage({viewport:{width:1280,height:720}});page.on('pageerror',e=>errors.push(e.stack));
  await page.exposeFunction('edranFrame',async({pattern,index,data})=>{const folder=temp+'/'+pattern;await mkdir(folder,{recursive:true});await writeFile(folder+'/'+String(index).padStart(4,'0')+'.png',Buffer.from(data.split(',')[1],'base64'));});

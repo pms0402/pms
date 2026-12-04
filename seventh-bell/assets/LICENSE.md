@@ -140,3 +140,6 @@ Version 0.22.0 adds nine image-tool-generated, 6 × 4 Edran motion atlases and o
 | edran-remade-unbound-body.png | exec-7093e420-34ed-4ca9-a90b-7e35758442f9.png |
 | edran-remade-unbound-cleave.png | exec-f2639114-ea81-4dd9-acb1-edfd2d7b1443.png |
 | edran-remade-gate.png | exec-d5fa727d-c6ca-4253-bcda-b1f163b7a84a.png |
+
+
+Version 0.22.1 adds `steel-forged.png`, copied unchanged from the OpenAI image-tool result `/workspace/generated_images/exec-be890de9-07e1-4287-bccf-54810cb2387f.png`. It is an original pixel-style sword using this project's `steel-blade.png` as a reference: tapered steel edge, recessed fuller, bronze curved guard and bell-shaped pommel. No external game art or third-party asset license is involved. Existing Edran/hero/terrain images are retained; the encounter's rendering pipeline uses a shared restrained palette and native raster grid rather than generating a new character.

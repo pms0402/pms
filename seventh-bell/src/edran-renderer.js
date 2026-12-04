@@ -18,20 +18,20 @@ function line(c,x0,y0,x1,y1){x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x
 export function edranSteelEffect(r,e){
  if(e.id!=='edran')return false;if(!e.steel||e.steel.life<=0||e.dead||['gateRush','gateShield'].includes(e.pattern))return true;
  const edge=edranBlade(e),pose=edranPose(e);if(!edge||!['strike','inertia'].includes(pose.role))return true;
- const c=r.c;c.save();c.globalAlpha=.48*Math.min(1,e.steel.life/e.steel.max);c.fillStyle='#e1dfcd';line(c,edge.ax,edge.ay,edge.bx,edge.by);c.restore();return true;
+ const c=r.c;c.save();c.globalAlpha=.48*Math.min(1,e.steel.life/e.steel.max);c.fillStyle='#c4cccb';line(c,edge.ax,edge.ay,edge.bx,edge.by);c.restore();return true;
 }
 export function edranImpact(r,e){
  if(!e.kind?.startsWith('edran'))return false;const c=r.c,f=1-e.life/e.max,x=Math.round(e.x),y=Math.round(e.y);c.save();c.globalAlpha=1-f;
  if(e.kind==='edranGround'){
-  c.fillStyle='#8b8d84';for(let n=0;n<6;n++){const direction=n%2?1:-1,dx=direction*(3+Math.floor(f*(7+n*2))),dy=-Math.floor((Math.sin(f*Math.PI)*(4+n%3)));c.fillRect(x+dx,y+dy,2,1);}
+  c.fillStyle='#7d8480';for(let n=0;n<6;n++){const direction=n%2?1:-1,dx=direction*(3+Math.floor(f*(7+n*2))),dy=-Math.floor((Math.sin(f*Math.PI)*(4+n%3)));c.fillRect(x+dx,y+dy,2,1);}
  }else{
-  c.fillStyle=e.kind==='edranBlock'?'#d5bd88':'#d8dbcf';const a=Math.round(2+f*(e.heavy?7:4));line(c,x-a,y+1,x+a,y-1);line(c,x-1,y-a,x+1,y+a);if(f<.3){c.fillStyle='#f1ecda';c.fillRect(x-1,y-1,3,2);}
+  c.fillStyle=e.kind==='edranBlock'?'#b9a578':'#c4cccb';const a=Math.round(2+f*(e.heavy?7:4));line(c,x-a,y+1,x+a,y-1);line(c,x-1,y-a,x+1,y+a);if(f<.3){c.fillStyle='#ede5c8';c.fillRect(x-1,y-1,3,2);}
  }
  c.restore();return true;
 }
 export function edranGroundField(r,f,active,progress){
  if(f.owner!=='edran'||f.kind!=='crack')return false;
  const c=r.c,bottom=f.y+f.h-3,limit=active?f.w:Math.max(2,Math.floor(f.w*progress));c.save();c.beginPath();c.rect(f.x,f.y,f.w,f.h);c.clip();
- let last={x:f.x,y:bottom};for(let dx=5;dx<limit+5;dx+=5){const point={x:Math.min(f.x+f.w-1,f.x+dx),y:bottom-((dx*7)%5)};c.fillStyle='#1a2427';line(c,last.x,last.y+1,point.x,point.y+1);c.fillStyle=active?'#d0aa75':'#938365';line(c,last.x,last.y,point.x,point.y);if(dx%15===0){c.fillStyle=active?'#9b754e':'#565e56';line(c,point.x,point.y,point.x-4,point.y-3);}last=point;}
+ let last={x:f.x,y:bottom};for(let dx=5;dx<limit+5;dx+=5){const point={x:Math.min(f.x+f.w-1,f.x+dx),y:bottom-((dx*7)%5)};c.fillStyle='#101c27';line(c,last.x,last.y+1,point.x,point.y+1);c.fillStyle=active?'#b9a578':'#95805a';line(c,last.x,last.y,point.x,point.y);if(dx%15===0){c.fillStyle=active?'#715b43':'#526053';line(c,point.x,point.y,point.x-4,point.y-3);}last=point;}
  c.restore();return true;
 }

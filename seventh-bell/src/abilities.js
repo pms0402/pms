@@ -1,3 +1,4 @@
+import {enemyHurtCenter} from './enemy-hurtbox.js';
 import {clearLine,moveBody,solids} from './world.js';
 import {journeyAt} from './journey-data.js';
 import {ordinaryProjectile,projectileWallTime} from './projectile-combat.js';
@@ -16,11 +17,11 @@ export function castAbility(g,id){if(!g.profile.started||abilityReason(g,id))ret
 function targets(g){return[...g.world.enemies,...(g.world.minibosses||[]),...g.world.bosses].filter(e=>!e.dead&&!e.training&&(!e.boss||g.bossActive&&e===g.world.boss)&&journeyAt(e.x)?.id===journeyAt(g.p.x)?.id);}
 export function resolveAbility(g,a){if(!ABILITIES[a.kind])return false;if(a.released)return true;a.released=true;const s=a.spec,p=g.p,x=p.x,y=p.y-26;
  if(a.kind==='bellPulse'){g.abilityWaves.push({x,y,age:0,life:.5,range:s.range,damage:s.damage,hit:new Set(),journey:journeyAt(p.x)?.id,clips:Array.from({length:65},(_,n)=>{const angle=n/64*Math.PI*2;return projectileWallTime(g,{radius:0},x,y,x+Math.cos(angle)*s.range,y+Math.sin(angle)*s.range/1.7);})});g.sound('bellPulse');}
- else{const marks=[];for(const e of targets(g)){const dy=e.y-e.h/2-y,dx=(e.x-x)*p.dir;if(dx<0||dx>s.range||Math.abs(dy)>85||!clearLine(g,x,y,e.x,e.y-e.h/2))continue;g.damageEnemy(e,s.damage,p.dir,0,'blackChain');if(e.dead)continue;if(e.boss||e.miniboss)e.frayedUntil=g.clock+s.curse;else e.boundUntil=g.clock+s.bind;marks.push({x:e.x,y:e.y-e.h/2});}if(!marks.length){const end=x+p.dir*s.range,f=projectileWallTime(g,{radius:2},x,y,end,y);marks.push({x:x+(end-x)*f,y});}g.effects.push({kind:'chainCast',x,y,marks,life:.3,max:.3});g.sound('blackChain');}
+ else{const marks=[];for(const e of targets(g)){const at=enemyHurtCenter(e),dy=at.y-y,dx=(at.x-x)*p.dir;if(dx<0||dx>s.range||Math.abs(dy)>85||!clearLine(g,x,y,at.x,at.y))continue;g.damageEnemy(e,s.damage,p.dir,0,'blackChain');if(e.dead)continue;if(e.boss||e.miniboss)e.frayedUntil=g.clock+s.curse;else e.boundUntil=g.clock+s.bind;marks.push(at);}if(!marks.length){const end=x+p.dir*s.range,f=projectileWallTime(g,{radius:2},x,y,end,y);marks.push({x:x+(end-x)*f,y});}g.effects.push({kind:'chainCast',x,y,marks,life:.3,max:.3});g.sound('blackChain');}
  return true;
 }
 export function updateAbilities(g,dt){const room=journeyAt(g.p.x)?.id;for(const w of g.abilityWaves){w.age+=dt;if(w.journey!==room){w.age=w.life;continue;}if(w.age>.28)continue;const radius=w.range*Math.min(1,w.age/.28),inside=(x,y)=>Math.hypot(x-w.x,(y-w.y)*1.7)<=radius;
-  for(const e of targets(g)){if(w.hit.has(e.id)||!inside(e.x,e.y-e.h/2)||!clearLine(g,w.x,w.y,e.x,e.y-e.h/2))continue;w.hit.add(e.id);g.damageEnemy(e,Math.round(w.damage*(learned(g,'resonantSeal')&&(e.boundUntil>g.clock||e.frayedUntil>g.clock)?1.25:1)),Math.sign(e.x-w.x)||g.p.dir,210,'bellPulse');}
+  for(const e of targets(g)){const at=enemyHurtCenter(e);if(w.hit.has(e.id)||!inside(at.x,at.y)||!clearLine(g,w.x,w.y,at.x,at.y))continue;w.hit.add(e.id);g.damageEnemy(e,Math.round(w.damage*(learned(g,'resonantSeal')&&(e.boundUntil>g.clock||e.frayedUntil>g.clock)?1.25:1)),Math.sign(e.x-w.x)||g.p.dir,210,'bellPulse');}
   for(const q of g.projectiles){if(q.destroyed||q.life<=0||!ordinaryProjectile(g,q)||!inside(q.x,q.y)||!clearLine(g,w.x,w.y,q.x,q.y))continue;q.destroyed=true;q.life=0;g.projectileCuts=(g.projectileCuts||0)+1;g.fx(q.x,q.y,'projectileBreak',.3);g.sound('shatter');}
  }g.abilityWaves=g.abilityWaves.filter(w=>w.age<w.life);
 }

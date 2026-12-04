@@ -1,7 +1,8 @@
-export function combatContact(g,e,kind,point){
+import {enemyHurtbox} from './enemy-hurtbox.js';
+export function combatContact(g,e,kind,point,target=enemyHurtbox(e)){
  if(!point||!Number.isFinite(point.x)||!Number.isFinite(point.y))return false;
- const heavy=['light3','heavy','plunge','counter'].includes(kind),x=Math.max(e.x-e.w/2,Math.min(e.x+e.w/2,point.x)),y=Math.max(e.y-e.h,Math.min(e.y,point.y));
- g.effects.push({kind:'steelContact',x,y,life:heavy?.13:.09,max:heavy?.13:.09,heavy,dir:g.p.dir,seed:g.clock,target:{x:e.x-e.w/2,y:e.y-e.h,w:e.w,h:e.h}});
+ const r=target,heavy=['light3','heavy','plunge','counter'].includes(kind),x=Math.max(r.x,Math.min(r.x+r.w,point.x)),y=Math.max(r.y,Math.min(r.y+r.h,point.y));
+ g.effects.push({kind:'steelContact',x,y,life:heavy?.13:.09,max:heavy?.13:.09,heavy,dir:g.p.dir,seed:g.clock,target:{...r}});
  g.sound(heavy?'steelSlam':'steelHit');return true;
 }
 export function paintContact(c,e){

@@ -1,0 +1,101 @@
+[
+  {
+    "kind": "thrust",
+    "label": "before",
+    "hpBefore": 256,
+    "hpAfter": 256,
+    "firstHit": null,
+    "physicsBefore": {
+      "x": 26387.5,
+      "y": 250,
+      "w": 25,
+      "h": 52
+    },
+    "physicsAfter": {
+      "x": 26387.5,
+      "y": 250,
+      "w": 25,
+      "h": 52
+    },
+    "initialBox": {
+      "x": 26387.5,
+      "y": 250,
+      "w": 25,
+      "h": 52
+    },
+    "finalBox": {
+      "x": 26387.5,
+      "y": 250,
+      "w": 25,
+      "h": 52
+    },
+    "x": 26400,
+    "y": 302
+  },
+  {
+    "kind": "helmet-echo",
+    "label": "before",
+    "hpBefore": 256,
+    "hpAfter": 256,
+    "firstHit": null,
+    "physicsBefore": {
+      "x": 26387.5,
+      "y": 250,
+      "w": 25,
+      "h": 52
+    },
+    "physicsAfter": {
+      "x": 26387.5,
+      "y": 250,
+      "w": 25,
+      "h": 52
+    },
+    "initialBox": {
+      "x": 26387.5,
+      "y": 250,
+      "w": 25,
+      "h": 52
+    },
+    "finalBox": {
+      "x": 26387.5,
+      "y": 250,
+      "w": 25,
+      "h": 52
+    },
+    "x": 26400,
+    "y": 302
+  },
+  {
+    "kind": "air-miss",
+    "label": "before",
+    "hpBefore": 256,
+    "hpAfter": 225,
+    "firstHit": null,
+    "physicsBefore": {
+      "x": 26387.5,
+      "y": 250,
+      "w": 25,
+      "h": 52
+    },
+    "physicsAfter": {
+      "x": 26387.5,
+      "y": 250,
+      "w": 25,
+      "h": 52
+    },
+    "initialBox": {
+      "x": 26387.5,
+      "y": 250,
+      "w": 25,
+      "h": 52
+    },
+    "finalBox": {
+      "x": 26387.5,
+      "y": 250,
+      "w": 25,
+      "h": 52
+    },
+    "x": 26400,
+    "y": 302
+  }
+]
