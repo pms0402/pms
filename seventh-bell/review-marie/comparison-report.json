@@ -1,0 +1,230 @@
+{
+  "beforeVersion": "0.22.1",
+  "afterVersion": "0.23.0",
+  "nativeCanvas": [
+    880,
+    360
+  ],
+  "videoExport": [
+    1760,
+    720
+  ],
+  "fps": 24,
+  "caseCount": 13,
+  "identicalNativeTraces": 11,
+  "correctedReverseWaveCases": 2,
+  "art": {
+    "sourceCells": 128,
+    "rejectedSourceCells": [
+      "marie-rework:1:5",
+      "marie-awakened:1:5"
+    ],
+    "rejectedReason": "The bell rim reaches the source cell border and is visibly clipped; runtime selects the intact following pose.",
+    "logicalFrame": [
+      192,
+      192
+    ],
+    "root": 96,
+    "sole": 180,
+    "neutralBodyHeight": 94,
+    "sourceFilesRetained": true
+  },
+  "fixtures": {
+    "isolatedPatternPlayerInvulnerable": true,
+    "nonbossEnemiesRemoved": true,
+    "reversePlayerOnExistingBalcony": true,
+    "naturalBossVictoryClaimed": false
+  },
+  "cases": [
+    {
+      "id": "soundRing-p1",
+      "balanceUnchanged": true,
+      "fixtureUnchanged": true,
+      "cameraUnchanged": true,
+      "frames": 96,
+      "beforeTraceHash": "5505978ef23e307283cff4851e22f79945c4ec3fdd2a219f0e784f18fe826559",
+      "afterTraceHash": "5505978ef23e307283cff4851e22f79945c4ec3fdd2a219f0e784f18fe826559",
+      "traceEqual": true,
+      "eventsEqual": true,
+      "acceptedDifferences": []
+    },
+    {
+      "id": "soundRing-p2",
+      "balanceUnchanged": true,
+      "fixtureUnchanged": true,
+      "cameraUnchanged": true,
+      "frames": 96,
+      "beforeTraceHash": "35aae4af737e527169024a9efbc07ff27b785529a9faef9a85f80e53e21b2df3",
+      "afterTraceHash": "35aae4af737e527169024a9efbc07ff27b785529a9faef9a85f80e53e21b2df3",
+      "traceEqual": true,
+      "eventsEqual": true,
+      "acceptedDifferences": []
+    },
+    {
+      "id": "choirShards-p1",
+      "balanceUnchanged": true,
+      "fixtureUnchanged": true,
+      "cameraUnchanged": true,
+      "frames": 80,
+      "beforeTraceHash": "3072038e996a4c7f4d3e1333756cf31f18a1c8f4d13b7cca3e73265b38b07906",
+      "afterTraceHash": "3072038e996a4c7f4d3e1333756cf31f18a1c8f4d13b7cca3e73265b38b07906",
+      "traceEqual": true,
+      "eventsEqual": true,
+      "acceptedDifferences": []
+    },
+    {
+      "id": "choirShards-p2",
+      "balanceUnchanged": true,
+      "fixtureUnchanged": true,
+      "cameraUnchanged": true,
+      "frames": 80,
+      "beforeTraceHash": "aa87fb5cab1a69846f742adccc06d0461c6cbf18f1709a2e42e375bc0dc67ea7",
+      "afterTraceHash": "aa87fb5cab1a69846f742adccc06d0461c6cbf18f1709a2e42e375bc0dc67ea7",
+      "traceEqual": true,
+      "eventsEqual": true,
+      "acceptedDifferences": []
+    },
+    {
+      "id": "silentGround-p1",
+      "balanceUnchanged": true,
+      "fixtureUnchanged": true,
+      "cameraUnchanged": true,
+      "frames": 168,
+      "beforeTraceHash": "070f2545b8eb0b5ae55e3d8afbec4dd9d9b25b07fb52f58156e4983d687d4b36",
+      "afterTraceHash": "070f2545b8eb0b5ae55e3d8afbec4dd9d9b25b07fb52f58156e4983d687d4b36",
+      "traceEqual": true,
+      "eventsEqual": true,
+      "acceptedDifferences": []
+    },
+    {
+      "id": "silentGround-p2",
+      "balanceUnchanged": true,
+      "fixtureUnchanged": true,
+      "cameraUnchanged": true,
+      "frames": 168,
+      "beforeTraceHash": "f9379db8e32e3eccf46a53ccb63c48d44ba3476c019a2ee21b0ded86831f3fd4",
+      "afterTraceHash": "f9379db8e32e3eccf46a53ccb63c48d44ba3476c019a2ee21b0ded86831f3fd4",
+      "traceEqual": true,
+      "eventsEqual": true,
+      "acceptedDifferences": []
+    },
+    {
+      "id": "voiceStairs-p1",
+      "balanceUnchanged": true,
+      "fixtureUnchanged": true,
+      "cameraUnchanged": true,
+      "frames": 120,
+      "beforeTraceHash": "c20be5578f789e418ef4f68e7a47a05ff6336ea9602575c26a86c592132f9f45",
+      "afterTraceHash": "c20be5578f789e418ef4f68e7a47a05ff6336ea9602575c26a86c592132f9f45",
+      "traceEqual": true,
+      "eventsEqual": true,
+      "acceptedDifferences": []
+    },
+    {
+      "id": "voiceStairs-p2",
+      "balanceUnchanged": true,
+      "fixtureUnchanged": true,
+      "cameraUnchanged": true,
+      "frames": 120,
+      "beforeTraceHash": "bdc57e375857f2c5eed3a029f048eb18ce6702716a0fe3a97602fa9d896f1ffa",
+      "afterTraceHash": "bdc57e375857f2c5eed3a029f048eb18ce6702716a0fe3a97602fa9d896f1ffa",
+      "traceEqual": true,
+      "eventsEqual": true,
+      "acceptedDifferences": []
+    },
+    {
+      "id": "reversePeal-p1",
+      "balanceUnchanged": true,
+      "fixtureUnchanged": true,
+      "cameraUnchanged": true,
+      "frames": 240,
+      "beforeTraceHash": "c3c5ad1855351625cd158f622438b3a7e3587435341aef925c5e3853f22d2f12",
+      "afterTraceHash": "92ade64c2b320b07fcccd14971b823ac92aca74636385d76d11b99182629ac61",
+      "traceEqual": false,
+      "eventsEqual": false,
+      "acceptedDifferences": [
+        {
+          "kind": "return-wave-birth-clears-closed-gate",
+          "beforeX": 10135,
+          "afterX": 10157,
+          "atSeconds": 5.491666666666729,
+          "beforeSurvivesTick": false,
+          "afterSurvivesTick": true,
+          "unchangedBirths": 2,
+          "unchangedDamage": 40,
+          "unchangedVelocity": [
+            228,
+            0
+          ],
+          "unchangedRange": 810
+        }
+      ],
+      "explanation": "The second wave now exists and travels after birth; the old one was destroyed in the closed left gate during its first tick. Its source position and resulting live projectile trace therefore differ."
+    },
+    {
+      "id": "reversePeal-p2",
+      "balanceUnchanged": true,
+      "fixtureUnchanged": true,
+      "cameraUnchanged": true,
+      "frames": 240,
+      "beforeTraceHash": "99b8bb86a1bd669adf19c4a81db8fe51fc85efbd0fa67a686e6746f74310b1d3",
+      "afterTraceHash": "e1f316139951e285d5372792de7587d49b45f2ff48dbaa2150da48f130a03192",
+      "traceEqual": false,
+      "eventsEqual": false,
+      "acceptedDifferences": [
+        {
+          "kind": "return-wave-birth-clears-closed-gate",
+          "beforeX": 10135,
+          "afterX": 10157,
+          "atSeconds": 5.491666666666729,
+          "beforeSurvivesTick": false,
+          "afterSurvivesTick": true,
+          "unchangedBirths": 2,
+          "unchangedDamage": 40,
+          "unchangedVelocity": [
+            228,
+            0
+          ],
+          "unchangedRange": 810
+        }
+      ],
+      "explanation": "The second wave now exists and travels after birth; the old one was destroyed in the closed left gate during its first tick. Its source position and resulting live projectile trace therefore differ."
+    },
+    {
+      "id": "transition",
+      "balanceUnchanged": true,
+      "fixtureUnchanged": true,
+      "cameraUnchanged": true,
+      "frames": 63,
+      "beforeTraceHash": "e90a18d27ab1a41437479cf098eeddbb05751f20269a049fbdbf9276be4b2257",
+      "afterTraceHash": "e90a18d27ab1a41437479cf098eeddbb05751f20269a049fbdbf9276be4b2257",
+      "traceEqual": true,
+      "eventsEqual": true,
+      "acceptedDifferences": []
+    },
+    {
+      "id": "glide",
+      "balanceUnchanged": true,
+      "fixtureUnchanged": true,
+      "cameraUnchanged": true,
+      "frames": 60,
+      "beforeTraceHash": "bd0ddda318e9e591e63bb0d30efb3000f622cb72631bc4048f997704ebc2e17b",
+      "afterTraceHash": "bd0ddda318e9e591e63bb0d30efb3000f622cb72631bc4048f997704ebc2e17b",
+      "traceEqual": true,
+      "eventsEqual": true,
+      "acceptedDifferences": []
+    },
+    {
+      "id": "phaseTwoChain",
+      "balanceUnchanged": true,
+      "fixtureUnchanged": true,
+      "cameraUnchanged": true,
+      "frames": 168,
+      "beforeTraceHash": "1351cdaafa0d50aef28cb23626883839966d6ab32ac51f7e0568e680caa8fb20",
+      "afterTraceHash": "1351cdaafa0d50aef28cb23626883839966d6ab32ac51f7e0568e680caa8fb20",
+      "traceEqual": true,
+      "eventsEqual": true,
+      "acceptedDifferences": []
+    }
+  ]
+}

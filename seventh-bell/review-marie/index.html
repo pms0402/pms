@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101c27"><link rel="icon" href="data:,"><title>잔향 · 마리에 전투 재제작 비교</title>
+<style>
+:root{color-scheme:dark;--deep:#101c27;--panel:#1c2b35;--ink:#d4d4b8;--muted:#a9b4a6;--line:#40535a;--gold:#b9a578}*{box-sizing:border-box}body{margin:0;background:var(--deep);color:var(--ink);font:15px/1.8 system-ui,sans-serif}main{max-width:1600px;margin:auto;padding:24px 20px 40px}a{color:var(--gold)}h1{font-size:28px;line-height:1.45;margin:22px 0 12px}h2{font-size:19px;margin:28px 0 10px}p{max-width:1060px;color:var(--muted)}small{color:var(--muted)}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:22px 0 12px}select,button{font:inherit;min-height:44px;border:1px solid #7e9090;background:var(--panel);color:#ded0a3;padding:8px 12px}label{display:flex;flex-wrap:wrap;align-items:center;gap:10px}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #ded0a3;outline-offset:3px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0;min-width:0}figcaption{margin:7px 0;color:var(--gold)}img,video{display:block;width:100%;height:auto;background:var(--deep);border:1px solid var(--line);image-rendering:pixelated}video{aspect-ratio:22/9}audio{display:block;width:min(100%,500px);margin:12px 0}.strip{overflow-x:auto;margin-bottom:16px;border:1px solid var(--line)}.strip img{width:2000px;max-width:none;height:310px;border:0}.note{background:var(--panel);border-left:2px solid #95805a;padding:12px 18px;margin-top:20px}.note p{margin:4px 0 10px}.facts{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px 0;margin:0;list-style:none;color:var(--muted)}.facts strong{color:var(--ink);font-weight:500}#media-status{font-size:12px;color:var(--muted)}[hidden]{display:none!important}details{margin-top:18px}summary{cursor:pointer;min-height:44px;padding:8px 0;color:var(--gold)}.link-list{display:flex;flex-wrap:wrap;gap:10px 20px}@media(max-width:760px){main{padding:18px 12px 30px}.pair{grid-template-columns:1fr}h1{font-size:23px}.controls{align-items:stretch}select{max-width:100%}}
+</style></head><body><main>
+<a href="../?v=0.23.0">게임으로 돌아가기</a>
+<h1>침묵의 성녀, 마리에</h1>
+<p>지팡이 뒤에 서 있던 자세를 손종과 손짓을 쓰는 본체 동작으로 다시 만들었습니다. 종을 울릴 때, 파편을 지휘할 때, 소리를 누를 때의 어깨·팔·옷자락 움직임을 구분하고 에드란과 같은 픽셀 출력 기준으로 맞췄습니다.</p>
+<ul class="facts"><li><strong>이전</strong> 0.22.1</li><li><strong>현재</strong> 0.23.0</li><li><strong>비교</strong> 13개 장면</li><li><strong>촬영</strong> 게임 원본 880×360 · 24fps</li></ul>
+<div class="controls"><label>비교할 장면 <select id="scene" aria-label="마리에 전투 비교 장면"></select></label><button id="play" type="button">두 영상 함께 재생</button><span id="media-status" role="status" aria-live="polite"></span></div>
+<p id="description"></p>
+<div class="pair"><figure><figcaption>이전 · 0.22.1</figcaption><img id="before-image" alt="이전 마리에의 발동 장면" width="1760" height="720"></figure><figure><figcaption>현재 · 0.23.0</figcaption><img id="after-image" alt="새 마리에의 발동 장면" width="1760" height="720"></figure></div>
+<h2>실제 동작 재생</h2>
+<div class="pair"><figure><figcaption>이전</figcaption><video id="before-video" controls playsinline muted preload="metadata" aria-label="이전 마리에 전투 녹화"></video></figure><figure><figcaption>현재</figcaption><video id="after-video" controls playsinline muted preload="metadata" aria-label="재제작한 마리에 전투 녹화"></video></figure></div>
+<p>같은 시작 위치·입력·카메라로 게임을 재생해 녹화했습니다. 공격 장면은 확인을 위해 다른 적을 제외하고 플레이어를 무적 상태로 둔 촬영입니다. ‘2페이즈 연계’에서는 실제 다음 공격 선택까지 이어서 재생했습니다. 영상은 무음입니다.</p>
+<section id="late-return" hidden><h2>되돌아오는 파장 · 시작 후 약 5.7초</h2><div class="pair"><figure><figcaption>이전 · 성문 안에서 사라진 반환 파장</figcaption><img id="before-return" alt="기존 반환 파장이 성문에서 소멸한 장면" width="1760" height="720"></figure><figure><figcaption>현재 · 성당 안쪽으로 돌아오는 파장</figcaption><img id="after-return" alt="성당 안쪽에서 출발해 돌아오는 반환 파장" width="1760" height="720"></figure></div><p>반환 파장이 성문 내부에서 생성돼 즉시 사라지던 오류를 수정했습니다. 발동 시간·속도·피해량은 유지하고 생성 위치를 문 안쪽으로 옮겼습니다. 이 촬영에서는 기존 발코니에 플레이어를 세워 파장이 접촉으로 사라지지 않게 했습니다.</p></section>
+<h2 id="stages-heading">준비 → 가속 → 발동 → 관성 → 회복</h2>
+<p>같은 재생에서 뽑은 다섯 장면입니다. 옆으로 스크롤해 손종, 소매와 머리카락의 연결을 볼 수 있습니다.</p>
+<figure><figcaption>이전</figcaption><div class="strip"><img id="before-poses" alt="이전 마리에의 다섯 단계 자세" width="2000" height="310"></div></figure><figure><figcaption>현재</figcaption><div class="strip"><img id="after-poses" alt="새 마리에의 다섯 단계 자세" width="2000" height="310"></div></figure>
+<h2>공격 효과음</h2><p>게임에서 합성하는 효과음의 짧은 샘플입니다. 침묵의 영역은 성당 배경음을 낮추며, 공격 전조와 피격음은 유지합니다.</p><label>효과음 <select id="sound" aria-label="마리에 공격 효과음"><option value="ring">음파 고리</option><option value="shards">성가의 파편</option><option value="silence">침묵의 영역</option><option value="stairs">목소리의 계단</option><option value="reverse">역방향 종소리</option></select></label><audio id="cue" controls preload="none" src="audio/ring.wav" aria-label="선택한 마리에 효과음 샘플"></audio>
+<div class="note"><p>두 본체 시트에는 총 128개의 원화가 있습니다. 종 가장자리가 잘린 두 포즈는 재생에서 제외하고 온전한 후속 자세로 연결했습니다. 중립 자세의 높이와 발·옷자락 기준점을 맞추고, 본체와 성당에 공통 색상표와 픽셀 그리드를 적용했습니다.</p><p>새 원화는 이미지 생성 도구로 제작해 게임용으로 정리했습니다. 일부 옷주름과 머리카락 윤곽에는 프레임 간 미세한 변화가 남아 있어 추가 수작업 정리가 필요합니다.</p><p>화면 비교와 개별 공격 재생은 전체 보스전을 정상 체력으로 클리어한 검증과 구분합니다. Chromium·Linux WebKit 검증 결과를 제공하며, 실제 iPad 기기의 장시간 플레이는 별도 확인이 필요합니다.</p></div>
+<details><summary>촬영 조건과 판정 기록</summary><p>체력·공격력·공격 발동 시간·스토리·저장 형식은 유지했습니다. 역방향 종소리의 문 충돌 수정으로 반환 파장이 실제로 살아남는 경우만 기록이 달라집니다. 나머지 장면의 이동·체력·투사체·영역·발판 기록은 전후 대조합니다.</p><nav class="link-list"><a href="before-report.json">이전 재생 기록</a><a href="after-report.json">현재 재생 기록</a><a href="comparison-report.json">전후 대조 결과</a><a href="CAPTURE.md">촬영·검토 메모</a></nav></details>
+</main>
+<script type="module">
+const scenes=[
+ ['soundRing-p1','음파 고리 · 1페이즈','손종을 들어 실제로 울리는 자세에서 파장이 시작됩니다. 종을 든 손과 어깨가 함께 움직이고, 소매와 베일이 뒤따릅니다.'],
+ ['soundRing-p2','음파 고리 · 2페이즈','베일을 푼 자세와 높은 곳의 추가 파장을 함께 확인할 수 있습니다. 두 파장의 발동 간격은 기존과 같습니다.'],
+ ['choirShards-p1','성가의 파편 · 1페이즈','세 번의 손짓과 실제 세 투사체의 발사를 연결했습니다. 손짓이 끝나면 팔과 소매가 준비 자세로 돌아옵니다.'],
+ ['choirShards-p2','성가의 파편 · 2페이즈','드러난 머리카락과 열린 소매가 같은 세 번의 지휘 동작을 따릅니다.'],
+ ['silentGround-p1','침묵의 영역 · 1페이즈','입가에 손을 가져간 뒤 아래로 누르는 자세를 씁니다. 영역이 활성화되면 뒤쪽 조명과 성당 배경음이 가라앉습니다.'],
+ ['silentGround-p2','침묵의 영역 · 2페이즈','변한 본체 자세에서 침묵을 누르는 동작과 낮아진 성당 조명을 확인합니다.'],
+ ['voiceStairs-p1','목소리의 계단 · 1페이즈','양팔을 들어 올리는 동작에서 발판이 응축됩니다. 실제로 밟을 수 있는 윗면과 화면의 밝은 테두리를 맞췄습니다.'],
+ ['voiceStairs-p2','목소리의 계단 · 2페이즈','상승하는 본체와 네 발판을 함께 재생합니다. 기존 발판 위치와 충돌 활성 시점은 유지했습니다.'],
+ ['reversePeal-p1','역방향 종소리 · 1페이즈','종과 손을 바깥으로 뻗은 뒤 가슴 쪽으로 당깁니다. 영상은 늦게 돌아오는 실제 파장까지 10초 동안 이어집니다.'],
+ ['reversePeal-p2','역방향 종소리 · 2페이즈','두 번째 모습의 끌어당기는 자세와 성문 안쪽에서 살아남아 돌아오는 파장을 확인합니다.'],
+ ['transition','2페이즈 전환','종이 멎은 뒤 베일의 매듭을 풀고 자세를 바로 세웁니다. 얼굴과 머리·몸통 기준을 유지하며 두 번째 모습으로 이어집니다.'],
+ ['glide','이동과 옷자락','실제 이동에 맞춰 같은 본체 시트의 부유 주기를 재생합니다. 시트가 바뀌며 크기가 튀던 연결을 줄였습니다.'],
+ ['phaseTwoChain','2페이즈 연계 · 계단에서 파편으로','첫 공격만 지정한 뒤 실제 보스 선택을 이어서 재생했습니다. 계단으로 올라간 후 성가의 파편을 잇는 기존 2페이즈 흐름입니다.']
+];
+const $=id=>document.getElementById(id),select=$('scene');for(const[id,name]of scenes){const o=document.createElement('option');o.value=id;o.textContent=name;select.append(o);}select.value=scenes.some(s=>s[0]===location.hash.slice(1))?location.hash.slice(1):'soundRing-p1';
+function show(){const id=select.value,reverse=id.startsWith('reversePeal');$('description').textContent=scenes.find(s=>s[0]===id)[2];$('media-status').textContent='';$('late-return').hidden=!reverse;$('stages-heading').textContent=['transition','glide'].includes(id)?'다섯 장면으로 본 자세 연결':'준비 → 가속 → 발동 → 관성 → 회복';for(const kind of['before','after']){const v=$(kind+'-video');v.pause();v.src=kind+'-'+id+'.mp4';v.load();$(kind+'-image').src=kind+'-'+id+'.webp';$(kind+'-poses').src=kind+'-'+id+'-poses.webp';if(reverse)$(kind+'-return').src=kind+'-'+id+'-return.webp';else $(kind+'-return').removeAttribute('src');}history.replaceState(null,'','#'+id);}
+select.onchange=show;$('play').onclick=()=>{for(const kind of['before','after']){const v=$(kind+'-video');if(v.readyState)v.currentTime=0;v.play().catch(e=>{if(e.name!=='AbortError')$('media-status').textContent='각 영상의 재생 버튼을 눌러 주세요.';});}};$('sound').onchange=()=>{const a=$('cue');a.pause();a.src='audio/'+$('sound').value+'.wav';a.load();};show();
+</script></body></html>

@@ -1,3 +1,4 @@
+import {mariePose,marieReleaseAt} from './marie-animation.js';
 import {edranPose} from './edran-animation.js';
 import {ATTACK_RIG} from './attack-registration.js';
 import {BOSS_ACTIONS} from './boss-actions.js';
@@ -14,7 +15,7 @@ const STYLES={
  anchorThrow:0,hookPull:1,risingTide:2,lighthouseAim:2,ropeOrbit:3,
  bellVibration:0,leftAttack:1,resonanceClones:2,gearRotation:3,seventhPeal:0
 };
-export function bossReleaseAt(pattern){return attackSeconds(({gateBlade:.05,gateCounter:.06,gateRift:.18,knightThree:.3,anvilStrike:.18,chainCast:.08,moltenFlow:.13,metalSpray:.12,overheat:.12,recordBlades:.06,eraseSentence:.13,bookMaze:.1,futureRecord:.12,invertedPage:.15,royalFirst:.06,dawnThrust:.05,royalProcession:.35,royalFour:.33,anchorThrow:.1,hookPull:.08,risingTide:.15,lighthouseAim:.1,ropeOrbit:.1,leftAttack:.08,resonanceClones:.15,gearRotation:.15,seventhPeal:.2})[pattern]??.08);}
+export function bossReleaseAt(pattern){if(BOSS_ACTIONS[pattern]?.owner==='marie')return marieReleaseAt(pattern);return attackSeconds(({gateBlade:.05,gateCounter:.06,gateRift:.18,knightThree:.3,anvilStrike:.18,chainCast:.08,moltenFlow:.13,metalSpray:.12,overheat:.12,recordBlades:.06,eraseSentence:.13,bookMaze:.1,futureRecord:.12,invertedPage:.15,royalFirst:.06,dawnThrust:.05,royalProcession:.35,royalFour:.33,anchorThrow:.1,hookPull:.08,risingTide:.15,lighthouseAim:.1,ropeOrbit:.1,leftAttack:.08,resonanceClones:.15,gearRotation:.15,seventhPeal:.2})[pattern]??.08);}
 function choreographedPose(e){
  const alternate=e.phase===2&&['edran','arkein'].includes(e.id),sheet=alternate?e.id+'-phase2-attack':e.id+'-actions',rig=ATTACK_RIG[sheet],a=BOSS_ACTIONS[e.pattern];
  let clip=STYLES[e.pattern];
@@ -41,6 +42,7 @@ function choreographedPose(e){
  return{...rig,sheet,row:Math.floor(absolute/rig.cols),col:absolute%rig.cols,frame,role,authored:true};
 }
 export function authoredBossPose(e){
+ const saint=mariePose(e);if(saint)return saint;
  const rebuilt=edranPose(e);if(rebuilt)return rebuilt;
  if(e.id==='edran'&&e.pattern==='gateRush'&&e.state==='attack'&&!e.dead&&e.stagger<=.12)return{...creatureGaitPose(e,'edran-gait',e.phase===2?4:0,54,206),role:'rush'};
  const detailed=choreographedPose(e);if(detailed)return detailed;

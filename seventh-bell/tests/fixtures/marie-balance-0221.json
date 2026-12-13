@@ -1,0 +1,1298 @@
+{
+  "version": "0.22.1",
+  "saveKey": "seventh-bell.save.v1",
+  "profileVersion": 12,
+  "boss": {
+    "name": "침묵의 성녀, 마리에",
+    "chapter": 2,
+    "x": 10590,
+    "left": 10100,
+    "right": 10980,
+    "hp": 1240,
+    "clue": "hymn",
+    "ability": "voice",
+    "patterns": [
+      [
+        "soundRing",
+        "choirShards",
+        "silentGround",
+        "voiceStairs",
+        "reversePeal"
+      ],
+      [
+        "voiceStairs",
+        "choirShards",
+        "reversePeal",
+        "soundRing",
+        "silentGround"
+      ]
+    ],
+    "intro": "마리에는 입을 열었다. 목에 달린 작은 종만 흔들렸다."
+  },
+  "body": {
+    "x": 10590,
+    "y": 302,
+    "w": 48,
+    "h": 94,
+    "maxHp": 1271
+  },
+  "actions": {
+    "soundRing": {
+      "owner": "marie",
+      "name": "음파 고리",
+      "row": 1,
+      "windup": 1,
+      "active": 0.25,
+      "recover": 1.3043478260869565,
+      "damage": 38,
+      "ideal": 180,
+      "native": true
+    },
+    "choirShards": {
+      "owner": "marie",
+      "name": "성가의 파편",
+      "row": 2,
+      "windup": 1.0416666666666667,
+      "active": 0.45833333333333337,
+      "recover": 1.3043478260869565,
+      "damage": 35,
+      "ideal": 260,
+      "native": true
+    },
+    "silentGround": {
+      "owner": "marie",
+      "name": "침묵의 영역",
+      "row": 3,
+      "windup": 1.1250000000000002,
+      "active": 0.2916666666666667,
+      "recover": 1.347826086956522,
+      "damage": 0,
+      "ideal": 140,
+      "native": true
+    },
+    "voiceStairs": {
+      "owner": "marie",
+      "name": "목소리의 계단",
+      "row": 4,
+      "windup": 1.25,
+      "active": 0.4166666666666667,
+      "recover": 1.4782608695652175,
+      "damage": 0,
+      "ideal": 250,
+      "native": true
+    },
+    "reversePeal": {
+      "owner": "marie",
+      "name": "역방향 종소리",
+      "row": 5,
+      "windup": 1.2916666666666667,
+      "active": 0.33333333333333337,
+      "recover": 1.5217391304347827,
+      "damage": 40,
+      "ideal": 230,
+      "native": true
+    }
+  },
+  "sets": [
+    [
+      "soundRing",
+      "choirShards",
+      "silentGround",
+      "voiceStairs",
+      "reversePeal"
+    ],
+    [
+      "voiceStairs",
+      "choirShards",
+      "reversePeal",
+      "soundRing",
+      "silentGround"
+    ]
+  ],
+  "hashes": {
+    "bossDefs": "192c7cf68ed79a5f86be751096498179c2079e31a09d34abbeaa636d8224b4b0",
+    "actions": "2a5d673bd53bacb73fb808d7bc9ad57acbb2841970d2a38d386fc0bc21ffb0f9",
+    "sets": "865fa38b69312c63b943eeec82db2e8ad8d661d88729603f8618573885f06691",
+    "movement": "2b3cf39735af7fb7a7ba62a0bc2977858358c07d15a430be293c0b1f55c2e940"
+  },
+  "cases": {
+    "soundRing-p1": {
+      "seconds": 4,
+      "traceHash": "5505978ef23e307283cff4851e22f79945c4ec3fdd2a219f0e784f18fe826559",
+      "events": [
+        {
+          "tick": 128,
+          "type": "field",
+          "kind": "ring",
+          "pattern": "soundRing",
+          "x": 10590,
+          "y": 294,
+          "speed": 222,
+          "ry": 22,
+          "thickness": 6,
+          "warning": 0,
+          "duration": 1.9166666666666665,
+          "damage": 38
+        }
+      ]
+    },
+    "soundRing-p2": {
+      "seconds": 4,
+      "traceHash": "35aae4af737e527169024a9efbc07ff27b785529a9faef9a85f80e53e21b2df3",
+      "events": [
+        {
+          "tick": 128,
+          "type": "field",
+          "kind": "ring",
+          "pattern": "soundRing",
+          "x": 10590,
+          "y": 294,
+          "speed": 222,
+          "ry": 22,
+          "thickness": 6,
+          "warning": 0,
+          "duration": 1.9166666666666665,
+          "damage": 38
+        },
+        {
+          "tick": 209,
+          "type": "field",
+          "kind": "ring",
+          "pattern": "soundRing",
+          "x": 10587.687500000002,
+          "y": 213,
+          "speed": 198,
+          "ry": 24,
+          "warning": 0,
+          "duration": 1.9166666666666665,
+          "damage": 36
+        }
+      ]
+    },
+    "choirShards-p1": {
+      "seconds": 3.3,
+      "traceHash": "b6c96177604ac425479d4017134384b04d1b0c5b0a0be323a48282942b0b4bbf",
+      "events": [
+        {
+          "tick": 133,
+          "type": "shot",
+          "kind": "note",
+          "vx": -193.6806404294671,
+          "vy": 64.06098284315868,
+          "damage": 35,
+          "radius": 6,
+          "range": 500,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "x": 10570,
+          "y": 253
+        },
+        {
+          "tick": 147,
+          "type": "shot",
+          "kind": "note",
+          "vx": -202.54687505133208,
+          "vy": 24.305625006159893,
+          "damage": 35,
+          "radius": 6,
+          "range": 500,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "x": 10570,
+          "y": 253
+        },
+        {
+          "tick": 159,
+          "type": "shot",
+          "kind": "note",
+          "vx": -203.3382049385261,
+          "vy": -16.418721398999423,
+          "damage": 35,
+          "radius": 6,
+          "range": 500,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "x": 10570,
+          "y": 253
+        }
+      ]
+    },
+    "choirShards-p2": {
+      "seconds": 3.3,
+      "traceHash": "da1eca95c12b76be930778fa58421dad239c94cce5795cf8c230a90af1ef6b4a",
+      "events": [
+        {
+          "tick": 133,
+          "type": "shot",
+          "kind": "note",
+          "vx": -193.6806404294671,
+          "vy": 64.06098284315868,
+          "damage": 35,
+          "radius": 6,
+          "range": 500,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "x": 10570,
+          "y": 253
+        },
+        {
+          "tick": 147,
+          "type": "shot",
+          "kind": "note",
+          "vx": -202.54687505133208,
+          "vy": 24.305625006159893,
+          "damage": 35,
+          "radius": 6,
+          "range": 500,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "x": 10570,
+          "y": 253
+        },
+        {
+          "tick": 159,
+          "type": "shot",
+          "kind": "note",
+          "vx": -203.3382049385261,
+          "vy": -16.418721398999423,
+          "damage": 35,
+          "radius": 6,
+          "range": 500,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "x": 10570,
+          "y": 253
+        }
+      ]
+    },
+    "silentGround-p1": {
+      "seconds": 7,
+      "traceHash": "070f2545b8eb0b5ae55e3d8afbec4dd9d9b25b07fb52f58156e4983d687d4b36",
+      "events": [
+        {
+          "tick": 143,
+          "type": "field",
+          "kind": "silence",
+          "pattern": "silentGround",
+          "x": 10295,
+          "y": 290,
+          "w": 150,
+          "h": 12,
+          "warning": 0.75,
+          "duration": 4.583333333333334,
+          "damage": 0
+        }
+      ]
+    },
+    "silentGround-p2": {
+      "seconds": 7,
+      "traceHash": "f9379db8e32e3eccf46a53ccb63c48d44ba3476c019a2ee21b0ded86831f3fd4",
+      "events": [
+        {
+          "tick": 143,
+          "type": "field",
+          "kind": "silence",
+          "pattern": "silentGround",
+          "x": 10295,
+          "y": 290,
+          "w": 150,
+          "h": 12,
+          "warning": 0.75,
+          "duration": 4.583333333333334,
+          "damage": 0
+        }
+      ]
+    },
+    "voiceStairs-p1": {
+      "seconds": 5,
+      "traceHash": "c20be5578f789e418ef4f68e7a47a05ff6336ea9602575c26a86c592132f9f45",
+      "events": [
+        {
+          "tick": 161,
+          "type": "platform",
+          "x": 10300,
+          "y": 255,
+          "w": 105,
+          "h": 18,
+          "oneway": true,
+          "life": 14,
+          "style": "voice"
+        },
+        {
+          "tick": 161,
+          "type": "platform",
+          "x": 10430,
+          "y": 210,
+          "w": 105,
+          "h": 18,
+          "oneway": true,
+          "life": 14,
+          "style": "voice"
+        },
+        {
+          "tick": 161,
+          "type": "platform",
+          "x": 10575,
+          "y": 170,
+          "w": 105,
+          "h": 18,
+          "oneway": true,
+          "life": 14,
+          "style": "voice"
+        },
+        {
+          "tick": 161,
+          "type": "platform",
+          "x": 10730,
+          "y": 210,
+          "w": 105,
+          "h": 18,
+          "oneway": true,
+          "life": 14,
+          "style": "voice"
+        }
+      ]
+    },
+    "voiceStairs-p2": {
+      "seconds": 5,
+      "traceHash": "bdc57e375857f2c5eed3a029f048eb18ce6702716a0fe3a97602fa9d896f1ffa",
+      "events": [
+        {
+          "tick": 161,
+          "type": "platform",
+          "x": 10300,
+          "y": 255,
+          "w": 105,
+          "h": 18,
+          "oneway": true,
+          "life": 14,
+          "style": "voice"
+        },
+        {
+          "tick": 161,
+          "type": "platform",
+          "x": 10430,
+          "y": 210,
+          "w": 105,
+          "h": 18,
+          "oneway": true,
+          "life": 14,
+          "style": "voice"
+        },
+        {
+          "tick": 161,
+          "type": "platform",
+          "x": 10575,
+          "y": 170,
+          "w": 105,
+          "h": 18,
+          "oneway": true,
+          "life": 14,
+          "style": "voice"
+        },
+        {
+          "tick": 161,
+          "type": "platform",
+          "x": 10730,
+          "y": 210,
+          "w": 105,
+          "h": 18,
+          "oneway": true,
+          "life": 14,
+          "style": "voice"
+        }
+      ]
+    },
+    "reversePeal-p1": {
+      "seconds": 10,
+      "traceHash": "b0677f70066177815649404c02fe1a1d4b8d08c66e9000087f46a29e07fc139e",
+      "events": [
+        {
+          "tick": 166,
+          "type": "shot",
+          "kind": "choirWave",
+          "vx": -228,
+          "vy": 0,
+          "damage": 40,
+          "radius": 9,
+          "range": 810,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "x": 10945,
+          "y": 288
+        },
+        {
+          "tick": 658,
+          "type": "shot",
+          "kind": "choirWave",
+          "vx": 228,
+          "vy": 0,
+          "damage": 40,
+          "radius": 9,
+          "range": 810,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "x": 10135,
+          "y": 288
+        }
+      ]
+    },
+    "reversePeal-p2": {
+      "seconds": 10,
+      "traceHash": "d964bcb1e96355fad189fb7c56019b34d0afe5c6c5d3ddd2f316bfe9d4d05b00",
+      "events": [
+        {
+          "tick": 166,
+          "type": "shot",
+          "kind": "choirWave",
+          "vx": -228,
+          "vy": 0,
+          "damage": 40,
+          "radius": 9,
+          "range": 810,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "x": 10945,
+          "y": 288
+        },
+        {
+          "tick": 658,
+          "type": "shot",
+          "kind": "choirWave",
+          "vx": 228,
+          "vy": 0,
+          "damage": 40,
+          "radius": 9,
+          "range": 810,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "x": 10135,
+          "y": 288
+        }
+      ]
+    }
+  },
+  "otherPoses": {
+    "edran-1-idle": {
+      "sheet": "edran-remade-body",
+      "row": 1,
+      "col": 3,
+      "frame": 9,
+      "role": "walk",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-1-windup": {
+      "sheet": "edran-remade-body",
+      "row": 3,
+      "col": 0,
+      "frame": 18,
+      "role": "prepare",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-1-attack": {
+      "sheet": "edran-remade-body",
+      "row": 3,
+      "col": 2,
+      "frame": 20,
+      "role": "guard",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-1-recover": {
+      "sheet": "edran-remade-body",
+      "row": 3,
+      "col": 5,
+      "frame": 23,
+      "role": "recover",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-1-transition": {
+      "sheet": "edran-remade-finale",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "transition",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-1-weakened": {
+      "sheet": "edran-remade-finale",
+      "row": 3,
+      "col": 3,
+      "frame": 21,
+      "role": "weakened",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-1-dead": {
+      "sheet": "edran-remade-finale",
+      "row": 3,
+      "col": 3,
+      "frame": 21,
+      "role": "death",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-idle": {
+      "sheet": "edran-remade-unbound-body",
+      "row": 1,
+      "col": 3,
+      "frame": 9,
+      "role": "walk",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-windup": {
+      "sheet": "edran-remade-unbound",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-attack": {
+      "sheet": "edran-remade-unbound",
+      "row": 0,
+      "col": 5,
+      "frame": 5,
+      "role": "strike",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-recover": {
+      "sheet": "edran-remade-unbound",
+      "row": 1,
+      "col": 2,
+      "frame": 8,
+      "role": "recover",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-transition": {
+      "sheet": "edran-remade-finale",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "transition",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-weakened": {
+      "sheet": "edran-remade-finale",
+      "row": 3,
+      "col": 3,
+      "frame": 21,
+      "role": "weakened",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-dead": {
+      "sheet": "edran-remade-finale",
+      "row": 3,
+      "col": 3,
+      "frame": 21,
+      "role": "death",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-1-idle": {
+      "sheet": "leonel-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 132.51,
+      "root": 96,
+      "foot": 178
+    },
+    "leonel-1-windup": {
+      "sheet": "leonel-actions",
+      "row": 2,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-1-attack": {
+      "sheet": "leonel-actions",
+      "row": 3,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-1-recover": {
+      "sheet": "leonel-actions",
+      "row": 3,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-1-transition": {
+      "sheet": "leonel-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 187,
+      "root": 96,
+      "foot": 177
+    },
+    "leonel-1-weakened": {
+      "sheet": "leonel-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 187,
+      "root": 96,
+      "foot": 178
+    },
+    "leonel-1-dead": {
+      "sheet": "leonel-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-2-idle": {
+      "sheet": "leonel-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 132.51,
+      "root": 96,
+      "foot": 178
+    },
+    "leonel-2-windup": {
+      "sheet": "leonel-actions",
+      "row": 2,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-2-attack": {
+      "sheet": "leonel-actions",
+      "row": 3,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-2-recover": {
+      "sheet": "leonel-actions",
+      "row": 3,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-2-transition": {
+      "sheet": "leonel-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 187,
+      "root": 96,
+      "foot": 177
+    },
+    "leonel-2-weakened": {
+      "sheet": "leonel-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 187,
+      "root": 96,
+      "foot": 178
+    },
+    "leonel-2-dead": {
+      "sheet": "leonel-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "brag-1-idle": {
+      "sheet": "brag-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 152.662,
+      "root": 110.324,
+      "foot": 180
+    },
+    "brag-1-windup": {
+      "sheet": "brag-actions",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 226,
+      "root": 96,
+      "foot": 179
+    },
+    "brag-1-attack": {
+      "sheet": "brag-actions",
+      "row": 1,
+      "col": 1,
+      "frame": 9,
+      "role": "strike",
+      "size": 226,
+      "root": 96,
+      "foot": 179
+    },
+    "brag-1-recover": {
+      "sheet": "brag-actions",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 226,
+      "root": 96,
+      "foot": 179
+    },
+    "brag-1-transition": {
+      "sheet": "brag-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 226,
+      "root": 96,
+      "foot": 180
+    },
+    "brag-1-weakened": {
+      "sheet": "brag-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 226,
+      "root": 96,
+      "foot": 180
+    },
+    "brag-1-dead": {
+      "sheet": "brag-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 226,
+      "root": 96,
+      "foot": 180
+    },
+    "brag-2-idle": {
+      "sheet": "brag-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 152.662,
+      "root": 110.324,
+      "foot": 180
+    },
+    "brag-2-windup": {
+      "sheet": "brag-actions",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 226,
+      "root": 96,
+      "foot": 179
+    },
+    "brag-2-attack": {
+      "sheet": "brag-actions",
+      "row": 1,
+      "col": 1,
+      "frame": 9,
+      "role": "strike",
+      "size": 226,
+      "root": 96,
+      "foot": 179
+    },
+    "brag-2-recover": {
+      "sheet": "brag-actions",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 226,
+      "root": 96,
+      "foot": 179
+    },
+    "brag-2-transition": {
+      "sheet": "brag-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 226,
+      "root": 96,
+      "foot": 180
+    },
+    "brag-2-weakened": {
+      "sheet": "brag-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 226,
+      "root": 96,
+      "foot": 180
+    },
+    "brag-2-dead": {
+      "sheet": "brag-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 226,
+      "root": 96,
+      "foot": 180
+    },
+    "arkein-1-idle": {
+      "sheet": "arkein-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 151.652,
+      "root": 113.563,
+      "foot": 178
+    },
+    "arkein-1-windup": {
+      "sheet": "arkein-actions",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-1-attack": {
+      "sheet": "arkein-actions",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-1-recover": {
+      "sheet": "arkein-actions",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-1-transition": {
+      "sheet": "arkein-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 218,
+      "root": 96,
+      "foot": 180
+    },
+    "arkein-1-weakened": {
+      "sheet": "arkein-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-1-dead": {
+      "sheet": "arkein-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-2-idle": {
+      "sheet": "arkein-gait",
+      "row": 5,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 151.652,
+      "root": 126.5,
+      "foot": 178
+    },
+    "arkein-2-windup": {
+      "sheet": "arkein-phase2-attack",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 207,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-2-attack": {
+      "sheet": "arkein-phase2-attack",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 207,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-2-recover": {
+      "sheet": "arkein-phase2-attack",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 207,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-2-transition": {
+      "sheet": "arkein-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 218,
+      "root": 96,
+      "foot": 180
+    },
+    "arkein-2-weakened": {
+      "sheet": "arkein-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-2-dead": {
+      "sheet": "arkein-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-1-idle": {
+      "sheet": "neris-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 124.586,
+      "root": 116.692,
+      "foot": 180
+    },
+    "neris-1-windup": {
+      "sheet": "neris-actions",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-1-attack": {
+      "sheet": "neris-actions",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-1-recover": {
+      "sheet": "neris-actions",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-1-transition": {
+      "sheet": "neris-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-1-weakened": {
+      "sheet": "neris-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 163,
+      "root": 96,
+      "foot": 174
+    },
+    "neris-1-dead": {
+      "sheet": "neris-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 163,
+      "root": 96,
+      "foot": 176
+    },
+    "neris-2-idle": {
+      "sheet": "neris-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 124.586,
+      "root": 116.692,
+      "foot": 180
+    },
+    "neris-2-windup": {
+      "sheet": "neris-actions",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-2-attack": {
+      "sheet": "neris-actions",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-2-recover": {
+      "sheet": "neris-actions",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-2-transition": {
+      "sheet": "neris-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-2-weakened": {
+      "sheet": "neris-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 163,
+      "root": 96,
+      "foot": 174
+    },
+    "neris-2-dead": {
+      "sheet": "neris-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 163,
+      "root": 96,
+      "foot": 176
+    },
+    "carillon-1-idle": {
+      "sheet": "carillon-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 147.273,
+      "root": 101.278,
+      "foot": 179
+    },
+    "carillon-1-windup": {
+      "sheet": "carillon-actions",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-1-attack": {
+      "sheet": "carillon-actions",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-1-recover": {
+      "sheet": "carillon-actions",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-1-transition": {
+      "sheet": "carillon-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-1-weakened": {
+      "sheet": "carillon-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 210,
+      "root": 96,
+      "foot": 178
+    },
+    "carillon-1-dead": {
+      "sheet": "carillon-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 210,
+      "root": 96,
+      "foot": 178
+    },
+    "carillon-2-idle": {
+      "sheet": "carillon-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 147.273,
+      "root": 101.278,
+      "foot": 179
+    },
+    "carillon-2-windup": {
+      "sheet": "carillon-actions",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-2-attack": {
+      "sheet": "carillon-actions",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-2-recover": {
+      "sheet": "carillon-actions",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-2-transition": {
+      "sheet": "carillon-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-2-weakened": {
+      "sheet": "carillon-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 210,
+      "root": 96,
+      "foot": 178
+    },
+    "carillon-2-dead": {
+      "sheet": "carillon-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 210,
+      "root": 96,
+      "foot": 178
+    }
+  },
+  "story": {
+    "boss": "a1970b4fd1c5d3c53d24e0f4a6af3b9f07cf953227a87207d5e8fdfa4051f0f8",
+    "endings": "40299b51ed5ffcd6672d091bac8331ceeac2efb4f3ac123776fd8f417d81cd3c",
+    "narrative": "6c94b9457f7d5e043dd72d05d879f0aabfce108214e7c24d0e926e41df8b0338",
+    "newStory": {
+      "seen": [],
+      "endingSeen": null,
+      "pending": null
+    },
+    "newProfile": "ff9ae73f047c5c67e0ee797d7316c4f05669e30f226d1b4f898dbf15e5252875"
+  }
+}

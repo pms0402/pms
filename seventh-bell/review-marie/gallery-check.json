@@ -1,0 +1,615 @@
+{
+  "browser": "Chromium",
+  "cases": 13,
+  "scenes": [
+    {
+      "id": "soundRing-p1",
+      "images": [
+        {
+          "file": "before-soundRing-p1.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-soundRing-p1.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-soundRing-p1-poses.webp",
+          "width": 2000,
+          "height": 310
+        },
+        {
+          "file": "after-soundRing-p1-poses.webp",
+          "width": 2000,
+          "height": 310
+        }
+      ],
+      "videos": [
+        {
+          "file": "before-soundRing-p1.mp4",
+          "time": 0.3089,
+          "duration": 4,
+          "error": null
+        },
+        {
+          "file": "after-soundRing-p1.mp4",
+          "time": 0.3089,
+          "duration": 4,
+          "error": null
+        }
+      ],
+      "returnVisible": false
+    },
+    {
+      "id": "soundRing-p2",
+      "images": [
+        {
+          "file": "before-soundRing-p2.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-soundRing-p2.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-soundRing-p2-poses.webp",
+          "width": 2000,
+          "height": 310
+        },
+        {
+          "file": "after-soundRing-p2-poses.webp",
+          "width": 2000,
+          "height": 310
+        }
+      ],
+      "videos": [
+        {
+          "file": "before-soundRing-p2.mp4",
+          "time": 0.3023,
+          "duration": 4,
+          "error": null
+        },
+        {
+          "file": "after-soundRing-p2.mp4",
+          "time": 0.3022,
+          "duration": 4,
+          "error": null
+        }
+      ],
+      "returnVisible": false
+    },
+    {
+      "id": "choirShards-p1",
+      "images": [
+        {
+          "file": "before-choirShards-p1.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-choirShards-p1.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-choirShards-p1-poses.webp",
+          "width": 2000,
+          "height": 310
+        },
+        {
+          "file": "after-choirShards-p1-poses.webp",
+          "width": 2000,
+          "height": 310
+        }
+      ],
+      "videos": [
+        {
+          "file": "before-choirShards-p1.mp4",
+          "time": 0.3023,
+          "duration": 3.333333,
+          "error": null
+        },
+        {
+          "file": "after-choirShards-p1.mp4",
+          "time": 0.3022,
+          "duration": 3.333333,
+          "error": null
+        }
+      ],
+      "returnVisible": false
+    },
+    {
+      "id": "choirShards-p2",
+      "images": [
+        {
+          "file": "before-choirShards-p2.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-choirShards-p2.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-choirShards-p2-poses.webp",
+          "width": 2000,
+          "height": 310
+        },
+        {
+          "file": "after-choirShards-p2-poses.webp",
+          "width": 2000,
+          "height": 310
+        }
+      ],
+      "videos": [
+        {
+          "file": "before-choirShards-p2.mp4",
+          "time": 0.303,
+          "duration": 3.333333,
+          "error": null
+        },
+        {
+          "file": "after-choirShards-p2.mp4",
+          "time": 0.303,
+          "duration": 3.333333,
+          "error": null
+        }
+      ],
+      "returnVisible": false
+    },
+    {
+      "id": "silentGround-p1",
+      "images": [
+        {
+          "file": "before-silentGround-p1.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-silentGround-p1.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-silentGround-p1-poses.webp",
+          "width": 2000,
+          "height": 310
+        },
+        {
+          "file": "after-silentGround-p1-poses.webp",
+          "width": 2000,
+          "height": 310
+        }
+      ],
+      "videos": [
+        {
+          "file": "before-silentGround-p1.mp4",
+          "time": 0.3014,
+          "duration": 7,
+          "error": null
+        },
+        {
+          "file": "after-silentGround-p1.mp4",
+          "time": 0.3014,
+          "duration": 7,
+          "error": null
+        }
+      ],
+      "returnVisible": false
+    },
+    {
+      "id": "silentGround-p2",
+      "images": [
+        {
+          "file": "before-silentGround-p2.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-silentGround-p2.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-silentGround-p2-poses.webp",
+          "width": 2000,
+          "height": 310
+        },
+        {
+          "file": "after-silentGround-p2-poses.webp",
+          "width": 2000,
+          "height": 310
+        }
+      ],
+      "videos": [
+        {
+          "file": "before-silentGround-p2.mp4",
+          "time": 0.2968,
+          "duration": 7,
+          "error": null
+        },
+        {
+          "file": "after-silentGround-p2.mp4",
+          "time": 0.2968,
+          "duration": 7,
+          "error": null
+        }
+      ],
+      "returnVisible": false
+    },
+    {
+      "id": "voiceStairs-p1",
+      "images": [
+        {
+          "file": "before-voiceStairs-p1.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-voiceStairs-p1.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-voiceStairs-p1-poses.webp",
+          "width": 2000,
+          "height": 310
+        },
+        {
+          "file": "after-voiceStairs-p1-poses.webp",
+          "width": 2000,
+          "height": 310
+        }
+      ],
+      "videos": [
+        {
+          "file": "before-voiceStairs-p1.mp4",
+          "time": 0.2976,
+          "duration": 5,
+          "error": null
+        },
+        {
+          "file": "after-voiceStairs-p1.mp4",
+          "time": 0.2976,
+          "duration": 5,
+          "error": null
+        }
+      ],
+      "returnVisible": false
+    },
+    {
+      "id": "voiceStairs-p2",
+      "images": [
+        {
+          "file": "before-voiceStairs-p2.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-voiceStairs-p2.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-voiceStairs-p2-poses.webp",
+          "width": 2000,
+          "height": 310
+        },
+        {
+          "file": "after-voiceStairs-p2-poses.webp",
+          "width": 2000,
+          "height": 310
+        }
+      ],
+      "videos": [
+        {
+          "file": "before-voiceStairs-p2.mp4",
+          "time": 0.3017,
+          "duration": 5,
+          "error": null
+        },
+        {
+          "file": "after-voiceStairs-p2.mp4",
+          "time": 0.2862,
+          "duration": 5,
+          "error": null
+        }
+      ],
+      "returnVisible": false
+    },
+    {
+      "id": "reversePeal-p1",
+      "images": [
+        {
+          "file": "before-reversePeal-p1.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-reversePeal-p1.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-reversePeal-p1-return.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-reversePeal-p1-return.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-reversePeal-p1-poses.webp",
+          "width": 2000,
+          "height": 310
+        },
+        {
+          "file": "after-reversePeal-p1-poses.webp",
+          "width": 2000,
+          "height": 310
+        }
+      ],
+      "videos": [
+        {
+          "file": "before-reversePeal-p1.mp4",
+          "time": 0.3055,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "file": "after-reversePeal-p1.mp4",
+          "time": 0.3051,
+          "duration": 10,
+          "error": null
+        }
+      ],
+      "returnVisible": true
+    },
+    {
+      "id": "reversePeal-p2",
+      "images": [
+        {
+          "file": "before-reversePeal-p2.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-reversePeal-p2.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-reversePeal-p2-return.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-reversePeal-p2-return.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-reversePeal-p2-poses.webp",
+          "width": 2000,
+          "height": 310
+        },
+        {
+          "file": "after-reversePeal-p2-poses.webp",
+          "width": 2000,
+          "height": 310
+        }
+      ],
+      "videos": [
+        {
+          "file": "before-reversePeal-p2.mp4",
+          "time": 0.3036,
+          "duration": 10,
+          "error": null
+        },
+        {
+          "file": "after-reversePeal-p2.mp4",
+          "time": 0.3035,
+          "duration": 10,
+          "error": null
+        }
+      ],
+      "returnVisible": true
+    },
+    {
+      "id": "transition",
+      "images": [
+        {
+          "file": "before-transition.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-transition.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-transition-poses.webp",
+          "width": 2000,
+          "height": 310
+        },
+        {
+          "file": "after-transition-poses.webp",
+          "width": 2000,
+          "height": 310
+        }
+      ],
+      "videos": [
+        {
+          "file": "before-transition.mp4",
+          "time": 0.2946,
+          "duration": 2.625,
+          "error": null
+        },
+        {
+          "file": "after-transition.mp4",
+          "time": 0.2946,
+          "duration": 2.625,
+          "error": null
+        }
+      ],
+      "returnVisible": false
+    },
+    {
+      "id": "glide",
+      "images": [
+        {
+          "file": "before-glide.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-glide.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-glide-poses.webp",
+          "width": 2000,
+          "height": 310
+        },
+        {
+          "file": "after-glide-poses.webp",
+          "width": 2000,
+          "height": 310
+        }
+      ],
+      "videos": [
+        {
+          "file": "before-glide.mp4",
+          "time": 0.2996,
+          "duration": 2.5,
+          "error": null
+        },
+        {
+          "file": "after-glide.mp4",
+          "time": 0.2996,
+          "duration": 2.5,
+          "error": null
+        }
+      ],
+      "returnVisible": false
+    },
+    {
+      "id": "phaseTwoChain",
+      "images": [
+        {
+          "file": "before-phaseTwoChain.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "after-phaseTwoChain.webp",
+          "width": 1760,
+          "height": 720
+        },
+        {
+          "file": "before-phaseTwoChain-poses.webp",
+          "width": 2000,
+          "height": 310
+        },
+        {
+          "file": "after-phaseTwoChain-poses.webp",
+          "width": 2000,
+          "height": 310
+        }
+      ],
+      "videos": [
+        {
+          "file": "before-phaseTwoChain.mp4",
+          "time": 0.3031,
+          "duration": 7,
+          "error": null
+        },
+        {
+          "file": "after-phaseTwoChain.mp4",
+          "time": 0.3031,
+          "duration": 7,
+          "error": null
+        }
+      ],
+      "returnVisible": false
+    }
+  ],
+  "audio": [
+    {
+      "src": "audio/ring.wav",
+      "time": 0.077073,
+      "duration": 1.2,
+      "error": null
+    },
+    {
+      "src": "audio/shards.wav",
+      "time": 0.075091,
+      "duration": 1.2,
+      "error": null
+    },
+    {
+      "src": "audio/silence.wav",
+      "time": 0.073599,
+      "duration": 1.2,
+      "error": null
+    },
+    {
+      "src": "audio/stairs.wav",
+      "time": 0.07383,
+      "duration": 1.2,
+      "error": null
+    },
+    {
+      "src": "audio/reverse.wav",
+      "time": 0.074148,
+      "duration": 1.2,
+      "error": null
+    }
+  ],
+  "linkStatus": [
+    {
+      "file": "/",
+      "status": 200
+    },
+    {
+      "file": "/review-marie/before-report.json",
+      "status": 200
+    },
+    {
+      "file": "/review-marie/after-report.json",
+      "status": 200
+    },
+    {
+      "file": "/review-marie/comparison-report.json",
+      "status": 200
+    },
+    {
+      "file": "/review-marie/CAPTURE.md",
+      "status": 200
+    }
+  ],
+  "narrowViewport": {
+    "document": 390,
+    "viewport": 390,
+    "strips": [
+      {
+        "width": 364,
+        "content": 2000
+      },
+      {
+        "width": 364,
+        "content": 2000
+      }
+    ]
+  },
+  "errors": []
+}

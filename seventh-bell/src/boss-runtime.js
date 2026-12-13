@@ -46,8 +46,15 @@ const CONTROLLERS={
   if(e.pattern==='voiceStairs')once(e,'stairs',.1,()=>{prepareSteps(g,e);e.elevatedUntil=g.clock+9;e.elevation=170;e.moveTo={x:clamp(e.aim.x+150,BOSS_DEFS.marie.left+150,BOSS_DEFS.marie.right-170),y:170};});
   if(e.pattern==='reversePeal')once(e,'forward',.1,()=>{
    const d=BOSS_DEFS.marie,dir=e.dir,from=dir>0?d.left+35:d.right-35,dist=d.right-d.left-70;
-   shot(g,e,'choirWave',from,288,e.dir*190,0,a.damage,dist,{radius:9});
-   scheduled(g,e,dist/190+.65,()=>shot(g,e,'choirWave',dir>0?d.right-35:d.left+35,288,-dir*190,0,a.damage,dist,{radius:9}));
+   // The left gate is wider than the old 35px inset. A return born inside it
+   // disappeared in the same tick. Keep the attack clock, damage and range;
+   // only move either birth point inward beyond solid masonry and its radius.
+   const radius=9,clearance=radius+2,walls=solids(g).filter(q=>!q.oneway&&q.y<288+clearance&&q.y+q.h>288-clearance),inside=(start,direction)=>{
+    let x=start;for(let pass=0;pass<=walls.length;pass++){const old=x;for(const q of walls)if(x+clearance>q.x&&x-clearance<q.x+q.w)x=direction>0?q.x+q.w+clearance:q.x-clearance;if(x===old)break;}return x;
+   },out=inside(from,dir),back=inside(dir>0?d.right-35:d.left+35,-dir),delay=dist/190+.65;
+   e.marieReturnAt=g.clock+attackSeconds(delay);e.mariePeal={from:out,back,dir,at:g.clock,returnAt:e.marieReturnAt,y:288};
+   shot(g,e,'choirWave',out,288,dir*190,0,a.damage,dist,{radius});
+   scheduled(g,e,delay,()=>{e.marieReturnBorn=g.clock;e.marieReturnPoseAt=e.motionClock||0;e.marieReturningCue=true;try{shot(g,e,'choirWave',back,288,-dir*190,0,a.damage,dist,{radius});}finally{e.marieReturningCue=false;}});
   });
  },
  brag(g,e,a){

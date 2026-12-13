@@ -1,3 +1,4 @@
+import {marieProjectile,mariePlatform} from './marie-renderer.js';
 import {terrainArt} from './terrain-art.js';
 import {detailedTether} from './boss-spectacle.js';
 import {inks} from './boss-pixels.js';
@@ -14,7 +15,7 @@ import {fieldActive} from './combat-fields.js';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 export function atlasObject(c,col,row,x,y,w,h){const im=sprite('combat-atlas',col,row),b=im.opaqueBounds;paintSprite(c,im,b.x,b.y,b.w,b.h,Math.round(x-w/2),Math.round(y-h),Math.round(w),Math.round(h));}
 const shotCells={arrow:[0,0],note:[1,0],lowNote:[0,2],fireball:[2,0],ember:[2,0],paperKnife:[3,0],page:[3,0],sunbolt:[4,0],harpoon:[5,0],lanternPearl:[0,1],resonance:[1,2],metalShard:[2,1],anchor:[3,1],ironWeight:[4,1],hook:[5,1],choirWave:[0,2],bellWave:[1,2]};
-export function renderProjectile(c,q,g){const coords=shotCells[q.kind];if(!coords)return false;
+export function renderProjectile(c,q,g){if(marieProjectile(c,q,g))return true;const coords=shotCells[q.kind];if(!coords)return false;
  if(q.tether){const owner=g.world.bosses.find(e=>e.id===q.owner);if(owner){c.save();detailedTether(c,{x:owner.x+owner.dir*18,y:owner.y-Math.min(48,owner.h*.55)},q,inks(owner.id),true);c.restore();}}
  const long=['arrow','harpoon','paperKnife','hook'].includes(q.kind),big=['anchor','ironWeight'].includes(q.kind),wave=['choirWave','bellWave','lowNote'].includes(q.kind),w=big?34:long?29:wave?34:19,h=big?32:long?12:wave?28:19;
  c.save();c.translate(Math.round(q.x),Math.round(q.y));c.rotate(long?Math.atan2(q.vy,q.vx):0);atlasObject(c,...coords,0,h/2,w,h);if(q.destructible){c.fillStyle='#f1eed4';c.fillRect(-2,-h/2-4,4,1);}c.restore();bossProjectileAccent(c,q);return true;
@@ -26,7 +27,7 @@ export function renderArena(r){const c=r.c,g=r.g,boss=g.world.boss;if(boss.patte
  for(const floating of g.world.waterPlatforms||[])terrainArt(r,{...floating,timber:true});
  for(const water of g.world.waterAreas||[]){c.save();c.fillStyle='#3a7d873a';c.fillRect(water.x,water.level,water.w,water.bottom-water.level);for(let x=water.x;x<water.x+water.w;x+=64)atlasObject(c,0,3,x+32,water.level+10,66,20);c.restore();}
 
- for(const p of g.arenaPlatforms||[]){c.save();if(p.age>p.life-1.4)c.globalAlpha=.55+.35*Math.sin(g.clock*15);atlasObject(c,p.style==='book'?4:1,p.style==='book'?2:3,p.x+p.w/2,p.y+p.h,p.w,p.h);c.restore();}
+ for(const p of g.arenaPlatforms||[]){if(mariePlatform(r,p))continue;c.save();if(p.age>p.life-1.4)c.globalAlpha=.55+.35*Math.sin(g.clock*15);atlasObject(c,p.style==='book'?4:1,p.style==='book'?2:3,p.x+p.w/2,p.y+p.h,p.w,p.h);c.restore();}
  for(const o of g.arenaObstacles||[]){c.save();if(o.age<o.warning){c.globalAlpha=bossObstacleTell(c,o);}atlasObject(c,4,2,o.x+o.w/2,o.y+o.h,o.w,o.h);c.restore();}
  for(const f of g.combatFields||[]){if(f.owner&&f.owner!==g.world.boss.id&&Math.abs((f.x||0)-g.p.x)>850)continue;if(bossFieldEffect(r,f))continue;const active=fieldActive(f),c=r.c;c.save();c.strokeStyle=f.color;c.fillStyle=f.color;c.lineWidth=active?2:1;c.globalAlpha=active?.85:.48;if(!active)c.setLineDash([4,4]);
   if(f.kind==='ring'){if(active){const radius=(f.age-f.warning)*f.speed;c.beginPath();c.ellipse(f.x,f.y,Math.max(1,radius),f.ry||24,0,0,Math.PI*2);c.stroke();for(const dir of [-1,1])atlasObject(c,0,2,f.x+dir*radius,f.y+8,22,18);}}
