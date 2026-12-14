@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121d25">
+<link rel="icon" href="data:,">
+<title>잔향 · 맵 배치 전후 비교</title>
+<style>
+:root{color-scheme:dark;--bg:#121d25;--panel:#1c2931;--line:#46565a;--ink:#dedbc4;--muted:#aeb8b0;--gold:#c6b285}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 system-ui,sans-serif}main{max-width:1680px;margin:auto;padding:26px 24px 44px}a{color:var(--gold)}h1{font-size:29px;line-height:1.45;margin:24px 0 12px}p{max-width:1120px;color:var(--muted)}button,select{min-height:44px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid #738488;padding:8px 12px}button{cursor:pointer}button:hover,select:hover{border-color:var(--gold)}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 12px}.controls label{display:flex;flex-wrap:wrap;align-items:center;gap:10px}select{max-width:100%}.count{color:var(--muted);font-size:13px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}figure{margin:0;min-width:0}figcaption{margin:8px 0;color:var(--gold)}.image-box{position:relative;aspect-ratio:16/9;background:#0c151c;border:1px solid var(--line);overflow:hidden}.image-box img{display:block;width:100%;height:100%;image-rendering:pixelated;object-fit:contain}.image-box p{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:22px;text-align:center}.original{display:inline-block;min-height:40px;padding:6px 0;font-size:13px}.note{padding:14px 18px;margin:22px 0;background:var(--panel);border-left:2px solid #91805c}.note p{margin:4px 0 8px}details{margin-top:22px}summary{cursor:pointer;min-height:44px;padding:8px 0;color:var(--gold)}.links{display:flex;flex-wrap:wrap;gap:8px 22px}.facts{padding:0;display:flex;flex-wrap:wrap;gap:7px 24px;list-style:none;color:var(--muted);font-size:13px}.facts b{color:var(--ink);font-weight:500}[hidden]{display:none!important}@media(max-width:760px){main{padding:18px 12px 30px}.pair{grid-template-columns:1fr;gap:8px}h1{font-size:24px}.controls{gap:8px}.controls label{width:100%}.controls select{flex:1;min-width:0}}
+</style>
+</head>
+<body><main>
+<a href="../?v=0.24.0">게임으로 돌아가기</a>
+<h1>문과 길, 쉼터가 놓이는 자리</h1>
+<p>벽과 건물의 그림은 그대로 두고, 길을 가리거나 지면에서 떠 있던 배치를 정리했습니다. 같은 위치에서 문·발판·장치·안내인과 주변 장식이 어떻게 달라졌는지 볼 수 있습니다.</p>
+<ul class="facts"><li><b>범위</b> 일곱 지역과 여섯 연결 통로</li><li><b>비교</b> 25곳</li><li><b>원본 화면</b> 800×450</li></ul>
+<div class="controls"><label>비교할 장소 <select id="scene" aria-label="맵 배치 비교 장소"></select></label><button id="previous" type="button" aria-label="이전 장소">← 이전</button><button id="next" type="button" aria-label="다음 장소">다음 →</button><span id="count" class="count" aria-live="polite"></span></div>
+<p id="description" aria-live="polite"></p>
+<div class="pair">
+<figure><figcaption>수정 전 · 0.23.0</figcaption><div class="image-box"><img id="before-image" alt=""><p id="before-error" hidden>이 장면의 이미지를 불러오지 못했습니다.</p></div><a id="before-original" class="original" target="_blank" rel="noopener">이전 화면 원본 보기 ↗</a></figure>
+<figure><figcaption>수정 후 · 0.24.0</figcaption><div class="image-box"><img id="after-image" alt=""><p id="after-error" hidden>이 장면의 이미지를 불러오지 못했습니다.</p></div><a id="after-original" class="original" target="_blank" rel="noopener">수정 화면 원본 보기 ↗</a></figure>
+</div>
+<div class="note"><p>두 화면은 같은 플레이어 위치·카메라·게임 시각에서 촬영했습니다. 일반 몬스터와 중간보스, 함정은 제외하고 게임을 정지한 비교 화면입니다. 일부 상층 장면은 기존 이동 장치를 해금한 상태입니다.</p><p>기존 원화와 저장 기록은 유지했습니다. 실제 이동과 장치 작동은 키보드·터치 검사로 따로 확인했습니다.</p></div>
+<details><summary>수정 범위와 촬영 기록</summary><p>체크포인트와 보상 기록을 유지하면서 주변 간격과 지면 연결을 바로잡았습니다. 전체 맵의 모든 지점을 확인했다는 뜻은 아닙니다. 아래 기록에서 선택한 장소와 촬영 조건을 확인할 수 있습니다.</p><nav class="links"><a href="NOTES.md">변경·검토 메모</a><a href="before-report.json">이전 좌표와 촬영 기록</a><a href="after-report.json">수정 좌표와 촬영 기록</a></nav></details>
+</main>
+<script type="module">
+const scenes=[
+ ['wall-camp','성벽 · 병영 쉼터',1,'기록의 종과 정비대, 동상 사이의 간격을 봐 주세요.'],
+ ['wall-landing','성벽 · 순찰로 도착층',1,'계단 끝과 상층 발판이 겹쳐 보이던 연결을 비교합니다.'],
+ ['choir-entry','성당 · 문과 안내인',2,'성당 입구의 문, 정비대와 안내인이 놓인 자리를 비교합니다.'],
+ ['choir-balcony','성당 · 성가대석 연결',2,'높이가 조금씩 어긋나 겹치던 성가대석 발판의 윗면을 확인합니다.'],
+ ['foundry-pit','제철도시 · 운반 구덩이',3,'구덩이 위에 떠 있던 동상과 운반 동선의 관계를 비교합니다.'],
+ ['foundry-controls','제철도시 · 상층 정비 장치',3,'호출기·상자·전원 장치가 서로 가리지 않도록 벌어진 간격을 봐 주세요.'],
+ ['foundry-camp','제철도시 · 문과 기록의 종',3,'봉쇄문과 기록의 종, 정비대가 겹치던 자리를 비교합니다.'],
+ ['archive-entry','서고 · 문턱과 안내인',4,'서고 입구의 문과 안내인, 주변 가구의 배치를 확인합니다.'],
+ ['archive-upper','서고 · 상층 보상과 호출기',4,'상층 발판 위의 보상 상자와 호출기가 놓인 간격을 비교합니다.'],
+ ['archive-lower','서고 · 내려앉은 서가',4,'낮은 길의 지면과 서가가 만나는 자리를 확인합니다.'],
+ ['palace-gallery','왕궁 · 무기고 회랑 도착층',5,'높은 회랑의 마지막 계단과 도착층이 이어지는 모습을 비교합니다.'],
+ ['palace-entry','왕궁 · 지하 회랑 출구',5,'출구와 안내인, 정비 공간 사이의 간격을 봐 주세요.'],
+ ['harbor-entry','항구 · 선착장 출입구',6,'출입문과 주변 인물·기계가 한 곳에 포개지던 배치를 비교합니다.'],
+ ['drydock','항구 · 화물과 정비대',6,'화물과 정비 공간이 서로 가리지 않도록 놓인 자리를 확인합니다.'],
+ ['harbor-upper','항구 · 등대 계단 도착층',6,'계단의 마지막 발판과 등대 상층 길의 연결을 비교합니다.'],
+ ['beacon','항구 · 등대와 봉쇄문',6,'등대와 봉쇄문이 길 위에서 차지하는 위치를 비교합니다.'],
+ ['tower-entry','종탑 · 출입구와 승강장',7,'입구의 문과 안내인, 승강장으로 이어지는 공간을 확인합니다.'],
+ ['tower-top','종탑 · 렌즈와 귀환 장치',7,'렌즈·기록·귀환 장치가 놓인 상층 길을 비교합니다.'],
+ ['heart','종탑 · 마지막 쉼터',7,'마지막 쉼터에서 종과 정비대 주변의 여유 공간을 확인합니다.'],
+ ['passage-pilgrim','순례길',0,'계단과 문 사이의 연결, 주변 장식의 높이를 비교합니다.'],
+ ['passage-undermine','성당 아래 폐광',0,'승강로와 지면, 광산 구조물의 배치를 확인합니다.'],
+ ['passage-freight','운반 철도',0,'실제 데크에 맞춘 작은 레일과 발판 높이에 세운 복귀 레버를 비교합니다.'],
+ ['passage-undercroft','왕궁 아래 회랑',0,'낮은 길과 구조물이 만나는 자리를 확인합니다.'],
+ ['passage-postern','절벽 계단',0,'길 위를 가리던 큰 암석을 다리 아래로 옮겨 걷는 면이 드러나도록 했습니다.'],
+ ['passage-coast','해안 오르막',0,'계단에 묻혀 있던 등대를 평평한 전망대로 옮기고 오르막을 비웠습니다.']
+];
+const names=['지역 연결 통로','성벽','대성당','제철도시','서고','왕궁','항구','종탑'];
+const $=id=>document.getElementById(id),select=$('scene');
+for(const group of[1,2,3,4,5,6,7,0]){const el=document.createElement('optgroup');el.label=group?`${group}장 · ${names[group]}`:names[0];for(const[id,name,chapter]of scenes.filter(s=>s[2]===group)){const option=document.createElement('option');option.value=id;option.textContent=name;el.append(option);}select.append(el);}
+select.value=scenes.some(s=>s[0]===location.hash.slice(1))?location.hash.slice(1):'foundry-camp';
+function show(){const s=scenes.find(s=>s[0]===select.value),n=scenes.indexOf(s);$('description').textContent=s[3];$('count').textContent=`${n+1} / ${scenes.length}`;for(const kind of['before','after']){const im=$(kind+'-image'),error=$(kind+'-error'),path=`${kind}-${s[0]}.png`;error.hidden=true;im.hidden=false;im.alt=`${s[1]} · ${kind==='before'?'수정 전':'배치 교정 후'}`;im.onload=()=>{error.hidden=true;im.hidden=false;};im.onerror=()=>{im.hidden=true;error.hidden=false;};im.src=path;$(kind+'-original').href=path;}history.replaceState(null,'','#'+s[0]);}
+select.onchange=show;for(const[id,step]of[['previous',-1],['next',1]])$(id).onclick=()=>{select.value=scenes[(scenes.findIndex(s=>s[0]===select.value)+step+scenes.length)%scenes.length][0];show();};show();
+</script>
+</body>
+</html>

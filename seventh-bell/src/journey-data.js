@@ -9,7 +9,7 @@ const definitions=[
  ['coast',6,7,'등대 너머 해안길',1700,35780,36000,'coastal-passage','neris','coast',14,16]
 ];
 let cursor=43000;
-export const JOURNEYS=definitions.map(([id,from,to,name,length,west,border,object,boss,kind,westArt,eastArt])=>{const start=cursor;cursor+=length+400;return{id,from,to,name,length,start,end:start+length,west,east:border+(id==='postern'?380:id==='coast'?500:320),border,object,boss,kind,westArt,eastArt,zone:'journey-'+id};});
+export const JOURNEYS=definitions.map(([id,from,to,name,length,west,border,object,boss,kind,westArt,eastArt])=>{const start=cursor;cursor+=length+400;return{id,from,to,name,length,start,end:start+length,west,east:border+(id==='postern'?380:id==='coast'?555:id==='freight'?360:320),border,object,boss,kind,westArt,eastArt,zone:'journey-'+id};});
 export const JOURNEY_LIMIT=cursor;
 export const JOURNEY_LIFTS=['journey-mine-hoist','journey-coast-hoist'];
 export const newJourneys=()=>Object.fromEntries(JOURNEYS.map(j=>[j.id,false]));

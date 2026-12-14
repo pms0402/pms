@@ -5,10 +5,10 @@ const inserted=id=>roomStart(EXTENSIONS.find(r=>r.id===id));
 export const ROUTE_GATES=[
  {key:'wall',boss:'edran',x:inserted('yard')+1250},
  {key:'cathedralUpper',boss:'marie',x:inserted('procession')+1700},
- {key:'foundryPower',boss:'brag',x:inserted('ash')+2070},
+ {key:'foundryPower',boss:'brag',x:inserted('ash')+1890},
  {key:'archivePass',boss:'leonel',x:inserted('atlas')+2120},
  {key:'palaceBridge',boss:'arkein',x:mapX(18440)},
- {key:'harborBeacon',boss:'neris',x:mapX(26000)},
+ {key:'harborBeacon',boss:'neris',x:mapX(26040)},
  {key:'towerAscent',boss:'carillon',x:mapX(28740)}
 ];
 export const ROUTE_CACHES=['wall','cathedral','foundry','archive','palace','harbor','tower'].map(k=>'route-'+k+'-cache');

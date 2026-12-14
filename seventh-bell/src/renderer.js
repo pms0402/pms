@@ -1,4 +1,5 @@
 import {renderMarieArena,marieEffect} from './marie-renderer.js';
+import {worldLamps} from './world-lighting.js';
 import {paintNativeImage,pixelViewport} from './pixel-style.js';
 import {polygon as pixelPolygon,stroke as pixelStroke} from './boss-pixels.js';
 import {renderEdranArena,edranImpact} from './edran-renderer.js';
@@ -13,7 +14,7 @@ import {renderAbilities,abilityEffect} from './ability-renderer.js';
 import {inCathedralBay} from './cathedral-presentation.js';
 import {cathedralTerrain,cathedralAfterimages,cathedralTell,cathedralStaffEcho,cathedralEffect} from './cathedral-renderer.js';
 import {sceneBounds,environmentAt} from './journey-data.js';
-import {renderJourneys} from './journey-renderer.js';
+import {renderJourneys,renderJourneySupports} from './journey-renderer.js';
 import {terrainAfterErase} from './combat-fields.js';
 import {renderProjectile,renderNativeEnemy,renderArena,renderClones,atlasObject} from './combat-renderer.js';
 import {HERO_BASE_SIZE} from './hero-rig.js';
@@ -42,6 +43,7 @@ export class Renderer{
  // The crypt is a real lower route with its own masonry, ceiling and light.
  c.save();c.beginPath();c.rect(mapX(1510),348,1040,310);c.clip();c.fillStyle='#101d24';c.fillRect(mapX(1510),348,1040,310);c.globalAlpha=.27;for(let x=mapX(1472);x<mapX(2590);x+=128)for(let y=348;y<665;y+=128)drawCell(c,'masonry',2,0,x,y);c.restore();
  for(const d of g.world.scenery)if(d.x>this.x-240&&d.x<this.x+WIDTH+240)prop(c,d.type,d.x,d.y,Math.round(128*d.s),.3);
+ renderJourneySupports(this);
  for(const q of terrainAfterErase(g,g.world.platforms)){if(q.routeMode&&!g.profile.routes.archiveShift&&g.p.support!==q||q.bridge&&!g.profile.routes[q.bridge])continue;if(q.index&&!g.profile.flags.index||q.resonance&&!g.profile.flags.resonance)continue;if(q.x>this.x+WIDTH||q.x+q.w<this.x||q.y>this.y+HEIGHT||q.y+q.h<this.y)continue;if(q.echo&&(g.echoTime<=0||q.voice&&!g.profile.flags.voice||q.memory&&!g.profile.flags.memory||q.tide&&!g.profile.flags.tide)){if(g.profile.flags.echo){c.fillStyle='#9ac5c035';for(let i=0;i<5;i++)c.fillRect(q.x+i*19,q.y+Math.sin(g.clock+i)*2,2,1);}continue;}if(q.mapBoundary){passageWall(this,q);continue;}c.save();if(q.echo)c.globalAlpha=.68+.09*Math.sin(g.clock*3);terrainArt(this,q);c.restore();}
  const lift=g.world.lift;draw(c,'objects',3,2,lift.x+lift.w/2,478,104,186,false,.36,true);terrainArt(this,{...lift,mover:true});for(const x of [lift.x+8,lift.x+lift.w-8])for(let y=295;y<lift.y-70;y+=6){c.fillStyle='#69685c';c.fillRect(x,y,2,4);c.fillStyle='#b7a885';c.fillRect(x,y,1,2);}
  for(const gate of g.world.gates){if(gate.hidden||!gateActive(g,gate.id)||gate.x>this.x+WIDTH||gate.x+gate.w<this.x)continue;if(gate.mapBoundary)passageWall(this,gate);else gatePanel(c,gate);}
@@ -49,7 +51,7 @@ export class Renderer{
 
  renderJourneys(this);renderEdranArena(this,true);renderMarieArena(this,true);
  for(const o of g.world.objects){if(o.type.startsWith('journey-')||o.type==='route-lift'&&inCathedralBay(o.x,o.y))continue;if(o.x<this.x-140||o.x>this.x+WIDTH+140||o.echo&&(g.echoTime<=0||o.voice&&!g.profile.flags.voice||o.memory&&!g.profile.flags.memory||o.tide&&!g.profile.flags.tide)||o.resonance&&!g.profile.flags.resonance||o.type==='lift')continue;let size=['dockkeeper','dockworker'].includes(o.type)?76:['dockwinch','resonator','towerlens'].includes(o.type)?88:o.type==='beacon'?106:o.type==='workshop'?72:['shrine','trainingExit'].includes(o.type)?98:o.type==='npc'?66:o.type==='chest'?51:o.type==='letter'?29:['tower','archiveway','palaceway'].includes(o.type)?58:o.type==='ending'?54:['lectern','finalrecord','indexwheel'].includes(o.type)?86:50;const sealed=o.id==='forgecache'&&!g.profile.flags.slag&&!g.profile.opened.includes(o.id),type=o.late?'lateChest':sealed?'lockedChest':['tower','archiveway'].includes(o.type)?'supplycart':o.type==='ending'?'lectern':o.type==='chest'&&o.royal?'royalChest':o.type==='chest'&&o.archive?'archiveChest':o.type;prop(c,type,o.x,o.y,size,o.type==='chest'&&g.profile.opened.includes(o.id)?.47:1);if(['shrine','trainingExit'].includes(o.type))this.glow(o.x+5,o.y-40,54,'#e7bb6d');if(o.type==='letter'&&!g.profile.flags.letter)this.glow(o.x,o.y-12,17,'#b3e1ce');}
- for(let x=70;x<g.world.w;x+=430){if(g.profile.flags.edran==='slain'&&originalX(x)>3390&&originalX(x)<4300)continue;const y=originalX(x)>1500&&originalX(x)<2350?421:246;prop(c,originalX(x)>=11220?'archiveLamp':'lantern',x,y,45,.9);this.glow(x+5,y-18,40,'#dea858');}
+ for(const lamp of worldLamps(g.world)){const{x,y}=lamp;if(x<this.x-45||x>this.x+WIDTH+45||y<this.y-45||lamp.anchor>this.y+HEIGHT)continue;c.fillStyle='#69685c';c.fillRect(x,lamp.anchor,1,Math.max(1,y-39-lamp.anchor));prop(c,lamp.type,x,y,45,.9);this.glow(x+5,y-18,40,'#dea858');}
  renderLostCoins(this);
  this.traps();renderArena(this);this.afterimages();for(const e of g.world.enemies)this.actor(e);for(const e of g.world.minibosses||[])this.actor(e);for(const e of g.world.bosses)if(!e.dead||e.deathT<5||g.profile.flags[e.id]==='freed')this.actor(e);renderClones(this);this.threat();renderAbilities(this);
  c.save();if(p.invulnerable>.1&&Math.sin(g.clock*45)>0&&p.hurt>0)c.globalAlpha=.55;drawHero(c,p,g.clock);c.restore();

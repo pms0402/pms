@@ -1,4 +1,5 @@
 import {buildLiftControls} from './lift-controls.js';
+import {applyWorldPlacement} from './world-placement.js';
 import {buildJourneys,journeyGateActive} from './journey-world.js';
 import {journeyAt} from './journey-data.js';
 import {buildSanctuaries} from './sanctuary.js';
@@ -26,8 +27,8 @@ export function createWorld(){const bosses=BOSS_ORDER.map(createBoss);const worl
 };
  // The four chapters share one continuous coordinate space and collision map.
  world.platforms.push(ground(4540,302,3160,2,{foundation:true,h:1800}),ground(7700,302,950,3,{foundation:true,h:1800}),ground(8650,430,670,3,{foundation:true,h:1800}),ground(9250,302,1970,3,{foundation:true,h:1800}),
- ground(5050,270,105,2,{oneway:true,h:18}),ground(5190,230,110,2,{oneway:true,h:18}),ground(5340,188,150,2,{oneway:true,h:18}),ground(5520,188,300,2,{oneway:true,h:18}),
- ground(5770,182,110,2,{oneway:true,h:18}),ground(5850,130,110,2,{oneway:true,h:18,echo:true,voice:true}),
+ ground(5050,270,105,2,{oneway:true,h:18}),ground(5190,230,110,2,{oneway:true,h:18}),ground(5340,188,150,2,{oneway:true,h:18}),ground(5520,188,250,2,{oneway:true,h:18}),
+ ground(5770,188,110,2,{oneway:true,h:18}),ground(5850,130,110,2,{oneway:true,h:18,echo:true,voice:true}),
  ground(8610,342,100,3,{oneway:true,h:18}),ground(8670,386,90,3,{oneway:true,h:18}),ground(9040,386,110,3,{oneway:true,h:18}),ground(9150,340,100,3,{oneway:true,h:18}),
  ground(8040,248,100,3,{oneway:true,h:18}),ground(8170,194,270,3,{oneway:true,h:18}));
  world.gates.push({id:'first-bell',x:4510,y:-120,w:25,h:422},{id:'choir-door',x:6200,y:-120,w:25,h:422},{id:'second-bell',x:7670,y:-120,w:25,h:422},{id:'furnace-door',x:9440,y:-120,w:25,h:422},{id:'slag',x:8220,y:40,w:22,h:154});
@@ -94,7 +95,7 @@ export function createWorld(){const bosses=BOSS_ORDER.map(createBoss);const worl
  const devotees=world.enemies.filter(e=>e.type==='devotee'),monks=world.enemies.filter(e=>e.type==='monk');if(devotees.length&&monks.length>1){const e=monks[1],support=devotees[0];Object.assign(e,{x:support.x-100,homeX:support.x-100,y:support.y,homeY:support.y});}
  const floater=world.enemies.find(e=>e.type==='resonator');if(floater)world.enemies.push(makeSpecies(enemy('e54','wisp',floater.x+185,floater.y+35,6),'resonator'));
  for(let chapter=2;chapter<=7;chapter++){const c=CHECKPOINTS.find(c=>c.chapter===chapter);if(c)world.objects.push({id:'elma-guide-'+chapter,type:'npc',storyGuide:true,checkpoint:c.id,x:c.x+82,y:c.y,name:'엘마',label:'엘마의 작업대'});}
- buildJourneys(world);buildLiftControls(world);buildSanctuaries(world,CHECKPOINTS);populateEncounters(world,enemy);appendMinibosses(world);reserveMinibossRooms(world);return world;}
+ buildJourneys(world);buildLiftControls(world);applyWorldPlacement(world);buildSanctuaries(world,CHECKPOINTS);populateEncounters(world,enemy);appendMinibosses(world);reserveMinibossRooms(world);return world;}
 export function enemy(id,type,x,y,rank=0){const flying=type==='wisp',hp=Math.round((type==='watchman'?88:type==='cantor'?72:56)*(1+rank*.18));return{id,type,rank,x,y,homeX:x,homeY:y,w:flying?30:22,h:flying?30:48,hp,maxHp:hp,vx:0,vy:0,dir:-1,state:'idle',t:0,cooldown:1.1,stagger:0,dead:false,deathT:0,hit:0,walk:0,flying};}
 export const overlaps=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 export const body=e=>({x:e.x-e.w/2,y:e.y-e.h,w:e.w,h:e.h});

@@ -25,7 +25,8 @@ export function buildRoutes(world){
  for(const[id,dx,y]of relocatedCaches){const o=world.objects.find(o=>o.id===id+'-cache');Object.assign(o,{x:inserted(id)+dx,y});}
 
  // I: climb the exterior of the old barracks, then return down to the gate road.
- const wall=inserted('yard');stairs(wall+100,255,8,115,47);ledge(wall+875,-100,360);
+ // Two 60px rises reach the same upper floor within the unchanged jump arc.
+ const wall=inserted('yard');stairs(wall+100,255,6,115,47);ledge(wall+790,-40,150,{layoutRepair:true});ledge(wall+875,-100,360);
  lever('wall-chain',wall+1040,-100,'wall','성벽 쇠사슬 풀기');cache('wall',wall+1160,-100);
  // The returning hoist opens a useful route back to the village, not a teleport.
  mover('wall-hoist',wall+130,302,-100,{enabled:'wall'});
@@ -47,13 +48,13 @@ export function buildRoutes(world){
 
  // IV: the index console rearranges only the middle book path. Its permanent
  // entry and exit ledges remain, so switching never strands the player.
- const stacks=inserted('atlas');stairs(stacks+400,255,3);ledge(stacks+740,114,170,{routeMode:true});ledge(stacks+860,67,170,{routeMode:true});stairs(stacks+980,20,5,115,47);world.platforms.find(p=>p.x===stacks+1440&&p.y===-168).y=-180;
+ const stacks=inserted('atlas');stairs(stacks+400,255,3);ledge(stacks+740,114,170,{routeMode:true});ledge(stacks+860,67,170,{routeMode:true});stairs(stacks+980,20,4,115,47);
  ledge(stacks+1450,-180,360);lever('stack-index',stacks+700,161,'archiveShift','책장 색인 바꾸기');lever('secret-register',stacks+1630,-180,'archivePass','기록실 지름길 열기');cache('archive',stacks+1770,-180);mover('archive-booklift',stacks+1840,302,-180,{enabled:'archivePass',speed:95});
  world.routeWalls.push({x:stacks+1030,y:130,w:42,h:172,style:'bookcase',routeKey:'archiveShift',closedWhen:false});
  carve(stacks+1900,stacks+2090);floor(stacks+1900,430,190,{material:'archive',tile:1});ledge(stacks+1860,344,110);ledge(stacks+2010,340,110);
 
  // V: a high gallery above the western wing, linked to the original basement.
- stairs(mapX(17280),255,9,115,47);ledge(mapX(18220),-120,340);mover('palace-hoist',mapX(17360),302,-120,{enabled:'palaceBridge',speed:105});
+ stairs(mapX(17280),255,8,115,47);ledge(mapX(18220),-120,340);mover('palace-hoist',mapX(17360),302,-120,{enabled:'palaceBridge',speed:105});
  lever('armory-shortcut',mapX(18310),-120,'palaceBridge','중앙 홀 지름길 열기');cache('palace',mapX(18490),-120);
  ledge(mapX(17480),302,125,{bridge:'palaceBridge'});ledge(mapX(18060),302,150,{bridge:'palaceBridge'});
 
@@ -67,9 +68,9 @@ export function buildRoutes(world){
  for(const d of world.scenery)if(d.x>=mapX(23600)&&d.x<mapX(24300)&&d.y===430)d.y=478;
  ledge(mapX(24025),430,115);ledge(mapX(24120),430,115);
  lever('harbor-sluice',mapX(24020),234,'harborSluice','물길 수위 낮추기');
- stairs(mapX(24900),252,10,90,48);ledge(mapX(25710),-180,220);
+ stairs(mapX(24900),252,9,90,48);ledge(mapX(25710),-180,220);
  lever('beacon-gear',mapX(25730),-180,'harborBeacon','등대 기어 맞추기');cache('harbor',mapX(25860),-180);
- const log=world.objects.find(o=>o.id==='harborcache');Object.assign(log,{x:mapX(25640),y:-180});ledge(mapX(25580),-180,180);
+ const log=world.objects.find(o=>o.id==='harborcache');Object.assign(log,{x:mapX(25800),y:-180});
 
  // VII: three vertically linked engines and an unlockable return lift. The
  // tower's actual colliders span 1,302px, with safe permanent rest landings.
