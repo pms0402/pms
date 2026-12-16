@@ -1,0 +1,2967 @@
+{
+  "checkedAt": "2026-12-16T04:21:49.034Z",
+  "engine": "chromium",
+  "url": "http://127.0.0.1:4191/review-brag/",
+  "comparison": {
+    "reportSha256": {
+      "before": "382c4685a455355d1e00e6039155928938b157dc7d79f7792bcc556a30194765",
+      "after": "779eba492a42d42d42eb9004799f0fe09437439c9d740f78bbdf5ccadfdf9efb"
+    },
+    "fields": [
+      "id",
+      "phase",
+      "pattern",
+      "frames",
+      "seconds",
+      "events",
+      "births",
+      "balance",
+      "camera",
+      "inputs",
+      "fixture",
+      "hash"
+    ],
+    "cases": [
+      {
+        "id": "anvilStrike-p1",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "7bf36f4b9a4b8e8c0a19b9c78225b4360eed5fc33fbc23c377f99df5274940ac",
+        "afterHash": "7bf36f4b9a4b8e8c0a19b9c78225b4360eed5fc33fbc23c377f99df5274940ac"
+      },
+      {
+        "id": "anvilStrike-p2",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "97a94cf4134afeed18f5cac3a9cb1b3652b14a539bd4994620ced34fce9d363f",
+        "afterHash": "97a94cf4134afeed18f5cac3a9cb1b3652b14a539bd4994620ced34fce9d363f"
+      },
+      {
+        "id": "chainCast-p1",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "2484883bdec47309d205a4ee249d7e86c62a6b700c9050dcbc2e8cf139313fcd",
+        "afterHash": "2484883bdec47309d205a4ee249d7e86c62a6b700c9050dcbc2e8cf139313fcd"
+      },
+      {
+        "id": "chainCast-p2",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "af2fc19e49244bf6227551abcbe4c8ce8b11dbe59d5352feb997df0189a4f46c",
+        "afterHash": "af2fc19e49244bf6227551abcbe4c8ce8b11dbe59d5352feb997df0189a4f46c"
+      },
+      {
+        "id": "moltenFlow-p1",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "9fcf2558b3d3e524638f89cb67d9f05b1087cbb4c86e72cc0525aa6269aae153",
+        "afterHash": "9fcf2558b3d3e524638f89cb67d9f05b1087cbb4c86e72cc0525aa6269aae153"
+      },
+      {
+        "id": "moltenFlow-p2",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "39a2aae001c8f44afb5429c49784e3eaf6f4e2b03bd53c9416fcba3ea11d1d5b",
+        "afterHash": "39a2aae001c8f44afb5429c49784e3eaf6f4e2b03bd53c9416fcba3ea11d1d5b"
+      },
+      {
+        "id": "metalSpray-p1",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "e0b9dbea0da4999f7ca9737c9f69cfece16ec4e6632538869bf727b9770e5cb0",
+        "afterHash": "e0b9dbea0da4999f7ca9737c9f69cfece16ec4e6632538869bf727b9770e5cb0"
+      },
+      {
+        "id": "metalSpray-p2",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "ab1d1d03bdef8f20b180b7dfc99b189f32d9d74f6242bb2ffc8c69c1fcfaccb1",
+        "afterHash": "ab1d1d03bdef8f20b180b7dfc99b189f32d9d74f6242bb2ffc8c69c1fcfaccb1"
+      },
+      {
+        "id": "overheat-p1",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "84fa571d91c8817f36a03a4e151962c5c5a604893d9d53aec3d46edbf2fc935b",
+        "afterHash": "84fa571d91c8817f36a03a4e151962c5c5a604893d9d53aec3d46edbf2fc935b"
+      },
+      {
+        "id": "overheat-p2",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "455badc45feb5e60de7ce5978e8fe484eb6655fea39d4566570fe6e36c12114e",
+        "afterHash": "455badc45feb5e60de7ce5978e8fe484eb6655fea39d4566570fe6e36c12114e"
+      },
+      {
+        "id": "transition",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "24d058a6a6fcc328494d7809ea3371183669c8b3da11b71d67fed77fd27066e6",
+        "afterHash": "24d058a6a6fcc328494d7809ea3371183669c8b3da11b71d67fed77fd27066e6"
+      },
+      {
+        "id": "walk-p1",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "6f78391d7c36089b235c40974f21dc08c468324ea95ce2525308df7fd5303d01",
+        "afterHash": "6f78391d7c36089b235c40974f21dc08c468324ea95ce2525308df7fd5303d01"
+      },
+      {
+        "id": "walk-p2",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "eddfdeb40429e638534f58aa466367f9b281cb51a1d2ca3e2c01bc0f820914ad",
+        "afterHash": "eddfdeb40429e638534f58aa466367f9b281cb51a1d2ca3e2c01bc0f820914ad"
+      },
+      {
+        "id": "coolant",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "ed708fccd3db78b05694b499baf7c01b1ea1146f132f163a05ba20c937820dd9",
+        "afterHash": "ed708fccd3db78b05694b499baf7c01b1ea1146f132f163a05ba20c937820dd9"
+      },
+      {
+        "id": "phaseTwoChain",
+        "checks": {
+          "id": true,
+          "phase": true,
+          "pattern": true,
+          "frames": true,
+          "seconds": true,
+          "events": true,
+          "births": true,
+          "balance": true,
+          "camera": true,
+          "inputs": true,
+          "fixture": true,
+          "hash": true
+        },
+        "beforeHash": "526fb99eae6b7045e3bf09f887a25231c86a3d85b87ea6f4f80c49b17d0979cc",
+        "afterHash": "526fb99eae6b7045e3bf09f887a25231c86a3d85b87ea6f4f80c49b17d0979cc"
+      }
+    ],
+    "allExact": true
+  },
+  "gallery": {
+    "viewports": [
+      {
+        "width": 1600,
+        "scenes": [
+          {
+            "id": "anvilStrike-p1",
+            "hash": "#anvilStrike-p1",
+            "description": "몸을 접어 힘을 모은 뒤 망치를 머리 위로 들어 올립니다. 내려친 뒤에는 무게를 앞발로 받으며 준비 자세로 돌아옵니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-anvilStrike-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-anvilStrike-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-anvilStrike-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-anvilStrike-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "anvilStrike-p2",
+            "hash": "#anvilStrike-p2",
+            "description": "열린 배기구와 달아오른 금속 장비를 가진 두 번째 본체에서 같은 내려찍기를 확인합니다. 발동 시각과 지면 위험 범위는 유지했습니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-anvilStrike-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-anvilStrike-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-anvilStrike-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-anvilStrike-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "chainCast-p1",
+            "hash": "#chainCast-p1",
+            "description": "쇠구슬을 쥔 손을 뒤로 모았다가 놓는 동작으로 바꿨습니다. 돌아오는 투사체까지 관찰할 수 있도록 기존 지면 오른쪽에서 촬영했습니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-chainCast-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-chainCast-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-chainCast-p1-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p1-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "chainCast-p2",
+            "hash": "#chainCast-p2",
+            "description": "2페이즈의 투척과 회수 자세입니다. 손끝이 잘린 원화는 제외하고 인접 자세로 연결했습니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-chainCast-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-chainCast-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-chainCast-p2-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p2-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "moltenFlow-p1",
+            "hash": "#moltenFlow-p1",
+            "description": "국자를 앞으로 내밀고 기울이는 동작입니다. 쇳물의 밝은 표면은 실제 위험 영역 안에서만 그립니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-moltenFlow-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-moltenFlow-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-moltenFlow-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-moltenFlow-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "moltenFlow-p2",
+            "hash": "#moltenFlow-p2",
+            "description": "두 번째 본체의 기울이는 자세와 지면에 남는 쇳물을 확인합니다. 위험 영역의 위치·경고 시간·지속 시간은 그대로입니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-moltenFlow-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-moltenFlow-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-moltenFlow-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-moltenFlow-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "metalSpray-p1",
+            "hash": "#metalSpray-p1",
+            "description": "금속 조각을 준비하고 손을 펴는 본체 동작에서 투사체가 출발합니다. 조각의 그림 크기를 기존 충돌 반경에 맞춰 줄였습니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-metalSpray-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-metalSpray-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-metalSpray-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-metalSpray-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "metalSpray-p2",
+            "hash": "#metalSpray-p2",
+            "description": "2페이즈의 몸통과 팔 동작, 금속 조각의 발사를 함께 확인할 수 있습니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-metalSpray-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-metalSpray-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-metalSpray-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-metalSpray-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "overheat-p1",
+            "hash": "#overheat-p1",
+            "description": "등의 용광로와 몸을 낮추는 자세를 연결했습니다. 뒤의 추가 스틸에서 실제 열기 영역을 확인할 수 있습니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-overheat-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-overheat-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-overheat-p1-hot.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p1-hot.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "overheat-p2",
+            "hash": "#overheat-p2",
+            "description": "달아오른 본체의 과열 자세입니다. 열기 표현을 실제 영역 안에 정리하고 기존 경고·피해 시간을 유지했습니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-overheat-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-overheat-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-overheat-p2-hot.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p2-hot.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "transition",
+            "hash": "#transition",
+            "description": "열기를 버티며 자세가 낮아졌다가 다시 일어섭니다. 두 본체의 머리·몸통 크기와 발 기준점을 맞췄습니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-transition.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-transition-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-transition.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-transition-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "walk-p1",
+            "hash": "#walk-p1",
+            "description": "전용 걷기 원화 24장을 사용합니다. 본체의 크기를 매 프레임 늘이거나 줄이지 않고 같은 발 기준점에서 연결합니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-walk-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-walk-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-walk-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-walk-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "walk-p2",
+            "hash": "#walk-p2",
+            "description": "2페이즈에서도 전용 걷기 24장으로 접근합니다. 이동 속도와 경로는 이전과 같습니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-walk-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-walk-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-walk-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-walk-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "coolant",
+            "hash": "#coolant",
+            "description": "시작 2초 후 실제 상호작용 입력으로 밸브를 엽니다. 열기 제거와 기존 냉각·경직 시간에 맞춰 몸을 움츠리는 반응을 재생합니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-coolant.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-coolant-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-coolant-quenched.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-coolant.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-coolant-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-coolant-quenched.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "phaseTwoChain",
+            "hash": "#phaseTwoChain",
+            "description": "첫 쇠사슬 공격 이후 보스의 실제 선택을 이어서 재생했습니다. 투척 회복에서 다음 망치 공격으로 이어지는 기존 전투 흐름입니다.",
+            "documentWidth": 1600,
+            "viewportWidth": 1600,
+            "images": [
+              {
+                "path": "before-phaseTwoChain.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-phaseTwoChain-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-phaseTwoChain-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-phaseTwoChain.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-phaseTwoChain-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-phaseTwoChain-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "scenes": [
+          {
+            "id": "anvilStrike-p1",
+            "hash": "#anvilStrike-p1",
+            "description": "몸을 접어 힘을 모은 뒤 망치를 머리 위로 들어 올립니다. 내려친 뒤에는 무게를 앞발로 받으며 준비 자세로 돌아옵니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-anvilStrike-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-anvilStrike-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-anvilStrike-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-anvilStrike-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "anvilStrike-p2",
+            "hash": "#anvilStrike-p2",
+            "description": "열린 배기구와 달아오른 금속 장비를 가진 두 번째 본체에서 같은 내려찍기를 확인합니다. 발동 시각과 지면 위험 범위는 유지했습니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-anvilStrike-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-anvilStrike-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-anvilStrike-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-anvilStrike-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "chainCast-p1",
+            "hash": "#chainCast-p1",
+            "description": "쇠구슬을 쥔 손을 뒤로 모았다가 놓는 동작으로 바꿨습니다. 돌아오는 투사체까지 관찰할 수 있도록 기존 지면 오른쪽에서 촬영했습니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-chainCast-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-chainCast-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-chainCast-p1-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p1-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "chainCast-p2",
+            "hash": "#chainCast-p2",
+            "description": "2페이즈의 투척과 회수 자세입니다. 손끝이 잘린 원화는 제외하고 인접 자세로 연결했습니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-chainCast-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-chainCast-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-chainCast-p2-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p2-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "moltenFlow-p1",
+            "hash": "#moltenFlow-p1",
+            "description": "국자를 앞으로 내밀고 기울이는 동작입니다. 쇳물의 밝은 표면은 실제 위험 영역 안에서만 그립니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-moltenFlow-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-moltenFlow-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-moltenFlow-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-moltenFlow-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "moltenFlow-p2",
+            "hash": "#moltenFlow-p2",
+            "description": "두 번째 본체의 기울이는 자세와 지면에 남는 쇳물을 확인합니다. 위험 영역의 위치·경고 시간·지속 시간은 그대로입니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-moltenFlow-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-moltenFlow-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-moltenFlow-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-moltenFlow-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "metalSpray-p1",
+            "hash": "#metalSpray-p1",
+            "description": "금속 조각을 준비하고 손을 펴는 본체 동작에서 투사체가 출발합니다. 조각의 그림 크기를 기존 충돌 반경에 맞춰 줄였습니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-metalSpray-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-metalSpray-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-metalSpray-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-metalSpray-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "metalSpray-p2",
+            "hash": "#metalSpray-p2",
+            "description": "2페이즈의 몸통과 팔 동작, 금속 조각의 발사를 함께 확인할 수 있습니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-metalSpray-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-metalSpray-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-metalSpray-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-metalSpray-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "overheat-p1",
+            "hash": "#overheat-p1",
+            "description": "등의 용광로와 몸을 낮추는 자세를 연결했습니다. 뒤의 추가 스틸에서 실제 열기 영역을 확인할 수 있습니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-overheat-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-overheat-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-overheat-p1-hot.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p1-hot.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "overheat-p2",
+            "hash": "#overheat-p2",
+            "description": "달아오른 본체의 과열 자세입니다. 열기 표현을 실제 영역 안에 정리하고 기존 경고·피해 시간을 유지했습니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-overheat-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-overheat-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-overheat-p2-hot.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p2-hot.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "transition",
+            "hash": "#transition",
+            "description": "열기를 버티며 자세가 낮아졌다가 다시 일어섭니다. 두 본체의 머리·몸통 크기와 발 기준점을 맞췄습니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-transition.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-transition-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-transition.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-transition-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "walk-p1",
+            "hash": "#walk-p1",
+            "description": "전용 걷기 원화 24장을 사용합니다. 본체의 크기를 매 프레임 늘이거나 줄이지 않고 같은 발 기준점에서 연결합니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-walk-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-walk-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-walk-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-walk-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "walk-p2",
+            "hash": "#walk-p2",
+            "description": "2페이즈에서도 전용 걷기 24장으로 접근합니다. 이동 속도와 경로는 이전과 같습니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-walk-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-walk-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-walk-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-walk-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "coolant",
+            "hash": "#coolant",
+            "description": "시작 2초 후 실제 상호작용 입력으로 밸브를 엽니다. 열기 제거와 기존 냉각·경직 시간에 맞춰 몸을 움츠리는 반응을 재생합니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-coolant.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-coolant-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-coolant-quenched.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-coolant.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-coolant-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-coolant-quenched.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "phaseTwoChain",
+            "hash": "#phaseTwoChain",
+            "description": "첫 쇠사슬 공격 이후 보스의 실제 선택을 이어서 재생했습니다. 투척 회복에서 다음 망치 공격으로 이어지는 기존 전투 흐름입니다.",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "images": [
+              {
+                "path": "before-phaseTwoChain.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-phaseTwoChain-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-phaseTwoChain-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-phaseTwoChain.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-phaseTwoChain-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-phaseTwoChain-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "scenes": [
+          {
+            "id": "anvilStrike-p1",
+            "hash": "#anvilStrike-p1",
+            "description": "몸을 접어 힘을 모은 뒤 망치를 머리 위로 들어 올립니다. 내려친 뒤에는 무게를 앞발로 받으며 준비 자세로 돌아옵니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-anvilStrike-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-anvilStrike-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-anvilStrike-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-anvilStrike-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "anvilStrike-p2",
+            "hash": "#anvilStrike-p2",
+            "description": "열린 배기구와 달아오른 금속 장비를 가진 두 번째 본체에서 같은 내려찍기를 확인합니다. 발동 시각과 지면 위험 범위는 유지했습니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-anvilStrike-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-anvilStrike-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-anvilStrike-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-anvilStrike-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "chainCast-p1",
+            "hash": "#chainCast-p1",
+            "description": "쇠구슬을 쥔 손을 뒤로 모았다가 놓는 동작으로 바꿨습니다. 돌아오는 투사체까지 관찰할 수 있도록 기존 지면 오른쪽에서 촬영했습니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-chainCast-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-chainCast-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-chainCast-p1-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p1-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "chainCast-p2",
+            "hash": "#chainCast-p2",
+            "description": "2페이즈의 투척과 회수 자세입니다. 손끝이 잘린 원화는 제외하고 인접 자세로 연결했습니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-chainCast-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-chainCast-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-chainCast-p2-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-chainCast-p2-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "moltenFlow-p1",
+            "hash": "#moltenFlow-p1",
+            "description": "국자를 앞으로 내밀고 기울이는 동작입니다. 쇳물의 밝은 표면은 실제 위험 영역 안에서만 그립니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-moltenFlow-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-moltenFlow-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-moltenFlow-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-moltenFlow-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "moltenFlow-p2",
+            "hash": "#moltenFlow-p2",
+            "description": "두 번째 본체의 기울이는 자세와 지면에 남는 쇳물을 확인합니다. 위험 영역의 위치·경고 시간·지속 시간은 그대로입니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-moltenFlow-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-moltenFlow-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-moltenFlow-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-moltenFlow-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "metalSpray-p1",
+            "hash": "#metalSpray-p1",
+            "description": "금속 조각을 준비하고 손을 펴는 본체 동작에서 투사체가 출발합니다. 조각의 그림 크기를 기존 충돌 반경에 맞춰 줄였습니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-metalSpray-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-metalSpray-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-metalSpray-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-metalSpray-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "metalSpray-p2",
+            "hash": "#metalSpray-p2",
+            "description": "2페이즈의 몸통과 팔 동작, 금속 조각의 발사를 함께 확인할 수 있습니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-metalSpray-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-metalSpray-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-metalSpray-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-metalSpray-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "overheat-p1",
+            "hash": "#overheat-p1",
+            "description": "등의 용광로와 몸을 낮추는 자세를 연결했습니다. 뒤의 추가 스틸에서 실제 열기 영역을 확인할 수 있습니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-overheat-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-overheat-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-overheat-p1-hot.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p1-hot.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "overheat-p2",
+            "hash": "#overheat-p2",
+            "description": "달아오른 본체의 과열 자세입니다. 열기 표현을 실제 영역 안에 정리하고 기존 경고·피해 시간을 유지했습니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-overheat-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-overheat-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-overheat-p2-hot.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-overheat-p2-hot.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "transition",
+            "hash": "#transition",
+            "description": "열기를 버티며 자세가 낮아졌다가 다시 일어섭니다. 두 본체의 머리·몸통 크기와 발 기준점을 맞췄습니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-transition.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-transition-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-transition.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-transition-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "walk-p1",
+            "hash": "#walk-p1",
+            "description": "전용 걷기 원화 24장을 사용합니다. 본체의 크기를 매 프레임 늘이거나 줄이지 않고 같은 발 기준점에서 연결합니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-walk-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-walk-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-walk-p1.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-walk-p1-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "walk-p2",
+            "hash": "#walk-p2",
+            "description": "2페이즈에서도 전용 걷기 24장으로 접근합니다. 이동 속도와 경로는 이전과 같습니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-walk-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-walk-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-walk-p2.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-walk-p2-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "coolant",
+            "hash": "#coolant",
+            "description": "시작 2초 후 실제 상호작용 입력으로 밸브를 엽니다. 열기 제거와 기존 냉각·경직 시간에 맞춰 몸을 움츠리는 반응을 재생합니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-coolant.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-coolant-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-coolant-quenched.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-coolant.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-coolant-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-coolant-quenched.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          },
+          {
+            "id": "phaseTwoChain",
+            "hash": "#phaseTwoChain",
+            "description": "첫 쇠사슬 공격 이후 보스의 실제 선택을 이어서 재생했습니다. 투척 회복에서 다음 망치 공격으로 이어지는 기존 전투 흐름입니다.",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "images": [
+              {
+                "path": "before-phaseTwoChain.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-phaseTwoChain-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "before-phaseTwoChain-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-phaseTwoChain.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-phaseTwoChain-poses.webp",
+                "size": [
+                  2000,
+                  310
+                ],
+                "decoded": true
+              },
+              {
+                "path": "after-phaseTwoChain-return.webp",
+                "size": [
+                  2080,
+                  840
+                ],
+                "decoded": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "media": [
+      {
+        "id": "anvilStrike-p1",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-anvilStrike-p1.mp4",
+            "poster": "before-anvilStrike-p1.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 4,
+            "time": 4,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-anvilStrike-p1.mp4",
+            "poster": "after-anvilStrike-p1.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 4,
+            "time": 4,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "anvilStrike-p2",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-anvilStrike-p2.mp4",
+            "poster": "before-anvilStrike-p2.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 4,
+            "time": 4,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-anvilStrike-p2.mp4",
+            "poster": "after-anvilStrike-p2.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 4,
+            "time": 4,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "chainCast-p1",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-chainCast-p1.mp4",
+            "poster": "before-chainCast-p1.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 7,
+            "time": 7,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-chainCast-p1.mp4",
+            "poster": "after-chainCast-p1.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 7,
+            "time": 7,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "chainCast-p2",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-chainCast-p2.mp4",
+            "poster": "before-chainCast-p2.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 7,
+            "time": 7,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-chainCast-p2.mp4",
+            "poster": "after-chainCast-p2.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 7,
+            "time": 7,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "moltenFlow-p1",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-moltenFlow-p1.mp4",
+            "poster": "before-moltenFlow-p1.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 8.5,
+            "time": 8.5,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-moltenFlow-p1.mp4",
+            "poster": "after-moltenFlow-p1.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 8.5,
+            "time": 8.5,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "moltenFlow-p2",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-moltenFlow-p2.mp4",
+            "poster": "before-moltenFlow-p2.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 8.5,
+            "time": 8.5,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-moltenFlow-p2.mp4",
+            "poster": "after-moltenFlow-p2.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 8.5,
+            "time": 8.5,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "metalSpray-p1",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-metalSpray-p1.mp4",
+            "poster": "before-metalSpray-p1.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 5,
+            "time": 5,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-metalSpray-p1.mp4",
+            "poster": "after-metalSpray-p1.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 5,
+            "time": 5,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "metalSpray-p2",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-metalSpray-p2.mp4",
+            "poster": "before-metalSpray-p2.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 5,
+            "time": 5,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-metalSpray-p2.mp4",
+            "poster": "after-metalSpray-p2.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 5,
+            "time": 5,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "overheat-p1",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-overheat-p1.mp4",
+            "poster": "before-overheat-p1.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 8.5,
+            "time": 8.5,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-overheat-p1.mp4",
+            "poster": "after-overheat-p1.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 8.5,
+            "time": 8.5,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "overheat-p2",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-overheat-p2.mp4",
+            "poster": "before-overheat-p2.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 8.5,
+            "time": 8.5,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-overheat-p2.mp4",
+            "poster": "after-overheat-p2.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 8.5,
+            "time": 8.5,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "transition",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-transition.mp4",
+            "poster": "before-transition.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 2.625,
+            "time": 2.625,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-transition.mp4",
+            "poster": "after-transition.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 2.625,
+            "time": 2.625,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "walk-p1",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-walk-p1.mp4",
+            "poster": "before-walk-p1.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 3.208333,
+            "time": 3.208333,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-walk-p1.mp4",
+            "poster": "after-walk-p1.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 3.208333,
+            "time": 3.208333,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "walk-p2",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-walk-p2.mp4",
+            "poster": "before-walk-p2.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 3.208333,
+            "time": 3.208333,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-walk-p2.mp4",
+            "poster": "after-walk-p2.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 3.208333,
+            "time": 3.208333,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "coolant",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-coolant.mp4",
+            "poster": "before-coolant.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 5,
+            "time": 5,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-coolant.mp4",
+            "poster": "after-coolant.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 5,
+            "time": 5,
+            "ended": true,
+            "error": null
+          }
+        ]
+      },
+      {
+        "id": "phaseTwoChain",
+        "videos": [
+          {
+            "kind": "before",
+            "path": "before-phaseTwoChain.mp4",
+            "poster": "before-phaseTwoChain.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 6,
+            "time": 6,
+            "ended": true,
+            "error": null
+          },
+          {
+            "kind": "after",
+            "path": "after-phaseTwoChain.mp4",
+            "poster": "after-phaseTwoChain.webp",
+            "size": [
+              2080,
+              840
+            ],
+            "duration": 6,
+            "time": 6,
+            "ended": true,
+            "error": null
+          }
+        ]
+      }
+    ],
+    "links": [
+      {
+        "path": "before-report.json",
+        "status": 200
+      },
+      {
+        "path": "after-report.json",
+        "status": 200
+      },
+      {
+        "path": "comparison-report.json",
+        "status": 200
+      },
+      {
+        "path": "gallery-check.json",
+        "status": 200
+      },
+      {
+        "path": "NOTES.md",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "failedRequests": [],
+    "httpErrors": [],
+    "hashChange": true,
+    "hashInitialLoad": true,
+    "mediaCount": 30,
+    "visualQualityInspected": false,
+    "limits": [
+      "Availability, record equality and real MP4 decoding/playback checks only; visual quality needs separate inspection.",
+      "Request cancellation caused by changing the media source is excluded.",
+      "Linux browser; not physical iPad Safari."
+    ]
+  },
+  "pass": true
+}

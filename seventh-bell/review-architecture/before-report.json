@@ -1,0 +1,446 @@
+{
+  "baseline": "a748923 (0.24.0)",
+  "fixture": {
+    "canvas": [
+      800,
+      450
+    ],
+    "clock": 2,
+    "ordinaryEnemiesRetained": true,
+    "minibossesAndTrapsRemoved": true,
+    "paused": true
+  },
+  "scenes": [
+    {
+      "id": "harbor-door",
+      "name": "항구 · 선착장 출입문",
+      "chapter": 6,
+      "x": 30980,
+      "y": 302,
+      "left": 30560,
+      "top": 0,
+      "camera": {
+        "x": 30560,
+        "y": 0,
+        "w": 800,
+        "h": 450
+      },
+      "player": {
+        "x": 30980,
+        "y": 302
+      },
+      "props": [],
+      "objects": [
+        {
+          "id": "dockkeeper",
+          "x": 31160,
+          "y": 302,
+          "type": "dockkeeper"
+        },
+        {
+          "id": "shrine-harbor",
+          "x": 30820,
+          "y": 302,
+          "type": "shrine"
+        },
+        {
+          "id": "workshop-harbor",
+          "x": 30730,
+          "y": 302,
+          "type": "workshop"
+        },
+        {
+          "id": "elma-guide-6",
+          "x": 30645,
+          "y": 302,
+          "type": "npc"
+        },
+        {
+          "id": "postern-return",
+          "x": 30980,
+          "y": 302,
+          "type": "journey-door"
+        }
+      ]
+    },
+    {
+      "id": "archive-shelf",
+      "name": "서고 · 상층 책장",
+      "chapter": 4,
+      "x": 20040,
+      "y": 302,
+      "left": 19640,
+      "top": 0,
+      "camera": {
+        "x": 19640,
+        "y": 0,
+        "w": 800,
+        "h": 450
+      },
+      "player": {
+        "x": 20040,
+        "y": 302
+      },
+      "props": [
+        {
+          "type": "archiveShelf",
+          "x": 20270,
+          "y": 430,
+          "s": 1.6
+        },
+        {
+          "type": "archiveShelf",
+          "x": 20065,
+          "y": 302,
+          "s": 1.5
+        }
+      ],
+      "objects": [
+        {
+          "id": "shrine-atlas",
+          "x": 19900,
+          "y": 302,
+          "type": "shrine"
+        },
+        {
+          "id": "workshop-atlas",
+          "x": 19810,
+          "y": 302,
+          "type": "workshop"
+        }
+      ]
+    },
+    {
+      "id": "archive-lower",
+      "name": "서고 · 낮은 서가",
+      "chapter": 4,
+      "x": 20350,
+      "y": 430,
+      "left": 19950,
+      "top": 140,
+      "camera": {
+        "x": 19950,
+        "y": 140,
+        "w": 800,
+        "h": 450
+      },
+      "player": {
+        "x": 20350,
+        "y": 430
+      },
+      "props": [
+        {
+          "type": "archiveShelf",
+          "x": 20270,
+          "y": 430,
+          "s": 1.6
+        },
+        {
+          "type": "archiveShelf",
+          "x": 20450,
+          "y": 430,
+          "s": 1.7
+        },
+        {
+          "type": "archiveShelf",
+          "x": 20700,
+          "y": 430,
+          "s": 1.5
+        },
+        {
+          "type": "archiveShelf",
+          "x": 20065,
+          "y": 302,
+          "s": 1.5
+        }
+      ],
+      "objects": [
+        {
+          "id": "index-wheel",
+          "x": 20520,
+          "y": 430,
+          "type": "indexwheel"
+        }
+      ]
+    },
+    {
+      "id": "foundry-gate",
+      "name": "제철도시 · 정비대와 봉쇄문",
+      "chapter": 3,
+      "x": 14100,
+      "y": 302,
+      "left": 13740,
+      "top": 0,
+      "camera": {
+        "x": 13740,
+        "y": 0,
+        "w": 800,
+        "h": 450
+      },
+      "player": {
+        "x": 14100,
+        "y": 302
+      },
+      "props": [
+        {
+          "type": "statue",
+          "x": 14360,
+          "y": 302,
+          "s": 0.85
+        }
+      ],
+      "objects": [
+        {
+          "id": "shrine-ash",
+          "x": 14200,
+          "y": 302,
+          "type": "shrine"
+        },
+        {
+          "id": "workshop-ash",
+          "x": 14110,
+          "y": 302,
+          "type": "workshop"
+        },
+        {
+          "id": "route-foundry-cache",
+          "x": 13780,
+          "y": 114,
+          "type": "chest"
+        }
+      ]
+    },
+    {
+      "id": "dock-cargo",
+      "name": "항구 · 화물 적치장",
+      "chapter": 6,
+      "x": 33050,
+      "y": 302,
+      "left": 32650,
+      "top": 0,
+      "camera": {
+        "x": 32650,
+        "y": 0,
+        "w": 800,
+        "h": 450
+      },
+      "player": {
+        "x": 33050,
+        "y": 302
+      },
+      "props": [
+        {
+          "type": "dockcargo",
+          "x": 33000,
+          "y": 302,
+          "s": 0.7
+        },
+        {
+          "type": "dockcargo",
+          "x": 33320,
+          "y": 302,
+          "s": 0.8
+        }
+      ],
+      "objects": [
+        {
+          "id": "shrine-drydock",
+          "x": 32800,
+          "y": 302,
+          "type": "shrine"
+        },
+        {
+          "id": "workshop-drydock",
+          "x": 32710,
+          "y": 302,
+          "type": "workshop"
+        }
+      ]
+    },
+    {
+      "id": "tower-door",
+      "name": "종탑 · 귀환문과 승강장",
+      "chapter": 7,
+      "x": 36555,
+      "y": 302,
+      "left": 36180,
+      "top": 0,
+      "camera": {
+        "x": 36180,
+        "y": 0,
+        "w": 800,
+        "h": 450
+      },
+      "player": {
+        "x": 36555,
+        "y": 302
+      },
+      "props": [],
+      "objects": [
+        {
+          "id": "tower-lens",
+          "x": 36678,
+          "y": -1000,
+          "type": "towerlens"
+        },
+        {
+          "id": "conductor-notes",
+          "x": 36608,
+          "y": -1000,
+          "type": "lectern"
+        },
+        {
+          "id": "tower-lower",
+          "x": 36340,
+          "y": 302,
+          "type": "route-lift"
+        },
+        {
+          "id": "tower-gear",
+          "x": 36540,
+          "y": -120,
+          "type": "route-lever"
+        },
+        {
+          "id": "tower-middle",
+          "x": 36740,
+          "y": -120,
+          "type": "route-lift"
+        },
+        {
+          "id": "tower-mid-resonator",
+          "x": 36530,
+          "y": -580,
+          "type": "route-lever"
+        },
+        {
+          "id": "tower-upper",
+          "x": 36380,
+          "y": -580,
+          "type": "route-lift"
+        },
+        {
+          "id": "tower-return-lever",
+          "x": 36742,
+          "y": -1000,
+          "type": "route-lever"
+        },
+        {
+          "id": "tower-return",
+          "x": 36900,
+          "y": -1000,
+          "type": "route-lift"
+        },
+        {
+          "id": "route-tower-cache",
+          "x": 36540,
+          "y": -1000,
+          "type": "chest"
+        },
+        {
+          "id": "elma-guide-7",
+          "x": 36265,
+          "y": 302,
+          "type": "npc"
+        },
+        {
+          "id": "coast-return",
+          "x": 36555,
+          "y": 302,
+          "type": "journey-door"
+        },
+        {
+          "id": "tower-lower-call-302",
+          "x": 36400,
+          "y": 302,
+          "type": "journey-call"
+        },
+        {
+          "id": "tower-lower-call--120",
+          "x": 36433,
+          "y": -120,
+          "type": "journey-call"
+        },
+        {
+          "id": "tower-middle-call--120",
+          "x": 36647,
+          "y": -120,
+          "type": "journey-call"
+        },
+        {
+          "id": "tower-middle-call--580",
+          "x": 36647,
+          "y": -580,
+          "type": "journey-call"
+        },
+        {
+          "id": "tower-upper-call--580",
+          "x": 36473,
+          "y": -580,
+          "type": "journey-call"
+        },
+        {
+          "id": "tower-upper-call--1000",
+          "x": 36473,
+          "y": -1000,
+          "type": "journey-call"
+        },
+        {
+          "id": "tower-return-call--1000",
+          "x": 36807,
+          "y": -1000,
+          "type": "journey-call"
+        }
+      ]
+    },
+    {
+      "id": "mine-support",
+      "name": "폐광 · 목재 지지대",
+      "chapter": 2,
+      "x": 45510,
+      "y": 434,
+      "left": 45110,
+      "top": 134,
+      "camera": {
+        "x": 45110,
+        "y": 134,
+        "w": 800,
+        "h": 450
+      },
+      "player": {
+        "x": 45510,
+        "y": 434
+      },
+      "props": [],
+      "objects": [
+        {
+          "id": "journey-mine-hoist-lower",
+          "x": 45822,
+          "y": 434,
+          "type": "journey-call"
+        }
+      ]
+    },
+    {
+      "id": "cliff-post",
+      "name": "절벽길 · 다리와 계류 기둥",
+      "chapter": 5,
+      "x": 51300,
+      "y": 482,
+      "left": 50900,
+      "top": 180,
+      "camera": {
+        "x": 50900,
+        "y": 180,
+        "w": 800,
+        "h": 450
+      },
+      "player": {
+        "x": 51300,
+        "y": 482
+      },
+      "props": [],
+      "objects": []
+    }
+  ]
+}

@@ -146,3 +146,19 @@ Version 0.22.1 adds `steel-forged.png`, copied unchanged from the OpenAI image-t
 
 
 Version 0.23.0 adds two original 8×8 Marie character atlases, `marie-rework.png` and `marie-awakened.png`, and the 3×2 `marie-sanctum.png` prop atlas. They were generated with the OpenAI image tool using this project's own Marie and Edran art as references, without external game images or photographs. Source PNGs are copied unchanged from `/workspace/generated_images/exec-b86ff9b6-5687-46a8-a0c3-582a3587bfde.png`, `exec-f9661788-d366-4bc7-ba7d-d3aea8140fe1.png`, and `exec-8ded8e68-ca28-40b5-80be-c7ee8f6911ea.png`. Saturated export-key remnants are removed during offline preparation; cloth/skin/bronze are preserved. Two source ring follow-through cells with clipped bell rims are excluded from live animation rather than presented as finished poses. The remaining character drawings use the common native palette and integer display grid. All 3,554 pre-existing prepared cells and their runtime page files remain exact. The new page adds 134 cells, including preserved unused source cells for inspection.
+
+
+Version 0.25.0 adds four original Brag character atlases and two architecture atlases generated with the OpenAI image tool. The references are this project's own earlier Brag, weathered stone and doorway art; no photographs or external game artwork were used. The six source PNG files are copied unchanged from these generated originals:
+
+| Source atlas | Generated original in `/workspace/generated_images/` |
+| --- | --- |
+| brag-forged.png | exec-7f2dff4d-1380-4a65-8934-84065bc732dd.png |
+| brag-overheated.png | exec-33bfda68-98ae-46fd-9df6-b3147cb7adf0.png |
+| brag-reactions.png | exec-428bd844-8e08-46cf-b4d0-ee2ac051008d.png |
+| brag-stride.png | exec-0a9fdb2b-42de-4a4b-a406-b021bab30af9.png |
+| architecture-doors.png | exec-b0fadfa7-6e4a-4242-9807-c604ff0da66b.png |
+| architecture-structures.png | exec-9b28ad31-415c-4d6e-9ca7-0321031ec7e8.png |
+
+The Brag sources contain 176 drawings: two 8×8 action sheets, a 6×4 reaction sheet and a 6×4 distance-driven stride sheet. Two chain-action cells have a clipped source boundary and are excluded from live animation. The hammer uses sixteen source poses. Registration measurements retain one scale and neutral anatomy height per sheet, rather than resizing each pose. Offline extraction removes saturated export-key remnants and uses hard alpha; native rendering applies the shared forty-colour material palette. These are generated pixel-style sprite drawings, not a claim of hand-pixelled commercial assets or perfect frame-by-frame anatomy.
+
+The 4×3 door and 3×3 structure sheets redraw nineteen previously used passage props; two extra doorway cells remain available for inspection. The existing destination rectangles, foot anchors and passage geometry remain in place. The eleven original stone/wood floor cells retain their 128px preparation, exact RGBA pixels and pivots. Prop cells are prepared at 256 logical pixels and rasterized onto the same native output grid as actors; the original source PNGs are not fetched at runtime. Lossless packed runtime pages are rebuilt from these sources and the retained existing artwork. Impact audio is synthesized in Web Audio; no external recordings were added.

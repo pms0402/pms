@@ -1,0 +1,43 @@
+{
+  "baseline": "a748923 (0.24.0)",
+  "scope": "Unobstructed floor rectangles in fixed actual-game native captures; whole scene art is intentionally different.",
+  "rectangles": [
+    {
+      "scene": "harbor-door",
+      "box": [
+        58,
+        330,
+        800,
+        450
+      ],
+      "pixels": 89040,
+      "identicalPixels": 89040,
+      "exactEquality": true
+    },
+    {
+      "scene": "foundry-gate",
+      "box": [
+        200,
+        350,
+        600,
+        450
+      ],
+      "pixels": 40000,
+      "identicalPixels": 40000,
+      "exactEquality": true
+    },
+    {
+      "scene": "archive-lower",
+      "box": [
+        0,
+        440,
+        800,
+        450
+      ],
+      "pixels": 8000,
+      "identicalPixels": 8000,
+      "exactEquality": true
+    }
+  ],
+  "pass": true
+}

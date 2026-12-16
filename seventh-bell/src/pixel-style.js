@@ -12,7 +12,7 @@ export const RAMPART_PALETTE = [
 const rgb=RAMPART_PALETTE.map(s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)));
 const lookup=new Int16Array(32768).fill(-1),cache=new Map(),ids=new WeakMap();
 let sequence=0,bytes=0,builds=0,hits=0,evictions=0;
-const LIMIT=12*1024*1024;
+const LIMIT=16*1024*1024;
 const closeColors=rgb.map(a=>rgb.map(b=>Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2])<=135));
 function color(r,g,b){
  const key=(r>>3)*1024+(g>>3)*32+(b>>3);let best=lookup[key];if(best>=0)return best;
@@ -50,7 +50,7 @@ function raster(source,key,w,h,paint,outline=false){
 }
 function stamp(ctx,image,x,y){ctx.drawImage(image,Math.round(x)+image.pixelOffsetX,Math.round(y)+image.pixelOffsetY);}
 export function paintNativeSprite(ctx,s,left,top,w,h,dx,dy,dw,dh){
- const outline=left===s.opaqueBounds.x&&top===s.opaqueBounds.y&&w===s.opaqueBounds.w&&h===s.opaqueBounds.h&&/^(edran-remade-(?!gate)|marie-rework|marie-awakened|repairman|cut-|gait-|motion-extras|swordplay)/.test(s.id||'');
+ const outline=left===s.opaqueBounds.x&&top===s.opaqueBounds.y&&w===s.opaqueBounds.w&&h===s.opaqueBounds.h&&/^(edran-remade-(?!gate)|marie-rework|marie-awakened|brag-(forged|overheated|reactions|stride)|repairman|cut-|gait-|motion-extras|swordplay)/.test(s.id||'');
  const native=raster(s,[left,top,w,h,Math.round(dw),Math.round(dh),outline].join(','),dw,dh,(c,nw,nh)=>c.drawImage(s.image,(s.sx||0)+left-s.opaqueBounds.x,(s.sy||0)+top-s.opaqueBounds.y,w,h,0,0,nw,nh),outline);
  stamp(ctx,native,dx,dy);
 }

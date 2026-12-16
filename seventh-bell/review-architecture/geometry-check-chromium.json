@@ -1,0 +1,1421 @@
+{
+  "checkedAt": "2026-12-16T04:26:08.617Z",
+  "method": {
+    "browser": "chromium",
+    "source": "Actual HTTP responses from running server; no route interception",
+    "url": "http://127.0.0.1:4191/review-architecture/",
+    "geometrySource": {
+      "before": "review-architecture/before-report.json",
+      "after": "review-architecture/after-report.json"
+    },
+    "comparison": "Node isDeepStrictEqual for camera, player, props, objects and entire scene record",
+    "geometrySourceSha256": {
+      "before": "1b2d035f68af78dab2eb476fafe205277f470f3577f7ba7bb43a1a50bcde18f6",
+      "after": "1b2d035f68af78dab2eb476fafe205277f470f3577f7ba7bb43a1a50bcde18f6"
+    }
+  },
+  "scope": {
+    "scenes": 8,
+    "uniqueImages": 16,
+    "expectedCanvas": [
+      800,
+      450
+    ],
+    "visualQualityInspected": false,
+    "limits": [
+      "Selected fixture geometry and image availability only.",
+      "No claim about all world states, ordinary combat, boss victories, collision behavior or absence of softness/mosaic in artwork."
+    ]
+  },
+  "geometry": {
+    "fixtureExactEquality": true,
+    "fixture": {
+      "canvas": [
+        800,
+        450
+      ],
+      "clock": 2,
+      "ordinaryEnemiesRetained": true,
+      "minibossesAndTrapsRemoved": true,
+      "paused": true
+    },
+    "sceneIdOrderExactEquality": true,
+    "scenes": [
+      {
+        "id": "harbor-door",
+        "camera": {
+          "x": 30560,
+          "y": 0,
+          "w": 800,
+          "h": 450
+        },
+        "player": {
+          "x": 30980,
+          "y": 302
+        },
+        "propsCount": 0,
+        "objectsCount": 5,
+        "exactEquality": {
+          "camera": true,
+          "player": true,
+          "props": true,
+          "objects": true
+        },
+        "entireSceneRecordEqual": true
+      },
+      {
+        "id": "archive-shelf",
+        "camera": {
+          "x": 19640,
+          "y": 0,
+          "w": 800,
+          "h": 450
+        },
+        "player": {
+          "x": 20040,
+          "y": 302
+        },
+        "propsCount": 2,
+        "objectsCount": 2,
+        "exactEquality": {
+          "camera": true,
+          "player": true,
+          "props": true,
+          "objects": true
+        },
+        "entireSceneRecordEqual": true
+      },
+      {
+        "id": "archive-lower",
+        "camera": {
+          "x": 19950,
+          "y": 140,
+          "w": 800,
+          "h": 450
+        },
+        "player": {
+          "x": 20350,
+          "y": 430
+        },
+        "propsCount": 4,
+        "objectsCount": 1,
+        "exactEquality": {
+          "camera": true,
+          "player": true,
+          "props": true,
+          "objects": true
+        },
+        "entireSceneRecordEqual": true
+      },
+      {
+        "id": "foundry-gate",
+        "camera": {
+          "x": 13740,
+          "y": 0,
+          "w": 800,
+          "h": 450
+        },
+        "player": {
+          "x": 14100,
+          "y": 302
+        },
+        "propsCount": 1,
+        "objectsCount": 3,
+        "exactEquality": {
+          "camera": true,
+          "player": true,
+          "props": true,
+          "objects": true
+        },
+        "entireSceneRecordEqual": true
+      },
+      {
+        "id": "dock-cargo",
+        "camera": {
+          "x": 32650,
+          "y": 0,
+          "w": 800,
+          "h": 450
+        },
+        "player": {
+          "x": 33050,
+          "y": 302
+        },
+        "propsCount": 2,
+        "objectsCount": 2,
+        "exactEquality": {
+          "camera": true,
+          "player": true,
+          "props": true,
+          "objects": true
+        },
+        "entireSceneRecordEqual": true
+      },
+      {
+        "id": "tower-door",
+        "camera": {
+          "x": 36180,
+          "y": 0,
+          "w": 800,
+          "h": 450
+        },
+        "player": {
+          "x": 36555,
+          "y": 302
+        },
+        "propsCount": 0,
+        "objectsCount": 19,
+        "exactEquality": {
+          "camera": true,
+          "player": true,
+          "props": true,
+          "objects": true
+        },
+        "entireSceneRecordEqual": true
+      },
+      {
+        "id": "mine-support",
+        "camera": {
+          "x": 45110,
+          "y": 134,
+          "w": 800,
+          "h": 450
+        },
+        "player": {
+          "x": 45510,
+          "y": 434
+        },
+        "propsCount": 0,
+        "objectsCount": 1,
+        "exactEquality": {
+          "camera": true,
+          "player": true,
+          "props": true,
+          "objects": true
+        },
+        "entireSceneRecordEqual": true
+      },
+      {
+        "id": "cliff-post",
+        "camera": {
+          "x": 50900,
+          "y": 180,
+          "w": 800,
+          "h": 450
+        },
+        "player": {
+          "x": 51300,
+          "y": 482
+        },
+        "propsCount": 0,
+        "objectsCount": 0,
+        "exactEquality": {
+          "camera": true,
+          "player": true,
+          "props": true,
+          "objects": true
+        },
+        "entireSceneRecordEqual": true
+      }
+    ]
+  },
+  "gallery": {
+    "defaultScene": "harbor-door",
+    "viewportChecks": [
+      {
+        "viewport": [
+          1440,
+          1000
+        ],
+        "scenes": [
+          {
+            "id": "harbor-door",
+            "hash": "#harbor-door",
+            "description": "문과 정비대의 테두리, 금속·목재의 명암을 주변 인물과 함께 비교합니다.",
+            "count": "1 / 8",
+            "documentWidth": 1440,
+            "viewportWidth": 1440,
+            "gridColumns": "687px 687px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-harbor-door.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "before-harbor-door.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-harbor-door.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "after-harbor-door.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "archive-shelf",
+            "hash": "#archive-shelf",
+            "description": "책장의 나무 틀과 책등이 뒤쪽 벽과 구분되는 정도를 봐 주세요.",
+            "count": "2 / 8",
+            "documentWidth": 1440,
+            "viewportWidth": 1440,
+            "gridColumns": "687px 687px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-archive-shelf.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "before-archive-shelf.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-archive-shelf.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "after-archive-shelf.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "archive-lower",
+            "hash": "#archive-lower",
+            "description": "낮은 길의 서가와 바닥이 맞닿는 부분, 책장 안쪽의 명암을 비교합니다.",
+            "count": "3 / 8",
+            "documentWidth": 1440,
+            "viewportWidth": 1440,
+            "gridColumns": "687px 687px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-archive-lower.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "before-archive-lower.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-archive-lower.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "after-archive-lower.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "foundry-gate",
+            "hash": "#foundry-gate",
+            "description": "정비대와 봉쇄문의 금속 테두리, 주변 벽의 픽셀 크기를 함께 살펴봅니다.",
+            "count": "4 / 8",
+            "documentWidth": 1440,
+            "viewportWidth": 1440,
+            "gridColumns": "687px 687px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-foundry-gate.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "before-foundry-gate.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-foundry-gate.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "after-foundry-gate.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "dock-cargo",
+            "hash": "#dock-cargo",
+            "description": "쌓인 화물의 나무판과 모서리, 가까운 배경 장식의 선명도를 비교합니다.",
+            "count": "5 / 8",
+            "documentWidth": 1440,
+            "viewportWidth": 1440,
+            "gridColumns": "687px 687px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-dock-cargo.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "before-dock-cargo.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-dock-cargo.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "after-dock-cargo.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "tower-door",
+            "hash": "#tower-door",
+            "description": "귀환문과 승강장 주변에서 금속과 돌의 색, 윤곽을 비교합니다.",
+            "count": "6 / 8",
+            "documentWidth": 1440,
+            "viewportWidth": 1440,
+            "gridColumns": "687px 687px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-tower-door.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "before-tower-door.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-tower-door.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "after-tower-door.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "mine-support",
+            "hash": "#mine-support",
+            "description": "목재 지지대의 결과 이음새가 주변 암벽과 어울리는지 살펴봅니다.",
+            "count": "7 / 8",
+            "documentWidth": 1440,
+            "viewportWidth": 1440,
+            "gridColumns": "687px 687px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-mine-support.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "before-mine-support.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-mine-support.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "after-mine-support.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "cliff-post",
+            "hash": "#cliff-post",
+            "description": "다리와 기둥의 목재 결, 밝은 면과 그림자의 경계를 비교합니다.",
+            "count": "8 / 8",
+            "documentWidth": 1440,
+            "viewportWidth": 1440,
+            "gridColumns": "687px 687px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-cliff-post.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "before-cliff-post.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-cliff-post.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  685,
+                  384.4375
+                ],
+                "originalPath": "after-cliff-post.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          }
+        ],
+        "decodedImages": 16,
+        "horizontalOverflow": false
+      },
+      {
+        "viewport": [
+          390,
+          1000
+        ],
+        "scenes": [
+          {
+            "id": "harbor-door",
+            "hash": "#harbor-door",
+            "description": "문과 정비대의 테두리, 금속·목재의 명암을 주변 인물과 함께 비교합니다.",
+            "count": "1 / 8",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "gridColumns": "366px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-harbor-door.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "before-harbor-door.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-harbor-door.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "after-harbor-door.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "archive-shelf",
+            "hash": "#archive-shelf",
+            "description": "책장의 나무 틀과 책등이 뒤쪽 벽과 구분되는 정도를 봐 주세요.",
+            "count": "2 / 8",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "gridColumns": "366px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-archive-shelf.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "before-archive-shelf.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-archive-shelf.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "after-archive-shelf.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "archive-lower",
+            "hash": "#archive-lower",
+            "description": "낮은 길의 서가와 바닥이 맞닿는 부분, 책장 안쪽의 명암을 비교합니다.",
+            "count": "3 / 8",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "gridColumns": "366px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-archive-lower.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "before-archive-lower.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-archive-lower.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "after-archive-lower.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "foundry-gate",
+            "hash": "#foundry-gate",
+            "description": "정비대와 봉쇄문의 금속 테두리, 주변 벽의 픽셀 크기를 함께 살펴봅니다.",
+            "count": "4 / 8",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "gridColumns": "366px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-foundry-gate.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "before-foundry-gate.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-foundry-gate.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "after-foundry-gate.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "dock-cargo",
+            "hash": "#dock-cargo",
+            "description": "쌓인 화물의 나무판과 모서리, 가까운 배경 장식의 선명도를 비교합니다.",
+            "count": "5 / 8",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "gridColumns": "366px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-dock-cargo.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "before-dock-cargo.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-dock-cargo.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "after-dock-cargo.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "tower-door",
+            "hash": "#tower-door",
+            "description": "귀환문과 승강장 주변에서 금속과 돌의 색, 윤곽을 비교합니다.",
+            "count": "6 / 8",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "gridColumns": "366px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-tower-door.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "before-tower-door.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-tower-door.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "after-tower-door.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "mine-support",
+            "hash": "#mine-support",
+            "description": "목재 지지대의 결과 이음새가 주변 암벽과 어울리는지 살펴봅니다.",
+            "count": "7 / 8",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "gridColumns": "366px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-mine-support.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "before-mine-support.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-mine-support.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "after-mine-support.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "cliff-post",
+            "hash": "#cliff-post",
+            "description": "다리와 기둥의 목재 결, 밝은 면과 그림자의 경계를 비교합니다.",
+            "count": "8 / 8",
+            "documentWidth": 390,
+            "viewportWidth": 390,
+            "gridColumns": "366px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-cliff-post.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "before-cliff-post.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-cliff-post.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  364,
+                  203.875
+                ],
+                "originalPath": "after-cliff-post.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          }
+        ],
+        "decodedImages": 16,
+        "horizontalOverflow": false
+      },
+      {
+        "viewport": [
+          320,
+          1000
+        ],
+        "scenes": [
+          {
+            "id": "harbor-door",
+            "hash": "#harbor-door",
+            "description": "문과 정비대의 테두리, 금속·목재의 명암을 주변 인물과 함께 비교합니다.",
+            "count": "1 / 8",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "gridColumns": "296px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-harbor-door.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "before-harbor-door.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-harbor-door.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "after-harbor-door.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "archive-shelf",
+            "hash": "#archive-shelf",
+            "description": "책장의 나무 틀과 책등이 뒤쪽 벽과 구분되는 정도를 봐 주세요.",
+            "count": "2 / 8",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "gridColumns": "296px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-archive-shelf.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "before-archive-shelf.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-archive-shelf.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "after-archive-shelf.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "archive-lower",
+            "hash": "#archive-lower",
+            "description": "낮은 길의 서가와 바닥이 맞닿는 부분, 책장 안쪽의 명암을 비교합니다.",
+            "count": "3 / 8",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "gridColumns": "296px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-archive-lower.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "before-archive-lower.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-archive-lower.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "after-archive-lower.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "foundry-gate",
+            "hash": "#foundry-gate",
+            "description": "정비대와 봉쇄문의 금속 테두리, 주변 벽의 픽셀 크기를 함께 살펴봅니다.",
+            "count": "4 / 8",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "gridColumns": "296px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-foundry-gate.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "before-foundry-gate.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-foundry-gate.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "after-foundry-gate.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "dock-cargo",
+            "hash": "#dock-cargo",
+            "description": "쌓인 화물의 나무판과 모서리, 가까운 배경 장식의 선명도를 비교합니다.",
+            "count": "5 / 8",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "gridColumns": "296px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-dock-cargo.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "before-dock-cargo.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-dock-cargo.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "after-dock-cargo.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "tower-door",
+            "hash": "#tower-door",
+            "description": "귀환문과 승강장 주변에서 금속과 돌의 색, 윤곽을 비교합니다.",
+            "count": "6 / 8",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "gridColumns": "296px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-tower-door.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "before-tower-door.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-tower-door.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "after-tower-door.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "mine-support",
+            "hash": "#mine-support",
+            "description": "목재 지지대의 결과 이음새가 주변 암벽과 어울리는지 살펴봅니다.",
+            "count": "7 / 8",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "gridColumns": "296px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-mine-support.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "before-mine-support.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-mine-support.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "after-mine-support.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          },
+          {
+            "id": "cliff-post",
+            "hash": "#cliff-post",
+            "description": "다리와 기둥의 목재 결, 밝은 면과 그림자의 경계를 비교합니다.",
+            "count": "8 / 8",
+            "documentWidth": 320,
+            "viewportWidth": 320,
+            "gridColumns": "296px",
+            "images": [
+              {
+                "kind": "before",
+                "path": "before-cliff-post.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "before-cliff-post.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              },
+              {
+                "kind": "after",
+                "path": "after-cliff-post.png",
+                "decoded": true,
+                "naturalSize": [
+                  800,
+                  450
+                ],
+                "visible": true,
+                "errorMessageHidden": true,
+                "renderedSize": [
+                  294,
+                  164.5
+                ],
+                "originalPath": "after-cliff-post.png",
+                "originalPathMatches": true,
+                "target": "_blank"
+              }
+            ]
+          }
+        ],
+        "decodedImages": 16,
+        "horizontalOverflow": false
+      }
+    ],
+    "navigation": {
+      "nextWrap": true,
+      "previousWrap": true,
+      "hashChange": true,
+      "hashInitialLoad": true
+    },
+    "documentLinks": [
+      {
+        "path": "before-report.json",
+        "status": 200
+      },
+      {
+        "path": "after-report.json",
+        "status": 200
+      },
+      {
+        "path": "NOTES.md",
+        "status": 200
+      }
+    ],
+    "pageErrors": [],
+    "failedRequests": [],
+    "httpErrors": [],
+    "pageStatus": 200,
+    "sceneChoices": [
+      "harbor-door",
+      "archive-shelf",
+      "archive-lower",
+      "foundry-gate",
+      "dock-cargo",
+      "tower-door",
+      "mine-support",
+      "cliff-post"
+    ]
+  },
+  "pass": true,
+  "baseline": "a748923 (0.24.0)"
+}

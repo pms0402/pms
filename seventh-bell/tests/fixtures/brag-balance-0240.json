@@ -1,0 +1,1691 @@
+{
+  "version": "0.24.0",
+  "commit": "a74892397414ddec4d354adb4211500cebb969e9",
+  "boss": {
+    "name": "잿빛 대장장이, 브라그",
+    "chapter": 3,
+    "x": 16010,
+    "left": 15550,
+    "right": 16540,
+    "hp": 1700,
+    "clue": "ledger",
+    "ability": "forge",
+    "patterns": [
+      [
+        "anvilStrike",
+        "moltenFlow",
+        "chainCast",
+        "metalSpray",
+        "overheat"
+      ],
+      [
+        "overheat",
+        "chainCast",
+        "anvilStrike",
+        "moltenFlow",
+        "metalSpray"
+      ]
+    ],
+    "intro": "그 밸브, 네가 잠갔나. …비켜. 아직 안에 사람이 있다."
+  },
+  "body": {
+    "x": 16010,
+    "y": 302,
+    "w": 58,
+    "h": 105,
+    "maxHp": 1785
+  },
+  "movement": {
+    "speed": 40,
+    "stop": 94,
+    "stride": 52,
+    "rows": {
+      "hammer": 1,
+      "forgeSweep": 2,
+      "charge": 3,
+      "furnace": 4,
+      "forgeDouble": 5,
+      "anvilStrike": 1,
+      "moltenFlow": 2,
+      "chainCast": 3,
+      "metalSpray": 4,
+      "overheat": 5
+    },
+    "second": {
+      "forgeDouble": 2
+    }
+  },
+  "actions": {
+    "anvilStrike": {
+      "owner": "brag",
+      "name": "모루 내려찍기",
+      "row": 1,
+      "windup": 1.2083333333333333,
+      "active": 0.2916666666666667,
+      "recover": 1.6956521739130437,
+      "damage": 54,
+      "ideal": 90,
+      "native": true
+    },
+    "chainCast": {
+      "owner": "brag",
+      "name": "쇠사슬 투척",
+      "row": 3,
+      "windup": 1.1250000000000002,
+      "active": 0.33333333333333337,
+      "recover": 1.4782608695652175,
+      "damage": 49,
+      "ideal": 240,
+      "native": true
+    },
+    "moltenFlow": {
+      "owner": "brag",
+      "name": "달아오른 쇳물",
+      "row": 2,
+      "windup": 1.4166666666666667,
+      "active": 0.4166666666666667,
+      "recover": 1.565217391304348,
+      "damage": 35,
+      "ideal": 300,
+      "native": true
+    },
+    "metalSpray": {
+      "owner": "brag",
+      "name": "뜨거운 금속 조각",
+      "row": 4,
+      "windup": 1.1666666666666667,
+      "active": 0.33333333333333337,
+      "recover": 1.4782608695652175,
+      "damage": 39,
+      "ideal": 240,
+      "native": true
+    },
+    "overheat": {
+      "owner": "brag",
+      "name": "용광로 과열",
+      "row": 5,
+      "windup": 1.2916666666666667,
+      "active": 0.33333333333333337,
+      "recover": 1.5217391304347827,
+      "damage": 22,
+      "ideal": 110,
+      "native": true
+    }
+  },
+  "sets": [
+    [
+      "anvilStrike",
+      "moltenFlow",
+      "chainCast",
+      "metalSpray",
+      "overheat"
+    ],
+    [
+      "overheat",
+      "chainCast",
+      "anvilStrike",
+      "moltenFlow",
+      "metalSpray"
+    ]
+  ],
+  "hashes": {
+    "bossDefs": "192c7cf68ed79a5f86be751096498179c2079e31a09d34abbeaa636d8224b4b0",
+    "actions": "2a5d673bd53bacb73fb808d7bc9ad57acbb2841970d2a38d386fc0bc21ffb0f9",
+    "sets": "865fa38b69312c63b943eeec82db2e8ad8d661d88729603f8618573885f06691",
+    "movement": "2b3cf39735af7fb7a7ba62a0bc2977858358c07d15a430be293c0b1f55c2e940"
+  },
+  "saveKey": "seventh-bell.save.v1",
+  "profileVersion": 12,
+  "story": {
+    "boss": "a1970b4fd1c5d3c53d24e0f4a6af3b9f07cf953227a87207d5e8fdfa4051f0f8",
+    "endings": "40299b51ed5ffcd6672d091bac8331ceeac2efb4f3ac123776fd8f417d81cd3c",
+    "narrative": "6c94b9457f7d5e043dd72d05d879f0aabfce108214e7c24d0e926e41df8b0338",
+    "newStory": {
+      "seen": [],
+      "endingSeen": null,
+      "pending": null
+    },
+    "newProfile": "ff9ae73f047c5c67e0ee797d7316c4f05669e30f226d1b4f898dbf15e5252875"
+  },
+  "cases": {
+    "anvilStrike-p1": {
+      "id": "anvilStrike-p1",
+      "pattern": "anvilStrike",
+      "phase": 1,
+      "seconds": 4,
+      "ticks": 480,
+      "events": [
+        {
+          "at": 1.3666666666666643,
+          "type": "field",
+          "kind": "metal",
+          "pattern": "anvilStrike",
+          "x": 15858,
+          "y": 291,
+          "w": 84,
+          "h": 11,
+          "warning": 0.75,
+          "duration": 2.2500000000000004,
+          "damage": 24
+        },
+        {
+          "at": 1.3666666666666643,
+          "type": "steel",
+          "ax": 15998,
+          "ay": 259,
+          "bx": 15961.428833333333,
+          "by": 274.3809166666667,
+          "radius": 4,
+          "kind": "cut",
+          "max": 0.13333333333333333
+        }
+      ],
+      "births": [],
+      "inputs": [],
+      "traceHash": "7bf36f4b9a4b8e8c0a19b9c78225b4360eed5fc33fbc23c377f99df5274940ac"
+    },
+    "anvilStrike-p2": {
+      "id": "anvilStrike-p2",
+      "pattern": "anvilStrike",
+      "phase": 2,
+      "seconds": 4,
+      "ticks": 480,
+      "events": [
+        {
+          "at": 1.3666666666666643,
+          "type": "field",
+          "kind": "metal",
+          "pattern": "anvilStrike",
+          "x": 15858,
+          "y": 291,
+          "w": 84,
+          "h": 11,
+          "warning": 0.75,
+          "duration": 2.2500000000000004,
+          "damage": 31
+        },
+        {
+          "at": 1.3666666666666643,
+          "type": "steel",
+          "ax": 15998,
+          "ay": 259,
+          "bx": 15961.428833333333,
+          "by": 274.3809166666667,
+          "radius": 4,
+          "kind": "cut",
+          "max": 0.13333333333333333
+        }
+      ],
+      "births": [],
+      "inputs": [],
+      "traceHash": "97a94cf4134afeed18f5cac3a9cb1b3652b14a539bd4994620ced34fce9d363f"
+    },
+    "chainCast-p1": {
+      "id": "chainCast-p1",
+      "pattern": "chainCast",
+      "phase": 1,
+      "seconds": 7,
+      "ticks": 840,
+      "events": [
+        {
+          "at": 1.1999999999999982,
+          "type": "shot",
+          "kind": "ironWeight",
+          "x": 16032.192504591849,
+          "y": 253.18144865587718,
+          "vx": 263.10055102191865,
+          "vy": 21.773838705262232,
+          "damage": 49,
+          "radius": 7,
+          "range": 1800,
+          "life": 4.991666666666666,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "tether": true,
+          "outRange": 320,
+          "returnSpeed": 300,
+          "holdTime": 0.5833333333333334
+        }
+      ],
+      "births": [
+        {
+          "at": 1.1999999999999982,
+          "x": 16030,
+          "y": 253,
+          "kind": "ironWeight",
+          "vx": 263.10055102191865,
+          "vy": 21.773838705262232,
+          "damage": 49,
+          "radius": 7,
+          "range": 1800,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "aliveAfterTick": true
+        }
+      ],
+      "inputs": [],
+      "traceHash": "2484883bdec47309d205a4ee249d7e86c62a6b700c9050dcbc2e8cf139313fcd"
+    },
+    "chainCast-p2": {
+      "id": "chainCast-p2",
+      "pattern": "chainCast",
+      "phase": 2,
+      "seconds": 7,
+      "ticks": 840,
+      "events": [
+        {
+          "at": 1.1999999999999982,
+          "type": "shot",
+          "kind": "ironWeight",
+          "x": 16032.192504591849,
+          "y": 253.18144865587718,
+          "vx": 263.10055102191865,
+          "vy": 21.773838705262232,
+          "damage": 49,
+          "radius": 7,
+          "range": 1800,
+          "life": 4.991666666666666,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "tether": true,
+          "outRange": 320,
+          "returnSpeed": 408,
+          "holdTime": 0.5833333333333334
+        }
+      ],
+      "births": [
+        {
+          "at": 1.1999999999999982,
+          "x": 16030,
+          "y": 253,
+          "kind": "ironWeight",
+          "vx": 263.10055102191865,
+          "vy": 21.773838705262232,
+          "damage": 49,
+          "radius": 7,
+          "range": 1800,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "aliveAfterTick": true
+        }
+      ],
+      "inputs": [],
+      "traceHash": "af2fc19e49244bf6227551abcbe4c8ce8b11dbe59d5352feb997df0189a4f46c"
+    },
+    "moltenFlow-p1": {
+      "id": "moltenFlow-p1",
+      "pattern": "moltenFlow",
+      "phase": 1,
+      "seconds": 8.5,
+      "ticks": 1020,
+      "events": [
+        {
+          "at": 1.5416666666666636,
+          "type": "field",
+          "kind": "lava",
+          "pattern": "moltenFlow",
+          "x": 15630,
+          "y": 333,
+          "w": 230,
+          "h": 47,
+          "warning": 1.25,
+          "duration": 4.583333333333334,
+          "damage": 35,
+          "flow": 66,
+          "limit": 15660
+        }
+      ],
+      "births": [],
+      "inputs": [],
+      "traceHash": "9fcf2558b3d3e524638f89cb67d9f05b1087cbb4c86e72cc0525aa6269aae153"
+    },
+    "moltenFlow-p2": {
+      "id": "moltenFlow-p2",
+      "pattern": "moltenFlow",
+      "phase": 2,
+      "seconds": 8.5,
+      "ticks": 1020,
+      "events": [
+        {
+          "at": 1.5416666666666636,
+          "type": "field",
+          "kind": "lava",
+          "pattern": "moltenFlow",
+          "x": 15630,
+          "y": 333,
+          "w": 230,
+          "h": 47,
+          "warning": 1.25,
+          "duration": 4.583333333333334,
+          "damage": 35,
+          "flow": 66,
+          "limit": 15660
+        }
+      ],
+      "births": [],
+      "inputs": [],
+      "traceHash": "39a2aae001c8f44afb5429c49784e3eaf6f4e2b03bd53c9416fcba3ea11d1d5b"
+    },
+    "metalSpray-p1": {
+      "id": "metalSpray-p1",
+      "pattern": "metalSpray",
+      "phase": 1,
+      "seconds": 5,
+      "ticks": 600,
+      "events": [
+        {
+          "at": 1.2833333333333312,
+          "type": "shot",
+          "kind": "metalShard",
+          "x": 16008.233424676813,
+          "y": 251.3345633498991,
+          "vx": -211.9890387825213,
+          "vy": -79.85239801210662,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "life": 2.0508771929824556,
+          "bossTempo": 1.2,
+          "destructible": false
+        },
+        {
+          "at": 1.2833333333333312,
+          "type": "shot",
+          "kind": "metalShard",
+          "x": 16008.357783920212,
+          "y": 251.07842355236065,
+          "vx": -197.06592957465904,
+          "vy": -110.58917371672095,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "life": 2.0508771929824556,
+          "bossTempo": 1.2,
+          "destructible": false
+        },
+        {
+          "at": 1.2833333333333312,
+          "type": "shot",
+          "kind": "metalShard",
+          "x": 16008.519023796354,
+          "y": 250.8437439417356,
+          "vx": -177.7171444374863,
+          "vy": -138.75072699172833,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "life": 2.050877192982456,
+          "bossTempo": 1.2,
+          "destructible": false
+        },
+        {
+          "at": 1.2833333333333312,
+          "type": "shot",
+          "kind": "metalShard",
+          "x": 16008.713523205235,
+          "y": 250.63579491613933,
+          "vx": -154.37721537167832,
+          "vy": -163.7046100632786,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "life": 2.050877192982456,
+          "bossTempo": 1.2,
+          "destructible": false
+        },
+        {
+          "at": 1.2833333333333312,
+          "type": "shot",
+          "kind": "metalShard",
+          "x": 16008.936914109448,
+          "y": 250.45924656237528,
+          "vx": -127.57030686615143,
+          "vy": -184.89041251496477,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "life": 2.0508771929824556,
+          "bossTempo": 1.2,
+          "destructible": false
+        }
+      ],
+      "births": [
+        {
+          "at": 1.2833333333333312,
+          "x": 16010,
+          "y": 252,
+          "kind": "metalShard",
+          "vx": -211.9890387825213,
+          "vy": -79.85239801210662,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "aliveAfterTick": true
+        },
+        {
+          "at": 1.2833333333333312,
+          "x": 16010,
+          "y": 252,
+          "kind": "metalShard",
+          "vx": -197.06592957465904,
+          "vy": -110.58917371672095,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "aliveAfterTick": true
+        },
+        {
+          "at": 1.2833333333333312,
+          "x": 16010,
+          "y": 252,
+          "kind": "metalShard",
+          "vx": -177.7171444374863,
+          "vy": -138.75072699172833,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "aliveAfterTick": true
+        },
+        {
+          "at": 1.2833333333333312,
+          "x": 16010,
+          "y": 252,
+          "kind": "metalShard",
+          "vx": -154.37721537167832,
+          "vy": -163.7046100632786,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "aliveAfterTick": true
+        },
+        {
+          "at": 1.2833333333333312,
+          "x": 16010,
+          "y": 252,
+          "kind": "metalShard",
+          "vx": -127.57030686615143,
+          "vy": -184.89041251496477,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "aliveAfterTick": true
+        }
+      ],
+      "inputs": [],
+      "traceHash": "e0b9dbea0da4999f7ca9737c9f69cfece16ec4e6632538869bf727b9770e5cb0"
+    },
+    "metalSpray-p2": {
+      "id": "metalSpray-p2",
+      "pattern": "metalSpray",
+      "phase": 2,
+      "seconds": 5,
+      "ticks": 600,
+      "events": [
+        {
+          "at": 1.2833333333333312,
+          "type": "shot",
+          "kind": "metalShard",
+          "x": 16008.233424676813,
+          "y": 251.3345633498991,
+          "vx": -211.9890387825213,
+          "vy": -79.85239801210662,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "life": 2.0508771929824556,
+          "bossTempo": 1.2,
+          "destructible": false
+        },
+        {
+          "at": 1.2833333333333312,
+          "type": "shot",
+          "kind": "metalShard",
+          "x": 16008.357783920212,
+          "y": 251.07842355236065,
+          "vx": -197.06592957465904,
+          "vy": -110.58917371672095,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "life": 2.0508771929824556,
+          "bossTempo": 1.2,
+          "destructible": false
+        },
+        {
+          "at": 1.2833333333333312,
+          "type": "shot",
+          "kind": "metalShard",
+          "x": 16008.519023796354,
+          "y": 250.8437439417356,
+          "vx": -177.7171444374863,
+          "vy": -138.75072699172833,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "life": 2.050877192982456,
+          "bossTempo": 1.2,
+          "destructible": false
+        },
+        {
+          "at": 1.2833333333333312,
+          "type": "shot",
+          "kind": "metalShard",
+          "x": 16008.713523205235,
+          "y": 250.63579491613933,
+          "vx": -154.37721537167832,
+          "vy": -163.7046100632786,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "life": 2.050877192982456,
+          "bossTempo": 1.2,
+          "destructible": false
+        },
+        {
+          "at": 1.2833333333333312,
+          "type": "shot",
+          "kind": "metalShard",
+          "x": 16008.936914109448,
+          "y": 250.45924656237528,
+          "vx": -127.57030686615143,
+          "vy": -184.89041251496477,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "life": 2.0508771929824556,
+          "bossTempo": 1.2,
+          "destructible": false
+        }
+      ],
+      "births": [
+        {
+          "at": 1.2833333333333312,
+          "x": 16010,
+          "y": 252,
+          "kind": "metalShard",
+          "vx": -211.9890387825213,
+          "vy": -79.85239801210662,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "aliveAfterTick": true
+        },
+        {
+          "at": 1.2833333333333312,
+          "x": 16010,
+          "y": 252,
+          "kind": "metalShard",
+          "vx": -197.06592957465904,
+          "vy": -110.58917371672095,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "aliveAfterTick": true
+        },
+        {
+          "at": 1.2833333333333312,
+          "x": 16010,
+          "y": 252,
+          "kind": "metalShard",
+          "vx": -177.7171444374863,
+          "vy": -138.75072699172833,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "aliveAfterTick": true
+        },
+        {
+          "at": 1.2833333333333312,
+          "x": 16010,
+          "y": 252,
+          "kind": "metalShard",
+          "vx": -154.37721537167832,
+          "vy": -163.7046100632786,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "aliveAfterTick": true
+        },
+        {
+          "at": 1.2833333333333312,
+          "x": 16010,
+          "y": 252,
+          "kind": "metalShard",
+          "vx": -127.57030686615143,
+          "vy": -184.89041251496477,
+          "damage": 39,
+          "radius": 4,
+          "range": 460,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "aliveAfterTick": true
+        }
+      ],
+      "inputs": [],
+      "traceHash": "ab1d1d03bdef8f20b180b7dfc99b189f32d9d74f6242bb2ffc8c69c1fcfaccb1"
+    },
+    "overheat-p1": {
+      "id": "overheat-p1",
+      "pattern": "overheat",
+      "phase": 1,
+      "seconds": 8.5,
+      "ticks": 1020,
+      "events": [
+        {
+          "at": 1.4083333333333308,
+          "type": "field",
+          "kind": "heat",
+          "pattern": "overheat",
+          "x": 15957,
+          "y": 228,
+          "w": 106,
+          "h": 74,
+          "warning": 0.5833333333333334,
+          "duration": 4.416666666666667,
+          "damage": 22,
+          "follow": "brag"
+        }
+      ],
+      "births": [],
+      "inputs": [],
+      "traceHash": "84fa571d91c8817f36a03a4e151962c5c5a604893d9d53aec3d46edbf2fc935b"
+    },
+    "overheat-p2": {
+      "id": "overheat-p2",
+      "pattern": "overheat",
+      "phase": 2,
+      "seconds": 8.5,
+      "ticks": 1020,
+      "events": [
+        {
+          "at": 1.4083333333333308,
+          "type": "field",
+          "kind": "heat",
+          "pattern": "overheat",
+          "x": 15957,
+          "y": 228,
+          "w": 106,
+          "h": 74,
+          "warning": 0.5833333333333334,
+          "duration": 4.416666666666667,
+          "damage": 22,
+          "follow": "brag"
+        }
+      ],
+      "births": [],
+      "inputs": [],
+      "traceHash": "455badc45feb5e60de7ce5978e8fe484eb6655fea39d4566570fe6e36c12114e"
+    },
+    "transition": {
+      "id": "transition",
+      "phase": 1,
+      "seconds": 2.6,
+      "ticks": 315,
+      "events": [],
+      "births": [],
+      "inputs": [],
+      "traceHash": "24d058a6a6fcc328494d7809ea3371183669c8b3da11b71d67fed77fd27066e6"
+    },
+    "walk-p1": {
+      "id": "walk-p1",
+      "phase": 1,
+      "seconds": 3.2,
+      "ticks": 385,
+      "events": [],
+      "births": [],
+      "inputs": [],
+      "traceHash": "6f78391d7c36089b235c40974f21dc08c468324ea95ce2525308df7fd5303d01"
+    },
+    "walk-p2": {
+      "id": "walk-p2",
+      "phase": 2,
+      "seconds": 3.2,
+      "ticks": 385,
+      "events": [],
+      "births": [],
+      "inputs": [],
+      "traceHash": "eddfdeb40429e638534f58aa466367f9b281cb51a1d2ca3e2c01bc0f820914ad"
+    },
+    "coolant": {
+      "id": "coolant",
+      "phase": 2,
+      "pattern": "overheat",
+      "seconds": 5,
+      "coolant": true,
+      "ticks": 600,
+      "events": [
+        {
+          "at": 1.4083333333333308,
+          "type": "field",
+          "kind": "heat",
+          "pattern": "overheat",
+          "x": 15957,
+          "y": 228,
+          "w": 106,
+          "h": 74,
+          "warning": 0.5833333333333334,
+          "duration": 4.416666666666667,
+          "damage": 22,
+          "follow": "brag"
+        }
+      ],
+      "births": [],
+      "inputs": [
+        {
+          "tick": 240,
+          "type": "interact",
+          "nearest": "arena-coolant",
+          "ok": true
+        }
+      ],
+      "traceHash": "ed708fccd3db78b05694b499baf7c01b1ea1146f132f163a05ba20c937820dd9"
+    },
+    "phaseTwoChain": {
+      "id": "phaseTwoChain",
+      "phase": 2,
+      "pattern": "chainCast",
+      "seconds": 6,
+      "naturalFollowup": true,
+      "ticks": 720,
+      "events": [
+        {
+          "at": 1.1999999999999982,
+          "type": "shot",
+          "kind": "ironWeight",
+          "x": 16032.192504591849,
+          "y": 253.18144865587718,
+          "vx": 263.10055102191865,
+          "vy": 21.773838705262232,
+          "damage": 49,
+          "radius": 7,
+          "range": 1800,
+          "life": 4.991666666666666,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "tether": true,
+          "outRange": 320,
+          "returnSpeed": 408,
+          "holdTime": 0.5833333333333334
+        },
+        {
+          "at": 4.8583333333333645,
+          "type": "field",
+          "kind": "metal",
+          "pattern": "anvilStrike",
+          "x": 16278,
+          "y": 291,
+          "w": 84,
+          "h": 11,
+          "warning": 0.75,
+          "duration": 2.2500000000000004,
+          "damage": 31
+        },
+        {
+          "at": 4.8583333333333645,
+          "type": "steel",
+          "ax": 16022,
+          "ay": 259,
+          "bx": 16058.571166666667,
+          "by": 274.3809166666667,
+          "radius": 4,
+          "kind": "cut",
+          "max": 0.13333333333333333
+        }
+      ],
+      "births": [
+        {
+          "at": 1.1999999999999982,
+          "x": 16030,
+          "y": 253,
+          "kind": "ironWeight",
+          "vx": 263.10055102191865,
+          "vy": 21.773838705262232,
+          "damage": 49,
+          "radius": 7,
+          "range": 1800,
+          "bossTempo": 1.2,
+          "destructible": false,
+          "aliveAfterTick": true
+        }
+      ],
+      "inputs": [],
+      "traceHash": "526fb99eae6b7045e3bf09f887a25231c86a3d85b87ea6f4f80c49b17d0979cc"
+    }
+  },
+  "otherPoses": {
+    "edran-1-idle": {
+      "sheet": "edran-remade-body",
+      "row": 1,
+      "col": 3,
+      "frame": 9,
+      "role": "walk",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-1-windup": {
+      "sheet": "edran-remade-body",
+      "row": 3,
+      "col": 0,
+      "frame": 18,
+      "role": "prepare",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-1-attack": {
+      "sheet": "edran-remade-body",
+      "row": 3,
+      "col": 2,
+      "frame": 20,
+      "role": "guard",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-1-recover": {
+      "sheet": "edran-remade-body",
+      "row": 3,
+      "col": 5,
+      "frame": 23,
+      "role": "recover",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-1-transition": {
+      "sheet": "edran-remade-finale",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "transition",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-1-weakened": {
+      "sheet": "edran-remade-finale",
+      "row": 3,
+      "col": 3,
+      "frame": 21,
+      "role": "weakened",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-1-dead": {
+      "sheet": "edran-remade-finale",
+      "row": 3,
+      "col": 3,
+      "frame": 21,
+      "role": "death",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-idle": {
+      "sheet": "edran-remade-unbound-body",
+      "row": 1,
+      "col": 3,
+      "frame": 9,
+      "role": "walk",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-windup": {
+      "sheet": "edran-remade-unbound",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-attack": {
+      "sheet": "edran-remade-unbound",
+      "row": 0,
+      "col": 5,
+      "frame": 5,
+      "role": "strike",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-recover": {
+      "sheet": "edran-remade-unbound",
+      "row": 1,
+      "col": 2,
+      "frame": 8,
+      "role": "recover",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-transition": {
+      "sheet": "edran-remade-finale",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "transition",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-weakened": {
+      "sheet": "edran-remade-finale",
+      "row": 3,
+      "col": 3,
+      "frame": 21,
+      "role": "weakened",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "edran-2-dead": {
+      "sheet": "edran-remade-finale",
+      "row": 3,
+      "col": 3,
+      "frame": 21,
+      "role": "death",
+      "size": 256,
+      "root": 96,
+      "foot": 179
+    },
+    "marie-1-idle": {
+      "sheet": "marie-rework",
+      "row": 0,
+      "col": 2,
+      "frame": 2,
+      "role": "walk",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "marie-1-windup": {
+      "sheet": "marie-rework",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "prepare",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "marie-1-attack": {
+      "sheet": "marie-rework",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "inertia",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "marie-1-recover": {
+      "sheet": "marie-rework",
+      "row": 1,
+      "col": 7,
+      "frame": 15,
+      "role": "recover",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "marie-1-transition": {
+      "sheet": "marie-rework",
+      "row": 6,
+      "col": 1,
+      "frame": 49,
+      "role": "transition",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "marie-1-weakened": {
+      "sheet": "marie-rework",
+      "row": 7,
+      "col": 5,
+      "frame": 61,
+      "role": "weakened",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "marie-1-dead": {
+      "sheet": "marie-rework",
+      "row": 7,
+      "col": 6,
+      "frame": 62,
+      "role": "death",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "marie-2-idle": {
+      "sheet": "marie-awakened",
+      "row": 0,
+      "col": 2,
+      "frame": 2,
+      "role": "walk",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "marie-2-windup": {
+      "sheet": "marie-awakened",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "prepare",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "marie-2-attack": {
+      "sheet": "marie-awakened",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "inertia",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "marie-2-recover": {
+      "sheet": "marie-awakened",
+      "row": 1,
+      "col": 7,
+      "frame": 15,
+      "role": "recover",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "marie-2-transition": {
+      "sheet": "marie-rework",
+      "row": 6,
+      "col": 1,
+      "frame": 49,
+      "role": "transition",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "marie-2-weakened": {
+      "sheet": "marie-awakened",
+      "row": 7,
+      "col": 5,
+      "frame": 61,
+      "role": "weakened",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "marie-2-dead": {
+      "sheet": "marie-awakened",
+      "row": 7,
+      "col": 6,
+      "frame": 62,
+      "role": "death",
+      "size": 192,
+      "root": 96,
+      "foot": 180
+    },
+    "leonel-1-idle": {
+      "sheet": "leonel-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 132.51,
+      "root": 96,
+      "foot": 178
+    },
+    "leonel-1-windup": {
+      "sheet": "leonel-actions",
+      "row": 2,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-1-attack": {
+      "sheet": "leonel-actions",
+      "row": 3,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-1-recover": {
+      "sheet": "leonel-actions",
+      "row": 3,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-1-transition": {
+      "sheet": "leonel-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 187,
+      "root": 96,
+      "foot": 177
+    },
+    "leonel-1-weakened": {
+      "sheet": "leonel-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 187,
+      "root": 96,
+      "foot": 178
+    },
+    "leonel-1-dead": {
+      "sheet": "leonel-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-2-idle": {
+      "sheet": "leonel-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 132.51,
+      "root": 96,
+      "foot": 178
+    },
+    "leonel-2-windup": {
+      "sheet": "leonel-actions",
+      "row": 2,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-2-attack": {
+      "sheet": "leonel-actions",
+      "row": 3,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-2-recover": {
+      "sheet": "leonel-actions",
+      "row": 3,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "leonel-2-transition": {
+      "sheet": "leonel-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 187,
+      "root": 96,
+      "foot": 177
+    },
+    "leonel-2-weakened": {
+      "sheet": "leonel-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 187,
+      "root": 96,
+      "foot": 178
+    },
+    "leonel-2-dead": {
+      "sheet": "leonel-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 187,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-1-idle": {
+      "sheet": "arkein-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 151.652,
+      "root": 113.563,
+      "foot": 178
+    },
+    "arkein-1-windup": {
+      "sheet": "arkein-actions",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-1-attack": {
+      "sheet": "arkein-actions",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-1-recover": {
+      "sheet": "arkein-actions",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-1-transition": {
+      "sheet": "arkein-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 218,
+      "root": 96,
+      "foot": 180
+    },
+    "arkein-1-weakened": {
+      "sheet": "arkein-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-1-dead": {
+      "sheet": "arkein-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-2-idle": {
+      "sheet": "arkein-gait",
+      "row": 5,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 151.652,
+      "root": 126.5,
+      "foot": 178
+    },
+    "arkein-2-windup": {
+      "sheet": "arkein-phase2-attack",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 207,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-2-attack": {
+      "sheet": "arkein-phase2-attack",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 207,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-2-recover": {
+      "sheet": "arkein-phase2-attack",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 207,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-2-transition": {
+      "sheet": "arkein-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 218,
+      "root": 96,
+      "foot": 180
+    },
+    "arkein-2-weakened": {
+      "sheet": "arkein-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "arkein-2-dead": {
+      "sheet": "arkein-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 218,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-1-idle": {
+      "sheet": "neris-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 124.586,
+      "root": 116.692,
+      "foot": 180
+    },
+    "neris-1-windup": {
+      "sheet": "neris-actions",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-1-attack": {
+      "sheet": "neris-actions",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-1-recover": {
+      "sheet": "neris-actions",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-1-transition": {
+      "sheet": "neris-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-1-weakened": {
+      "sheet": "neris-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 163,
+      "root": 96,
+      "foot": 174
+    },
+    "neris-1-dead": {
+      "sheet": "neris-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 163,
+      "root": 96,
+      "foot": 176
+    },
+    "neris-2-idle": {
+      "sheet": "neris-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 124.586,
+      "root": 116.692,
+      "foot": 180
+    },
+    "neris-2-windup": {
+      "sheet": "neris-actions",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-2-attack": {
+      "sheet": "neris-actions",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-2-recover": {
+      "sheet": "neris-actions",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-2-transition": {
+      "sheet": "neris-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 163,
+      "root": 96,
+      "foot": 179
+    },
+    "neris-2-weakened": {
+      "sheet": "neris-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 163,
+      "root": 96,
+      "foot": 174
+    },
+    "neris-2-dead": {
+      "sheet": "neris-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 163,
+      "root": 96,
+      "foot": 176
+    },
+    "carillon-1-idle": {
+      "sheet": "carillon-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 147.273,
+      "root": 101.278,
+      "foot": 179
+    },
+    "carillon-1-windup": {
+      "sheet": "carillon-actions",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-1-attack": {
+      "sheet": "carillon-actions",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-1-recover": {
+      "sheet": "carillon-actions",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-1-transition": {
+      "sheet": "carillon-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-1-weakened": {
+      "sheet": "carillon-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 210,
+      "root": 96,
+      "foot": 178
+    },
+    "carillon-1-dead": {
+      "sheet": "carillon-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 210,
+      "root": 96,
+      "foot": 178
+    },
+    "carillon-2-idle": {
+      "sheet": "carillon-gait",
+      "row": 1,
+      "col": 1,
+      "frame": 7,
+      "role": "walk",
+      "size": 147.273,
+      "root": 101.278,
+      "foot": 179
+    },
+    "carillon-2-windup": {
+      "sheet": "carillon-actions",
+      "row": 0,
+      "col": 1,
+      "frame": 1,
+      "role": "prepare",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-2-attack": {
+      "sheet": "carillon-actions",
+      "row": 1,
+      "col": 0,
+      "frame": 8,
+      "role": "inertia",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-2-recover": {
+      "sheet": "carillon-actions",
+      "row": 1,
+      "col": 6,
+      "frame": 14,
+      "role": "recover",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-2-transition": {
+      "sheet": "carillon-motion",
+      "row": 8,
+      "col": 1,
+      "role": "transition",
+      "size": 210,
+      "root": 96,
+      "foot": 179
+    },
+    "carillon-2-weakened": {
+      "sheet": "carillon-motion",
+      "row": 8,
+      "col": 2,
+      "role": "weakened",
+      "size": 210,
+      "root": 96,
+      "foot": 178
+    },
+    "carillon-2-dead": {
+      "sheet": "carillon-motion",
+      "row": 8,
+      "col": 4,
+      "role": "death",
+      "size": 210,
+      "root": 96,
+      "foot": 178
+    }
+  }
+}

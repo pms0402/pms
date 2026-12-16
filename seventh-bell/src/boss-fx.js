@@ -1,3 +1,4 @@
+import {bragPreparation,bragSteelEffect,bragFieldEffect} from './brag-renderer.js';
 import {mariePreparation,marieFieldEffect} from './marie-renderer.js';
 import {edranSteelEffect} from './edran-renderer.js';
 import {BOSS_INKS,inks} from './boss-pixels.js';
@@ -26,6 +27,7 @@ function capsule(c,a,b,r,p,active,fade=1){const dx=b.x-a.x,dy=b.y-a.y,len=Math.h
 function followupCharge(e,a){if(e.state!=='attack')return null;const t=e.t*BOSS_ATTACK_RATE;if(e.miniboss&&a.kind==='double'){const remaining=a.active*.57-e.t;return remaining>0&&remaining<attackSeconds(.2)?1-remaining/attackSeconds(.2):null;}
  const periods={knightThree:[.73,.3,3],royalProcession:[.8,.35,3],royalFour:[.76,.33,4]};if(periods[e.pattern]){const[period,impact,count]=periods[e.pattern],beat=Math.min(count-1,Math.floor(t/period)),local=t-beat*period;return local<impact?local/impact:null;}if(e.pattern==='royalFirst'&&t>=.38&&t<.68)return(t-.38)/.3;if(e.pattern==='royalGuard'&&e.counterAt!==undefined&&e.t<e.counterAt)return 1-(e.counterAt-e.t)/attackSeconds(.6);if(e.pattern==='seventhPeal'){const period=e.pealInterval||.85,beat=Math.max(0,Math.floor((t-.2)/period)+1),remaining=.2+beat*period-t;return beat<7&&remaining>0&&remaining<.24?1-remaining/.24:null;}return null;}
 export function bossPreparation(r,e){
+ if(bragPreparation(r,e))return true;
  if(mariePreparation(r,e))return true;
  if((!e.boss&&!e.miniboss)||e.dead)return false;
  const d=e.miniboss?MINIBOSSES[e.type].attacks[e.attackIndex]:BOSS_ACTIONS[e.pattern];if(!d)return false;
@@ -36,7 +38,7 @@ export function bossPreparation(r,e){
  detailedCharge(r,e,tip,progress);return true;
 }
 
-export function bossSteelEffect(r,e){if(edranSteelEffect(r,e))return;const s=e.steel;if(!s||s.life<=0||e.dead)return;const c=r.c,p=palette(e.miniboss?e.type:e.id||'carillon'),fade=clamp(s.life/(s.max||.14));c.save();detailedSteel(r,e,s,fade);
+export function bossSteelEffect(r,e){if(bragSteelEffect(r,e))return;if(edranSteelEffect(r,e))return;const s=e.steel;if(!s||s.life<=0||e.dead)return;const c=r.c,p=palette(e.miniboss?e.type:e.id||'carillon'),fade=clamp(s.life/(s.max||.14));c.save();detailedSteel(r,e,s,fade);
  if(e.miniboss){const dx=s.bx-s.ax,dy=s.by-s.ay,length=Math.hypot(dx,dy)||1,nx=-dy/length,ny=dx/length;colour(c,p[0],fade*.8);for(let n=1;n<=5;n++){const x=s.ax+dx*n/6,y=s.ay+dy*n/6;if(e.type==='rook'||e.type==='ballast'){for(const side of[-1,1]){line(c,x+nx*side*7,y+ny*side*7,x+nx*side*3+dx/length*2,y+ny*side*3+dy/length*2);}}else if(['censer','pendulum'].includes(e.type)){line(c,x-nx*2,y-ny*2,x+nx*2+dx/length*2,y+ny*2+dy/length*2);line(c,x+nx*2+dx/length*2,y+ny*2+dy/length*2,x-nx*2+dx/length*4,y-ny*2+dy/length*4);}}
   if(e.type==='censer')art(c,2,0,s.bx,s.by,12,12);if(e.type==='pendulum')art(c,2,3,s.bx,s.by,12,12);if(e.type==='folio')art(c,3,0,(s.ax+s.bx)/2,(s.ay+s.by)/2,19,10);
  }
@@ -51,7 +53,7 @@ function inkBlades(c,f,p,time){veil(c,f,p,.16);for(let n=0;n<4;n++){const x=f.x+
 
 // Rectangle-shaped hazards keep their exact collision footprint. The marks,
 // embers, pages and rays are all clipped to it, rather than replacing its range.
-export function bossFieldEffect(r,f){if(marieFieldEffect(r,f))return true;if(!PALETTES[f.owner])return false;const c=r.c,p=palette(f.owner),active=fieldActive(f),progress=clamp(f.age/Math.max(.001,f.warning)),time=r.g.clock;c.save();
+export function bossFieldEffect(r,f){if(bragFieldEffect(r,f))return true;if(marieFieldEffect(r,f))return true;if(!PALETTES[f.owner])return false;const c=r.c,p=palette(f.owner),active=fieldActive(f),progress=clamp(f.age/Math.max(.001,f.warning)),time=r.g.clock;c.save();
  if(Number.isFinite(f.w)&&Number.isFinite(f.h)&&detailedField(r,f,active,progress)){c.restore();return true;}
  if(f.kind==='ring'){if(active)detailedRing(r,f);c.restore();return true;}
  if(['bladeEcho','beam','ropeOrbit'].includes(f.kind)){const clip=f.kind==='bladeEcho'?1:projectileWallTime(r.g,{radius:1},f.ax,f.ay,f.bx,f.by),a={x:f.ax,y:f.ay},b={x:f.ax+(f.bx-f.ax)*clip,y:f.ay+(f.by-f.ay)*clip};

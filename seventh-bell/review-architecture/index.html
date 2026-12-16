@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#121d25">
+<link rel="icon" href="data:,">
+<title>잔향 · 건물과 소품 재질 비교</title>
+<style>
+:root{color-scheme:dark;--bg:#121d25;--panel:#1c2931;--line:#46565a;--ink:#dedbc4;--muted:#aeb8b0;--gold:#c6b285}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 system-ui,sans-serif}main{max-width:1680px;margin:auto;padding:26px 24px 44px}a{color:var(--gold)}h1{font-size:29px;line-height:1.45;margin:24px 0 12px}p{max-width:1120px;color:var(--muted)}button,select{min-height:44px;font:inherit;color:var(--ink);background:var(--panel);border:1px solid #738488;padding:8px 12px}button{cursor:pointer}button:hover,select:hover{border-color:var(--gold)}a:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:24px 0 12px}.controls label{display:flex;flex-wrap:wrap;align-items:center;gap:10px}select{max-width:100%}.count{color:var(--muted);font-size:13px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}figure{margin:0;min-width:0}figcaption{margin:8px 0;color:var(--gold)}.image-box{position:relative;aspect-ratio:16/9;background:#0c151c;border:1px solid var(--line);overflow:hidden}.image-box img{display:block;width:100%;height:100%;image-rendering:pixelated;object-fit:contain}.image-box p{position:absolute;inset:0;display:grid;place-content:center;margin:0;padding:22px;text-align:center}.original{display:inline-block;min-height:40px;padding:6px 0;font-size:13px}.note{padding:14px 18px;margin:22px 0;background:var(--panel);border-left:2px solid #91805c}.note p{margin:4px 0 8px}details{margin-top:22px}summary{cursor:pointer;min-height:44px;padding:8px 0;color:var(--gold)}.links{display:flex;flex-wrap:wrap;gap:8px 22px}.facts{padding:0;display:flex;flex-wrap:wrap;gap:7px 24px;list-style:none;color:var(--muted);font-size:13px}.facts b{color:var(--ink);font-weight:500}[hidden]{display:none!important}@media(max-width:760px){main{padding:18px 12px 30px}.pair{grid-template-columns:1fr;gap:8px}h1{font-size:24px}.controls{gap:8px}.controls label{width:100%}.controls select{flex:1;min-width:0}}
+</style>
+</head>
+<body><main>
+<a href="../">게임으로 돌아가기</a>
+<h1>문과 가구, 목재의 재질</h1>
+<p>큰 문과 목재 구조물은 원화를 다시 제작하고, 책장과 화물은 픽셀 크기와 명암을 정리했습니다. 물체 배치는 그대로 두고 주변 인물·지형과 함께 비교합니다.</p>
+<ul class="facts"><li><b>비교</b> 8곳</li><li><b>수정 전</b> 0.24.0</li><li><b>원본 화면</b> 800×450</li></ul>
+<div class="controls"><label>비교할 장소 <select id="scene" aria-label="건물과 소품 재질 비교 장소"></select></label><button id="previous" type="button" aria-label="이전 장소">← 이전</button><button id="next" type="button" aria-label="다음 장소">다음 →</button><span id="count" class="count" aria-live="polite"></span></div>
+<p id="description" aria-live="polite"></p>
+<div class="pair">
+<figure><figcaption>수정 전 · 0.24.0</figcaption><div class="image-box"><img id="before-image" width="800" height="450" alt=""><p id="before-error" hidden>이 장면의 이미지를 불러오지 못했습니다.</p></div><a id="before-original" class="original" target="_blank" rel="noopener">수정 전 원본 PNG 보기 ↗</a></figure>
+<figure><figcaption>수정 후</figcaption><div class="image-box"><img id="after-image" width="800" height="450" alt=""><p id="after-error" hidden>이 장면의 이미지를 불러오지 못했습니다.</p></div><a id="after-original" class="original" target="_blank" rel="noopener">수정 후 원본 PNG 보기 ↗</a></figure>
+</div>
+<div class="note"><p>실제 게임 캔버스를 같은 카메라·플레이어 위치·게임 시각으로 고정해 촬영합니다. 일반 적은 재질을 함께 볼 수 있도록 남기고, 중간보스와 함정은 제외한 정지 화면입니다.</p><p>물체의 위치와 표시 크기, 걸을 수 있는 바닥의 색·모양은 유지합니다. 문과 구조물의 새 원화, 가구의 픽셀·색 처리, 가까운 배경 장식의 투명도를 비교합니다.</p></div>
+<p id="visual-note">항구·종탑의 문은 돌 블록, 나무판, 철제 테두리가 구분되도록 다시 그렸습니다. 폐광 지지대와 절벽 기둥도 목재 이음새가 또렷해졌습니다. 책장·화물·작은 소품은 기존 원화의 색·출력·투명도를 정리했습니다.</p>
+<details><summary>수정 범위와 촬영 기록</summary><p>선택한 8곳의 재질을 살피는 자료입니다. 이동 능력과 통로가 열린 촬영 상태를 사용하며, 모든 진행 상태의 화면이나 일반 전투·보스전 클리어를 확인한 기록은 아닙니다.</p><nav class="links"><a href="NOTES.md">변경·촬영 메모</a><a href="before-report.json">수정 전 촬영 기록</a><a href="after-report.json">수정 후 촬영 기록</a></nav></details>
+</main>
+<script type="module">
+const scenes=[
+ ['harbor-door','항구 · 출입문','문과 정비대의 테두리, 금속·목재의 명암을 주변 인물과 함께 비교합니다.'],
+ ['archive-shelf','서고 · 상층 책장','책장의 나무 틀과 책등이 뒤쪽 벽과 구분되는 정도를 봐 주세요.'],
+ ['archive-lower','서고 · 낮은 서가','낮은 길의 서가와 바닥이 맞닿는 부분, 책장 안쪽의 명암을 비교합니다.'],
+ ['foundry-gate','제철도시 · 정비대와 문','정비대와 봉쇄문의 금속 테두리, 주변 벽의 픽셀 크기를 함께 살펴봅니다.'],
+ ['dock-cargo','항구 · 화물','쌓인 화물의 나무판과 모서리, 가까운 배경 장식의 선명도를 비교합니다.'],
+ ['tower-door','종탑 · 귀환문','귀환문과 승강장 주변에서 금속과 돌의 색, 윤곽을 비교합니다.'],
+ ['mine-support','폐광 · 목재 지지대','목재 지지대의 결과 이음새가 주변 암벽과 어울리는지 살펴봅니다.'],
+ ['cliff-post','절벽 · 다리 기둥','다리와 기둥의 목재 결, 밝은 면과 그림자의 경계를 비교합니다.']
+];
+const $=id=>document.getElementById(id),select=$('scene');
+for(const[id,name]of scenes){const option=document.createElement('option');option.value=id;option.textContent=name;select.append(option);}
+select.value=scenes.some(s=>s[0]===location.hash.slice(1))?location.hash.slice(1):'harbor-door';
+function show(){
+ const scene=scenes.find(s=>s[0]===select.value),index=scenes.indexOf(scene);
+ $('description').textContent=scene[2];$('count').textContent=`${index+1} / ${scenes.length}`;
+ for(const kind of['before','after']){
+  const img=$(kind+'-image'),error=$(kind+'-error'),path=`${kind}-${scene[0]}.png`;
+  error.hidden=true;img.hidden=false;img.alt=`${scene[1]} · ${kind==='before'?'수정 전':'수정 후'}`;
+  img.onload=()=>{error.hidden=true;img.hidden=false;};img.onerror=()=>{img.hidden=true;error.hidden=false;};
+  img.src=path;$(kind+'-original').href=path;
+ }
+ history.replaceState(null,'','#'+scene[0]);
+}
+select.onchange=show;
+for(const[id,step]of[['previous',-1],['next',1]])$(id).onclick=()=>{select.value=scenes[(scenes.findIndex(s=>s[0]===select.value)+step+scenes.length)%scenes.length][0];show();};
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(scenes.some(s=>s[0]===id)){select.value=id;show();}});
+show();
+</script>
+</body>
+</html>

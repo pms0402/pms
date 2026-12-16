@@ -1,6 +1,12 @@
 # 잔향: 일곱 번째 종
 
-**ECHOES OF THE SEVENTH BELL · 0.24.0**
+**ECHOES OF THE SEVENTH BELL · 0.25.0**
+
+0.25.0은 브라그의 본체와 공격 동작, 흐릿하게 보이던 연결 구간의 건축 소품을 다듬는다. 새 시트의 망치 공격 16자세와 거리 기반 보행 24자세를 사용하고, 손·망치·발의 기준점을 맞췄다. 망치 적중·빗나감, 쇠사슬, 쇳물, 금속 파편, 과열에는 서로 다른 소리를 연결했다. 기존 공격의 시각·범위·피해·체력과 다른 보스·저장은 유지한다. [브라그의 같은 장면 전후 재생](review-brag/index.html), [검증 범위와 남은 부분](review-brag/NOTES.md).
+
+문·광산 지지대·부두 시설 등은 새 원화 두 시트로 교체하고, 소품과 캐릭터가 같은 색상표와 한 픽셀 격자에서 보이도록 출력한다. 멀지 않은 서가·화물·조형물은 투명도를 높여 재질이 희게 뜨는 느낌을 줄였다. 낡은 바닥 타일의 색과 기존 배치는 유지했다. [여덟 장소의 같은 카메라 전후 화면](review-architecture/index.html), [재질 수정 범위](review-architecture/NOTES.md).
+
+브라그의 원본 176자세 중 경계가 잘린 쇠사슬 두 자세는 실전에 사용하지 않는다. 2페이즈의 본체 변화는 주로 열 배출구에 나타나며, 얼굴과 옷 주름의 작은 차이까지 모두 없앤 상태는 아니다. 브라우저 검증의 WebKit은 Linux 실행 결과이며 실제 iPad Safari 하드웨어 검증을 뜻하지 않는다.
 
 0.24.0은 일곱 지역과 여섯 연결 통로의 배치를 정리한다. 원화는 유지하고 문·안내인·정비대·상자·호출기가 겹치던 위치와 공중에 남은 장식을 옮겼다. 성당 연결 발판과 네 상층 도착층을 정리하고, 절벽 소품은 실제 도보선 아래로 배치한다. 같은 등불을 영구 발판 아래에 연결했다. 기존 체크포인트·보상·기계·저장 키를 유지하며, 옮긴 문과 겹치는 예전 저장 위치만 가까운 바닥으로 보정한다. [같은 카메라의 25곳 전후 화면](review-layout/index.html), [확인 범위](review-layout/NOTES.md).
 
@@ -36,9 +42,14 @@
 npm ci --no-audit --no-fund
 cd seventh-bell
 npm run dev                 # http://localhost:4191/
-npm test                    # 414개 전투·지형·저장·프레임 복구 검사
+npm test                    # 전투·지형·저장·프레임 복구 검사
 npm run test:death-coins     # 실제 적에게 사망 → 부활·귀환 → 저장된 동전 1회 회수
-npm run test:loading         # 준비 파일·3,688칸/배경 픽셀·재접속 캐시·저장 차단
+npm run test:loading         # 준비 파일·배경 픽셀·재접속 캐시·저장 차단
+npm run test:brag            # 브라그 15장면·새 시트·키보드/터치·원래 판정과 픽셀 출력
+npm run test:brag-audio      # 여섯 공격 신호·기존 소리 보존
+npm run test:architecture    # 소품 재질·정수 픽셀 출력·바닥 색 보존
+npm run review:brag          # 같은 입력의 브라그 전후 영상 촬영
+npm run review:architecture  # 같은 카메라의 건축 소품 전후 촬영
 npm run test:marie           # 마리에 13장면·두 페이즈·몸체/발 기준·키보드/터치·렌더 예산
 npm run test:marie-audio     # 다섯 시전 소리·침묵 중 배경음 억제·전투 신호 보존
 npm run test:layout          # 키보드·터치의 호출/탑승·문·인물 선택·상자 보상·재접속

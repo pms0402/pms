@@ -1,0 +1,663 @@
+{
+  "baseline": {
+    "version": "0.24.0",
+    "commit": "a74892397414ddec4d354adb4211500cebb969e9"
+  },
+  "current": {
+    "version": "0.25.0",
+    "state": "working-tree"
+  },
+  "method": {
+    "simulationHz": 120,
+    "captureFps": 24,
+    "nativeCanvas": {
+      "width": 1040,
+      "height": 420
+    },
+    "export": {
+      "width": 2080,
+      "height": 840,
+      "scale": 2,
+      "resampling": "nearest"
+    },
+    "comparedFields": [
+      "id",
+      "phase",
+      "pattern",
+      "frames",
+      "seconds",
+      "events",
+      "births",
+      "balance",
+      "camera",
+      "inputs",
+      "fixture",
+      "hash"
+    ],
+    "traceHashAlgorithm": "SHA-256",
+    "traceHashMeaning": "Actual 120 Hz gameplay state, excluding sprite pose metadata",
+    "spritePoseMetadata": "Changed intentionally; not used as proof of gameplay equality",
+    "fixture": "Invulnerable player; ordinary enemies, minibosses and traps removed; same existing ground and inputs. This is not a normal-health clear."
+  },
+  "summary": {
+    "cases": 15,
+    "exact": 15,
+    "allExact": true,
+    "framesPerVersion": 2065,
+    "secondsPerVersion": 86
+  },
+  "cases": [
+    {
+      "id": "anvilStrike-p1",
+      "phase": 1,
+      "pattern": "anvilStrike",
+      "frames": 96,
+      "seconds": 4,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "7bf36f4b9a4b8e8c0a19b9c78225b4360eed5fc33fbc23c377f99df5274940ac",
+      "afterHash": "7bf36f4b9a4b8e8c0a19b9c78225b4360eed5fc33fbc23c377f99df5274940ac",
+      "events": 2,
+      "births": 0,
+      "beforeKeyFrames": [
+        14,
+        23,
+        32,
+        33,
+        36
+      ],
+      "afterKeyFrames": [
+        14,
+        23,
+        32,
+        33,
+        36
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "anvilStrike-p2",
+      "phase": 2,
+      "pattern": "anvilStrike",
+      "frames": 96,
+      "seconds": 4,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "97a94cf4134afeed18f5cac3a9cb1b3652b14a539bd4994620ced34fce9d363f",
+      "afterHash": "97a94cf4134afeed18f5cac3a9cb1b3652b14a539bd4994620ced34fce9d363f",
+      "events": 2,
+      "births": 0,
+      "beforeKeyFrames": [
+        14,
+        23,
+        32,
+        33,
+        36
+      ],
+      "afterKeyFrames": [
+        14,
+        23,
+        32,
+        33,
+        36
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "chainCast-p1",
+      "phase": 1,
+      "pattern": "chainCast",
+      "frames": 168,
+      "seconds": 7,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "2484883bdec47309d205a4ee249d7e86c62a6b700c9050dcbc2e8cf139313fcd",
+      "afterHash": "2484883bdec47309d205a4ee249d7e86c62a6b700c9050dcbc2e8cf139313fcd",
+      "events": 1,
+      "births": 1,
+      "beforeKeyFrames": [
+        13,
+        21,
+        28,
+        29,
+        35
+      ],
+      "afterKeyFrames": [
+        13,
+        21,
+        28,
+        29,
+        35
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "chainCast-p2",
+      "phase": 2,
+      "pattern": "chainCast",
+      "frames": 168,
+      "seconds": 7,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "af2fc19e49244bf6227551abcbe4c8ce8b11dbe59d5352feb997df0189a4f46c",
+      "afterHash": "af2fc19e49244bf6227551abcbe4c8ce8b11dbe59d5352feb997df0189a4f46c",
+      "events": 1,
+      "births": 1,
+      "beforeKeyFrames": [
+        13,
+        21,
+        28,
+        29,
+        35
+      ],
+      "afterKeyFrames": [
+        13,
+        21,
+        28,
+        29,
+        35
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "moltenFlow-p1",
+      "phase": 1,
+      "pattern": "moltenFlow",
+      "frames": 204,
+      "seconds": 8.5,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "9fcf2558b3d3e524638f89cb67d9f05b1087cbb4c86e72cc0525aa6269aae153",
+      "afterHash": "9fcf2558b3d3e524638f89cb67d9f05b1087cbb4c86e72cc0525aa6269aae153",
+      "events": 1,
+      "births": 0,
+      "beforeKeyFrames": [
+        17,
+        27,
+        36,
+        37,
+        44
+      ],
+      "afterKeyFrames": [
+        17,
+        27,
+        36,
+        37,
+        44
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "moltenFlow-p2",
+      "phase": 2,
+      "pattern": "moltenFlow",
+      "frames": 204,
+      "seconds": 8.5,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "39a2aae001c8f44afb5429c49784e3eaf6f4e2b03bd53c9416fcba3ea11d1d5b",
+      "afterHash": "39a2aae001c8f44afb5429c49784e3eaf6f4e2b03bd53c9416fcba3ea11d1d5b",
+      "events": 1,
+      "births": 0,
+      "beforeKeyFrames": [
+        17,
+        27,
+        36,
+        37,
+        44
+      ],
+      "afterKeyFrames": [
+        17,
+        27,
+        36,
+        37,
+        44
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "metalSpray-p1",
+      "phase": 1,
+      "pattern": "metalSpray",
+      "frames": 120,
+      "seconds": 5,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "e0b9dbea0da4999f7ca9737c9f69cfece16ec4e6632538869bf727b9770e5cb0",
+      "afterHash": "e0b9dbea0da4999f7ca9737c9f69cfece16ec4e6632538869bf727b9770e5cb0",
+      "events": 5,
+      "births": 5,
+      "beforeKeyFrames": [
+        14,
+        22,
+        30,
+        31,
+        36
+      ],
+      "afterKeyFrames": [
+        14,
+        22,
+        30,
+        31,
+        36
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "metalSpray-p2",
+      "phase": 2,
+      "pattern": "metalSpray",
+      "frames": 120,
+      "seconds": 5,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "ab1d1d03bdef8f20b180b7dfc99b189f32d9d74f6242bb2ffc8c69c1fcfaccb1",
+      "afterHash": "ab1d1d03bdef8f20b180b7dfc99b189f32d9d74f6242bb2ffc8c69c1fcfaccb1",
+      "events": 5,
+      "births": 5,
+      "beforeKeyFrames": [
+        14,
+        22,
+        30,
+        31,
+        36
+      ],
+      "afterKeyFrames": [
+        14,
+        22,
+        30,
+        31,
+        36
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "overheat-p1",
+      "phase": 1,
+      "pattern": "overheat",
+      "frames": 204,
+      "seconds": 8.5,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "84fa571d91c8817f36a03a4e151962c5c5a604893d9d53aec3d46edbf2fc935b",
+      "afterHash": "84fa571d91c8817f36a03a4e151962c5c5a604893d9d53aec3d46edbf2fc935b",
+      "events": 1,
+      "births": 0,
+      "beforeKeyFrames": [
+        15,
+        24,
+        33,
+        34,
+        39
+      ],
+      "afterKeyFrames": [
+        15,
+        24,
+        33,
+        34,
+        39
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "overheat-p2",
+      "phase": 2,
+      "pattern": "overheat",
+      "frames": 204,
+      "seconds": 8.5,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "455badc45feb5e60de7ce5978e8fe484eb6655fea39d4566570fe6e36c12114e",
+      "afterHash": "455badc45feb5e60de7ce5978e8fe484eb6655fea39d4566570fe6e36c12114e",
+      "events": 1,
+      "births": 0,
+      "beforeKeyFrames": [
+        15,
+        24,
+        33,
+        34,
+        39
+      ],
+      "afterKeyFrames": [
+        15,
+        24,
+        33,
+        34,
+        39
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "transition",
+      "phase": 1,
+      "frames": 63,
+      "seconds": 2.6,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "24d058a6a6fcc328494d7809ea3371183669c8b3da11b71d67fed77fd27066e6",
+      "afterHash": "24d058a6a6fcc328494d7809ea3371183669c8b3da11b71d67fed77fd27066e6",
+      "events": 0,
+      "births": 0,
+      "beforeKeyFrames": [
+        1,
+        8,
+        16,
+        26,
+        37
+      ],
+      "afterKeyFrames": [
+        1,
+        8,
+        16,
+        26,
+        37
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "walk-p1",
+      "phase": 1,
+      "frames": 77,
+      "seconds": 3.2,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "6f78391d7c36089b235c40974f21dc08c468324ea95ce2525308df7fd5303d01",
+      "afterHash": "6f78391d7c36089b235c40974f21dc08c468324ea95ce2525308df7fd5303d01",
+      "events": 0,
+      "births": 0,
+      "beforeKeyFrames": [
+        7,
+        23,
+        38,
+        53,
+        69
+      ],
+      "afterKeyFrames": [
+        7,
+        23,
+        38,
+        53,
+        69
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "walk-p2",
+      "phase": 2,
+      "frames": 77,
+      "seconds": 3.2,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "eddfdeb40429e638534f58aa466367f9b281cb51a1d2ca3e2c01bc0f820914ad",
+      "afterHash": "eddfdeb40429e638534f58aa466367f9b281cb51a1d2ca3e2c01bc0f820914ad",
+      "events": 0,
+      "births": 0,
+      "beforeKeyFrames": [
+        7,
+        23,
+        38,
+        53,
+        69
+      ],
+      "afterKeyFrames": [
+        7,
+        23,
+        38,
+        53,
+        69
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "coolant",
+      "phase": 2,
+      "pattern": "overheat",
+      "frames": 120,
+      "seconds": 5,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "ed708fccd3db78b05694b499baf7c01b1ea1146f132f163a05ba20c937820dd9",
+      "afterHash": "ed708fccd3db78b05694b499baf7c01b1ea1146f132f163a05ba20c937820dd9",
+      "events": 1,
+      "births": 0,
+      "beforeKeyFrames": [
+        15,
+        24,
+        33,
+        34,
+        39
+      ],
+      "afterKeyFrames": [
+        15,
+        24,
+        33,
+        34,
+        39
+      ],
+      "poseMetadataChanged": true
+    },
+    {
+      "id": "phaseTwoChain",
+      "phase": 2,
+      "pattern": "chainCast",
+      "frames": 144,
+      "seconds": 6,
+      "checks": {
+        "id": true,
+        "phase": true,
+        "pattern": true,
+        "frames": true,
+        "seconds": true,
+        "events": true,
+        "births": true,
+        "balance": true,
+        "camera": true,
+        "inputs": true,
+        "fixture": true,
+        "hash": true
+      },
+      "exact": true,
+      "beforeHash": "526fb99eae6b7045e3bf09f887a25231c86a3d85b87ea6f4f80c49b17d0979cc",
+      "afterHash": "526fb99eae6b7045e3bf09f887a25231c86a3d85b87ea6f4f80c49b17d0979cc",
+      "events": 3,
+      "births": 1,
+      "beforeKeyFrames": [
+        91,
+        21,
+        28,
+        29,
+        35
+      ],
+      "afterKeyFrames": [
+        91,
+        21,
+        28,
+        29,
+        35
+      ],
+      "poseMetadataChanged": true
+    }
+  ]
+}

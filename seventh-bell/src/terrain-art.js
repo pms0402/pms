@@ -33,7 +33,7 @@ export function terrainArt(r,q,{wall=false}={}){
   for(let x=Math.max(Math.floor(q.x/128)*128,Math.floor(r.x/128)*128);x<Math.min(q.x+q.w,r.x+r.width+128);x+=128)
    for(let y=q.y+Math.max(0,Math.floor((r.y-q.y)/128))*128;y<bottom;y+=128){
     if(sheet==='masonry'&&col===0){const variant=terrainVariant(Math.floor(x/128),Math.floor(y/128));drawCell(c,'weathered-stone',variant%3,Math.floor(variant/3),x,y);}
-    else drawCell(c,sheet,col,row,x,y);
+    else drawCell(c,sheet,col,row,x,y,128,128);
    }
  }
  c.restore();
