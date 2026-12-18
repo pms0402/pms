@@ -12,8 +12,9 @@ import statistics
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = [
     ('patrol-coherent', 6, 8, 128, 64, 120, (0, 0)),
-    ('patrol-coherent-actions', 6, 4, 128, 64, 120, (0, 0)),
+    ('patrol-coherent-play', 8, 4, 128, 64, 120, (3, 0)),
     ('hero-air', 6, 4, 128, 64, 120, (3, 5)),
+    ('hero-stride', 8, 2, 128, 64, 120, (0, 0)),
 ]
 
 # Landmark windows were placed on the visible closed right fists, not inferred
@@ -23,6 +24,19 @@ HERO_FIST_TARGETS = [
     [(179,103),(179,109),(179,117),(180,123),(178,135),(171,141)],
     [(175,140),(175,145),(176,155),(174,148),(173,143),(174,130)],
     [(170,125),(175,112),(173,114),(172,122),(174,127),(170,125)],
+]
+
+# Right glove centres on the new body-only patrol sheet. Steel is a separate
+# existing game sprite: its dimensions cannot change with the body drawing.
+PATROL_FIST_TARGETS = [
+    [(115,140),(115,141),(116,140),(116,139),(116,141),(115,141),(116,140),(117,139)],
+    [(113,139),(102,120),(78,108),(168,101),(174,102),(174,103),(128,131),(115,139)],
+    [(113,140),(99,110),(88,57),(155,145),(165,161),(166,166),(127,135),(114,139)],
+    [(113,141),(112,142),(110,143),(112,144),(111,141),(91,140),(113,141),(113,140)],
+]
+HERO_STRIDE_FIST_TARGETS = [
+    [(146,169),(146,169),(147,168),(148,167),(148,169),(148,169),(149,168),(149,167)],
+    [(137,189),(142,186),(146,181),(148,172),(138,190),(142,187),(147,182),(148,175)],
 ]
 
 
@@ -98,9 +112,16 @@ def main():
         height = neutral_sole-neutral_top
         scale = 60/height
         hero = name == 'hero-air'
+        stride = name == 'hero-stride'
         axis = head_centre(neutral, hero)-3/scale
         cells, bounds, margins, hands, crowns = [], [], [], [], []
+        # Two anatomical reference contacts, not per-frame bounding-box fits.
+        # The run drawings are slightly larger in the source; register once.
+        run_contact = box(source[1][0][4]) if stride else None
+        run_floor = max(box(source[1][c][4])[3] for c in [0,4]) if stride else None
+        row_scales = [scale, 60/(run_contact[3]-run_contact[1])] if stride else [scale]*rows
         for row, line in enumerate(source):
+            scale = row_scales[row]
             cr, br, mr, hr, tr = [], [], [], [], []
             for col, (fx,fy,cw,ch,p) in enumerate(line):
                 left, top, right, sole = box(p)
@@ -109,22 +130,29 @@ def main():
                 airborne = hero and row < 2
                 centre = head_centre(p, True)-3/scale if airborne else axis
                 anchor = top+height if airborne else sole
+                if stride and row == 1:
+                    anchor = run_floor  # fixed floor, flight legs fold above it
                 cr.append([fx+left,fy+top,right-left,sole-top,fx+centre,fy+anchor])
                 convert = lambda q:[round(root+(q[0]-centre)*scale,3),round(foot+(q[1]-anchor)*scale,3)]
                 br.append([round(root+(left-centre)*scale,3),round(foot+(top-anchor)*scale,3),
                            round((right-left)*scale,3),round((sole-top)*scale,3)])
                 mr.append([left,top,cw-right,ch-sole])
                 tr.append(convert((head_centre(p,hero),top)))
-                if hero:
-                    hr.append(convert(fist(p,HERO_FIST_TARGETS[row][col])))
+                if hero or stride or name == 'patrol-coherent-play':
+                    targets = HERO_FIST_TARGETS if hero else HERO_STRIDE_FIST_TARGETS if stride else PATROL_FIST_TARGETS
+                    target = targets[row][col]
+                    grip = min(p,key=lambda q:(q[0]-target[0])**2+(q[1]-target[1])**2) if stride else fist(p,target)
+                    hr.append(convert(grip))
             cells.append(cr); bounds.append(br); margins.append(mr); crowns.append(tr)
-            if hero:
+            if hero or stride or name == 'patrol-coherent-play':
                 hands.append(hr)
-        layouts[name] = {'scale':scale,'bottom':foot,'cells':cells}
+        layouts[name] = {'scale':row_scales[0],'bottom':foot,'cells':cells}
+        if stride:
+            layouts[name]['scales'] = row_scales
         rig = {'cols':cols,'rows':rows,'coordinateSize':size,'size':size,
                'root':root,'foot':foot,'bounds':bounds,'crowns':crowns,
                'sourceMargins':margins,'neutral':list(neutral_at),'neutralHeight':60}
-        if hero:
+        if hero or stride or name == 'patrol-coherent-play':
             rig['hands'] = hands
         if name == 'patrol-coherent':
             rig['excluded'] = [[7,5]]

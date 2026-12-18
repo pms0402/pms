@@ -1,9 +1,9 @@
 {
   "baseline": {
-    "version": "0.25.1",
-    "commit": "96570d0e45ce643dec4bc1794e9c8aaabc32ab61"
+    "version": "0.26.0",
+    "commit": "a1fdb5a92e82e424915c70676d650f993dc29589"
   },
-  "version": "0.26.0",
+  "version": "0.26.1",
   "worldGeometryEqual": true,
   "worldPatchPixelsEqual": [
     "floor",

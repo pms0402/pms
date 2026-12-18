@@ -20137,12 +20137,12 @@
     {
       "id": "walk",
       "tick": 72,
-      "imageSha256": "d901f04304fbd26d287c282ebbbf7652a11c0580e70fe090172e2630c7f621da"
+      "imageSha256": "3c194a9e4f48ab7085bf68b72149c305089e85d2f0f57b8fdfefa7a4700d01a3"
     },
     {
       "id": "run",
       "tick": 144,
-      "imageSha256": "f05b6bb6d98486f87a821d3ffd425cb6bb2b5dd51e6cf7733f2af201f440c5e8"
+      "imageSha256": "be1e7ccd4d4299bced2bfd842711e2600227b567335ea30134dae941be7d423e"
     },
     {
       "id": "prepare",

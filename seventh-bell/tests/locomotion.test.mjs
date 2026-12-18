@@ -24,7 +24,7 @@ test('turning brakes existing momentum before the sprite and acceleration change
 });
 test('gait changes at a footfall and preserves phase rather than recalculating accumulated distance',()=>{
  const g=scene();Object.assign(g.p,{vx:128,gait:{...newGait(),state:'stride',phase:.49}});
- const before=g.p.gait.phase;g.update(1/120,{right:true});assert.equal(g.p.gait.style,'run');assert.ok(g.p.gait.phase>before&&g.p.gait.phase<.52);assert.equal(registeredPose(g.p).frame,12);
+ const before=g.p.gait.phase;g.update(1/120,{right:true});assert.equal(g.p.gait.style,'run');assert.ok(g.p.gait.phase>before&&g.p.gait.phase<.52);assert.equal(registeredPose(g.p).frame,4);
  let wraps=0,previous=g.p.gait.phase;for(let i=0;i<160;i++){g.update(1/120,{right:true});const phase=g.p.gait.phase;if(phase<previous)wraps++;else assert.ok(phase-previous<.02);previous=phase;}
  assert.ok(wraps>=2);assert.equal(g.p.gait.style,'run');
 });

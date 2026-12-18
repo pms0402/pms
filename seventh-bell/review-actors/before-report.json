@@ -1,7 +1,7 @@
 {
   "baseline": {
-    "version": "0.25.1",
-    "commit": "96570d0e45ce643dec4bc1794e9c8aaabc32ab61"
+    "version": "0.26.0",
+    "commit": "a1fdb5a92e82e424915c70676d650f993dc29589"
   },
   "home": {
     "geometry": {
@@ -4997,7 +4997,7 @@
         }
       ]
     },
-    "imageSha256": "5c4be46c3f5381e6737fa706b23f8d268ea3ee56074f41d070c64623f7dfb22d"
+    "imageSha256": "24d309996f2650cd509ebcb2a3f5ec439fea2d343aee190233620c620e370399"
   },
   "patches": [
     {
@@ -5023,532 +5023,538 @@
       "poses": [
         {
           "label": "walk 0",
-          "sheet": "foes-1-gait",
-          "row": 0,
+          "sheet": "patrol-coherent",
+          "row": 1,
           "col": 0,
           "frame": 0,
           "role": "walk",
-          "size": 76.696,
-          "root": 67.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 1",
-          "sheet": "foes-1-gait",
-          "row": 0,
+          "sheet": "patrol-coherent",
+          "row": 1,
           "col": 1,
           "frame": 1,
           "role": "walk",
-          "size": 76.696,
-          "root": 69.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 2",
-          "sheet": "foes-1-gait",
-          "row": 0,
+          "sheet": "patrol-coherent",
+          "row": 1,
           "col": 2,
           "frame": 2,
           "role": "walk",
-          "size": 76.696,
-          "root": 68.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 3",
-          "sheet": "foes-1-gait",
-          "row": 0,
+          "sheet": "patrol-coherent",
+          "row": 1,
           "col": 3,
           "frame": 3,
           "role": "walk",
-          "size": 76.696,
-          "root": 69.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 4",
-          "sheet": "foes-1-gait",
-          "row": 0,
+          "sheet": "patrol-coherent",
+          "row": 1,
           "col": 4,
           "frame": 4,
           "role": "walk",
-          "size": 76.696,
-          "root": 69.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 5",
-          "sheet": "foes-1-gait",
-          "row": 0,
+          "sheet": "patrol-coherent",
+          "row": 1,
           "col": 5,
           "frame": 5,
           "role": "walk",
-          "size": 76.696,
-          "root": 70.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 6",
-          "sheet": "foes-1-gait",
-          "row": 1,
+          "sheet": "patrol-coherent",
+          "row": 2,
           "col": 0,
           "frame": 6,
           "role": "walk",
-          "size": 76.696,
-          "root": 66.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 7",
-          "sheet": "foes-1-gait",
-          "row": 1,
+          "sheet": "patrol-coherent",
+          "row": 2,
           "col": 1,
           "frame": 7,
           "role": "walk",
-          "size": 76.696,
-          "root": 66.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 8",
-          "sheet": "foes-1-gait",
-          "row": 1,
+          "sheet": "patrol-coherent",
+          "row": 2,
           "col": 2,
           "frame": 8,
           "role": "walk",
-          "size": 76.696,
-          "root": 65.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 9",
-          "sheet": "foes-1-gait",
-          "row": 1,
+          "sheet": "patrol-coherent",
+          "row": 2,
           "col": 3,
           "frame": 9,
           "role": "walk",
-          "size": 76.696,
-          "root": 65.778,
-          "foot": 112,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 10",
-          "sheet": "foes-1-gait",
-          "row": 1,
+          "sheet": "patrol-coherent",
+          "row": 2,
           "col": 4,
           "frame": 10,
           "role": "walk",
-          "size": 76.696,
-          "root": 66.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 11",
-          "sheet": "foes-1-gait",
-          "row": 1,
+          "sheet": "patrol-coherent",
+          "row": 2,
           "col": 5,
           "frame": 11,
           "role": "walk",
-          "size": 76.696,
-          "root": 66.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 12",
-          "sheet": "foes-1-gait",
-          "row": 2,
+          "sheet": "patrol-coherent",
+          "row": 3,
           "col": 0,
           "frame": 12,
           "role": "walk",
-          "size": 76.696,
-          "root": 65.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 13",
-          "sheet": "foes-1-gait",
-          "row": 2,
+          "sheet": "patrol-coherent",
+          "row": 3,
           "col": 1,
           "frame": 13,
           "role": "walk",
-          "size": 76.696,
-          "root": 67.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 14",
-          "sheet": "foes-1-gait",
-          "row": 2,
+          "sheet": "patrol-coherent",
+          "row": 3,
           "col": 2,
           "frame": 14,
           "role": "walk",
-          "size": 76.696,
-          "root": 67.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 15",
-          "sheet": "foes-1-gait",
-          "row": 2,
+          "sheet": "patrol-coherent",
+          "row": 3,
           "col": 3,
           "frame": 15,
           "role": "walk",
-          "size": 76.696,
-          "root": 66.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 16",
-          "sheet": "foes-1-gait",
-          "row": 2,
+          "sheet": "patrol-coherent",
+          "row": 3,
           "col": 4,
           "frame": 16,
           "role": "walk",
-          "size": 76.696,
-          "root": 67.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 17",
-          "sheet": "foes-1-gait",
-          "row": 2,
+          "sheet": "patrol-coherent",
+          "row": 3,
           "col": 5,
           "frame": 17,
           "role": "walk",
-          "size": 76.696,
-          "root": 66.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 18",
-          "sheet": "foes-1-gait",
-          "row": 3,
+          "sheet": "patrol-coherent",
+          "row": 4,
           "col": 0,
           "frame": 18,
           "role": "walk",
-          "size": 76.696,
-          "root": 68.778,
-          "foot": 115,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 19",
-          "sheet": "foes-1-gait",
-          "row": 3,
+          "sheet": "patrol-coherent",
+          "row": 4,
           "col": 1,
           "frame": 19,
           "role": "walk",
-          "size": 76.696,
-          "root": 68.778,
-          "foot": 115,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 20",
-          "sheet": "foes-1-gait",
-          "row": 3,
+          "sheet": "patrol-coherent",
+          "row": 4,
           "col": 2,
           "frame": 20,
           "role": "walk",
-          "size": 76.696,
-          "root": 69.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 21",
-          "sheet": "foes-1-gait",
-          "row": 3,
+          "sheet": "patrol-coherent",
+          "row": 4,
           "col": 3,
           "frame": 21,
           "role": "walk",
-          "size": 76.696,
-          "root": 68.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 22",
-          "sheet": "foes-1-gait",
-          "row": 3,
+          "sheet": "patrol-coherent",
+          "row": 4,
           "col": 4,
           "frame": 22,
           "role": "walk",
-          "size": 76.696,
-          "root": 69.778,
-          "foot": 116,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "walk 23",
-          "sheet": "foes-1-gait",
-          "row": 3,
+          "sheet": "patrol-coherent",
+          "row": 4,
           "col": 5,
           "frame": 23,
           "role": "walk",
-          "size": 76.696,
-          "root": 69.778,
-          "foot": 115,
-          "gait": true
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "prepare 0",
-          "sheet": "foes-1",
-          "row": 1,
+          "sheet": "patrol-coherent-actions",
+          "row": 0,
           "col": 0,
-          "size": 112,
+          "frame": 0,
+          "role": "prepare",
+          "size": 128,
           "root": 64,
-          "foot": 116
+          "foot": 120
         },
         {
           "label": "prepare 1",
-          "sheet": "foes-1",
-          "row": 1,
-          "col": 0,
-          "size": 112,
+          "sheet": "patrol-coherent-actions",
+          "row": 0,
+          "col": 1,
+          "frame": 1,
+          "role": "prepare",
+          "size": 128,
           "root": 64,
-          "foot": 116
+          "foot": 120
         },
         {
           "label": "prepare 2",
-          "sheet": "foes-1",
-          "row": 1,
-          "col": 0,
-          "size": 112,
+          "sheet": "patrol-coherent-actions",
+          "row": 0,
+          "col": 1,
+          "frame": 1,
+          "role": "prepare",
+          "size": 128,
           "root": 64,
-          "foot": 116
+          "foot": 120
         },
         {
           "label": "prepare 3",
-          "sheet": "foes-1",
-          "row": 1,
-          "col": 1,
-          "size": 112,
-          "root": 62,
-          "foot": 116
+          "sheet": "patrol-coherent-actions",
+          "row": 0,
+          "col": 2,
+          "frame": 2,
+          "role": "prepare",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "prepare 4",
-          "sheet": "foes-1",
-          "row": 1,
-          "col": 1,
-          "size": 112,
-          "root": 62,
-          "foot": 116
+          "sheet": "patrol-coherent-actions",
+          "row": 0,
+          "col": 3,
+          "frame": 3,
+          "role": "prepare",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "prepare 5",
-          "sheet": "foes-1",
-          "row": 1,
-          "col": 1,
-          "size": 112,
-          "root": 62,
-          "foot": 116
+          "sheet": "patrol-coherent-actions",
+          "row": 0,
+          "col": 4,
+          "frame": 4,
+          "role": "prepare",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "prepare 6",
-          "sheet": "foes-1",
-          "row": 1,
-          "col": 2,
-          "size": 112,
-          "root": 61,
-          "foot": 116
+          "sheet": "patrol-coherent-actions",
+          "row": 0,
+          "col": 5,
+          "frame": 5,
+          "role": "prepare",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "prepare 7",
-          "sheet": "foes-1",
+          "sheet": "patrol-coherent-actions",
           "row": 1,
-          "col": 2,
-          "size": 112,
-          "root": 61,
-          "foot": 116
+          "col": 0,
+          "frame": 6,
+          "role": "accelerate",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "strike 0.02",
-          "sheet": "foes-1",
+          "sheet": "patrol-coherent-actions",
           "row": 1,
-          "col": 3,
-          "size": 112,
-          "root": 46,
-          "foot": 116
+          "col": 2,
+          "frame": 8,
+          "role": "strike",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "strike 0.09",
-          "sheet": "foes-1",
+          "sheet": "patrol-coherent-actions",
           "row": 1,
           "col": 3,
-          "size": 112,
-          "root": 46,
-          "foot": 116
+          "frame": 9,
+          "role": "strike",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "strike 0.16",
-          "sheet": "foes-1",
+          "sheet": "patrol-coherent-actions",
           "row": 1,
           "col": 4,
-          "size": 112,
-          "root": 56,
-          "foot": 116
+          "frame": 10,
+          "role": "strike",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "strike 0.23",
-          "sheet": "foes-1",
+          "sheet": "patrol-coherent-actions",
           "row": 1,
-          "col": 4,
-          "size": 112,
-          "root": 56,
-          "foot": 116
+          "col": 5,
+          "frame": 11,
+          "role": "strike",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "recover 0.01",
-          "sheet": "foes-1",
-          "row": 1,
-          "col": 5,
-          "size": 112,
-          "root": 60,
-          "foot": 116
+          "sheet": "patrol-coherent-actions",
+          "row": 2,
+          "col": 0,
+          "frame": 12,
+          "role": "inertia",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "recover 0.05",
-          "sheet": "foes-1",
-          "row": 1,
-          "col": 5,
-          "size": 112,
-          "root": 60,
-          "foot": 116
+          "sheet": "patrol-coherent-actions",
+          "row": 2,
+          "col": 1,
+          "frame": 13,
+          "role": "inertia",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "recover 0.1",
-          "sheet": "foes-1",
-          "row": 1,
-          "col": 5,
-          "size": 112,
-          "root": 60,
-          "foot": 116
+          "sheet": "patrol-coherent-actions",
+          "row": 2,
+          "col": 3,
+          "frame": 15,
+          "role": "inertia",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "recover 0.15",
-          "sheet": "foes-1",
-          "row": 1,
-          "col": 5,
-          "size": 112,
-          "root": 60,
-          "foot": 116
+          "sheet": "patrol-coherent-actions",
+          "row": 2,
+          "col": 4,
+          "frame": 16,
+          "role": "inertia",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "recover 0.25",
-          "sheet": "foes-1-gait",
-          "row": 0,
+          "sheet": "patrol-coherent-actions",
+          "row": 3,
           "col": 0,
-          "frame": 0,
-          "role": "walk",
-          "size": 76.696,
-          "root": 67.778,
-          "foot": 116,
-          "gait": true
+          "frame": 18,
+          "role": "recover",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "recover 0.45",
-          "sheet": "foes-1-gait",
-          "row": 0,
-          "col": 0,
-          "frame": 0,
-          "role": "walk",
-          "size": 76.696,
-          "root": 67.778,
-          "foot": 116,
-          "gait": true
+          "sheet": "patrol-coherent-actions",
+          "row": 3,
+          "col": 2,
+          "frame": 20,
+          "role": "recover",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "recover 0.65",
-          "sheet": "foes-1-gait",
-          "row": 0,
-          "col": 0,
-          "frame": 0,
-          "role": "walk",
-          "size": 76.696,
-          "root": 67.778,
-          "foot": 116,
-          "gait": true
+          "sheet": "patrol-coherent-actions",
+          "row": 3,
+          "col": 4,
+          "frame": 22,
+          "role": "recover",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "recover 0.82",
-          "sheet": "foes-1-gait",
-          "row": 0,
-          "col": 0,
-          "frame": 0,
-          "role": "walk",
-          "size": 76.696,
-          "root": 67.778,
-          "foot": 116,
-          "gait": true
+          "sheet": "patrol-coherent-actions",
+          "row": 3,
+          "col": 5,
+          "frame": 23,
+          "role": "recover",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "guard 0",
-          "sheet": "foes-1",
-          "row": 2,
-          "col": 1,
-          "size": 112,
-          "root": 62,
-          "foot": 116
+          "sheet": "patrol-coherent",
+          "row": 5,
+          "col": 0,
+          "frame": 30,
+          "role": "guard",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "guard 1",
-          "sheet": "foes-1",
-          "row": 2,
-          "col": 1,
-          "size": 112,
-          "root": 62,
-          "foot": 116
+          "sheet": "patrol-coherent",
+          "row": 5,
+          "col": 3,
+          "frame": 33,
+          "role": "guard",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "idle 0",
-          "sheet": "foes-1-gait",
+          "sheet": "patrol-coherent",
           "row": 0,
           "col": 0,
           "frame": 0,
-          "role": "walk",
-          "size": 76.696,
-          "root": 67.778,
-          "foot": 116,
-          "gait": true
+          "role": "idle",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         },
         {
           "label": "idle 1",
-          "sheet": "foes-1-gait",
+          "sheet": "patrol-coherent",
           "row": 0,
-          "col": 0,
-          "frame": 0,
-          "role": "walk",
-          "size": 76.696,
-          "root": 67.778,
-          "foot": 116,
-          "gait": true
+          "col": 3,
+          "frame": 3,
+          "role": "idle",
+          "size": 128,
+          "root": 64,
+          "foot": 120
         }
       ],
       "native": {
         "width": 864,
         "height": 1056
       },
-      "imageSha256": "34a66195b2c13a811f1d75dac812d0c297658f30eba196a49b2c3489db00eeee"
+      "imageSha256": "2fd99acdeb4235cdf710f065ce63a42e806cf7d58893f26ca916a7d88a4e92a2"
     },
     {
       "id": "crossbow",
@@ -5562,8 +5568,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 68,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 1",
@@ -5574,8 +5579,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 69,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 2",
@@ -5586,8 +5590,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 69,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 3",
@@ -5598,8 +5601,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 69,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 4",
@@ -5610,8 +5612,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 68,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 5",
@@ -5622,8 +5623,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 71,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 6",
@@ -5634,8 +5634,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 67,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 7",
@@ -5646,8 +5645,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 68,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 8",
@@ -5658,8 +5656,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 67,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 9",
@@ -5670,8 +5667,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 67,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 10",
@@ -5682,8 +5678,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 67,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 11",
@@ -5694,8 +5689,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 67,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 12",
@@ -5706,8 +5700,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 70,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 13",
@@ -5718,8 +5711,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 71,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 14",
@@ -5730,8 +5722,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 70,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 15",
@@ -5742,8 +5733,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 67,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 16",
@@ -5754,8 +5744,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 70,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 17",
@@ -5766,8 +5755,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 72,
-          "foot": 115,
-          "gait": true
+          "foot": 115
         },
         {
           "label": "walk 18",
@@ -5778,8 +5766,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 68,
-          "foot": 115,
-          "gait": true
+          "foot": 115
         },
         {
           "label": "walk 19",
@@ -5790,8 +5777,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 69,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 20",
@@ -5802,8 +5788,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 70,
-          "foot": 115,
-          "gait": true
+          "foot": 115
         },
         {
           "label": "walk 21",
@@ -5814,8 +5799,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 69,
-          "foot": 115,
-          "gait": true
+          "foot": 115
         },
         {
           "label": "walk 22",
@@ -5826,8 +5810,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 72,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "walk 23",
@@ -5838,8 +5821,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 73,
-          "foot": 114,
-          "gait": true
+          "foot": 114
         },
         {
           "label": "prepare 0",
@@ -5994,8 +5976,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 68,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "recover 0.45",
@@ -6006,8 +5987,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 68,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "recover 0.65",
@@ -6018,8 +5998,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 68,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "recover 0.82",
@@ -6030,8 +6009,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 68,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "guard 0",
@@ -6060,8 +6038,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 68,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         },
         {
           "label": "idle 1",
@@ -6072,8 +6049,7 @@
           "role": "walk",
           "size": 77.156,
           "root": 68,
-          "foot": 116,
-          "gait": true
+          "foot": 116
         }
       ],
       "native": {
@@ -6118,9 +6094,9 @@
         {
           "label": "walk 0",
           "sheet": "gait-walk",
-          "frame": 0,
-          "col": 0,
           "row": 0,
+          "col": 0,
+          "frame": 0,
           "size": 65,
           "root": 70,
           "foot": 125,
@@ -6129,15 +6105,14 @@
             72
           ],
           "angle": 24,
-          "steel": true,
-          "gait": true
+          "steel": true
         },
         {
           "label": "walk 1",
           "sheet": "gait-walk",
-          "frame": 2,
-          "col": 2,
           "row": 0,
+          "col": 2,
+          "frame": 2,
           "size": 65,
           "root": 70,
           "foot": 125,
@@ -6146,15 +6121,14 @@
             71
           ],
           "angle": 24,
-          "steel": true,
-          "gait": true
+          "steel": true
         },
         {
           "label": "walk 2",
           "sheet": "gait-walk",
-          "frame": 4,
-          "col": 4,
           "row": 0,
+          "col": 4,
+          "frame": 4,
           "size": 65,
           "root": 70,
           "foot": 125,
@@ -6163,15 +6137,14 @@
             72
           ],
           "angle": 24,
-          "steel": true,
-          "gait": true
+          "steel": true
         },
         {
           "label": "walk 3",
           "sheet": "gait-walk",
-          "frame": 6,
-          "col": 0,
           "row": 1,
+          "col": 0,
+          "frame": 6,
           "size": 65,
           "root": 70,
           "foot": 125,
@@ -6180,15 +6153,14 @@
             64
           ],
           "angle": 24,
-          "steel": true,
-          "gait": true
+          "steel": true
         },
         {
           "label": "walk 4",
           "sheet": "gait-walk",
-          "frame": 8,
-          "col": 2,
           "row": 1,
+          "col": 2,
+          "frame": 8,
           "size": 65,
           "root": 70,
           "foot": 125,
@@ -6197,15 +6169,14 @@
             55
           ],
           "angle": 24,
-          "steel": true,
-          "gait": true
+          "steel": true
         },
         {
           "label": "walk 5",
           "sheet": "gait-walk",
-          "frame": 10,
-          "col": 4,
           "row": 1,
+          "col": 4,
+          "frame": 10,
           "size": 65,
           "root": 70,
           "foot": 125,
@@ -6214,15 +6185,14 @@
             69
           ],
           "angle": 24,
-          "steel": true,
-          "gait": true
+          "steel": true
         },
         {
           "label": "run 0",
           "sheet": "gait-run",
-          "frame": 0,
-          "col": 0,
           "row": 0,
+          "col": 0,
+          "frame": 0,
           "size": 65,
           "root": 70,
           "foot": 125,
@@ -6231,15 +6201,14 @@
             75
           ],
           "angle": 24,
-          "steel": true,
-          "gait": true
+          "steel": true
         },
         {
           "label": "run 1",
           "sheet": "gait-run",
-          "frame": 4,
-          "col": 4,
           "row": 0,
+          "col": 4,
+          "frame": 4,
           "size": 65,
           "root": 76,
           "foot": 125,
@@ -6248,15 +6217,14 @@
             75
           ],
           "angle": 24,
-          "steel": true,
-          "gait": true
+          "steel": true
         },
         {
           "label": "run 2",
           "sheet": "gait-run",
-          "frame": 8,
-          "col": 2,
           "row": 1,
+          "col": 2,
+          "frame": 8,
           "size": 65,
           "root": 75,
           "foot": 125,
@@ -6265,15 +6233,14 @@
             65
           ],
           "angle": 24,
-          "steel": true,
-          "gait": true
+          "steel": true
         },
         {
           "label": "run 3",
           "sheet": "gait-run",
-          "frame": 12,
-          "col": 0,
           "row": 2,
+          "col": 0,
+          "frame": 12,
           "size": 65,
           "root": 72,
           "foot": 125,
@@ -6282,15 +6249,14 @@
             76
           ],
           "angle": 24,
-          "steel": true,
-          "gait": true
+          "steel": true
         },
         {
           "label": "run 4",
           "sheet": "gait-run",
-          "frame": 16,
-          "col": 4,
           "row": 2,
+          "col": 4,
+          "frame": 16,
           "size": 65,
           "root": 76,
           "foot": 125,
@@ -6299,15 +6265,14 @@
             73
           ],
           "angle": 24,
-          "steel": true,
-          "gait": true
+          "steel": true
         },
         {
           "label": "run 5",
           "sheet": "gait-run",
-          "frame": 20,
-          "col": 2,
           "row": 3,
+          "col": 2,
+          "frame": 20,
           "size": 65,
           "root": 76,
           "foot": 125,
@@ -6316,16 +6281,14 @@
             65
           ],
           "angle": 24,
-          "steel": true,
-          "gait": true
+          "steel": true
         },
         {
           "label": "light1 0",
           "sheet": "cut-light1",
-          "clip": "light1",
-          "frame": 0,
-          "col": 0,
           "row": 0,
+          "col": 0,
+          "frame": 0,
           "size": 66,
           "root": 70,
           "foot": 123,
@@ -6334,16 +6297,14 @@
             70
           ],
           "angle": 20,
-          "steel": true,
-          "bladeBehind": false
+          "steel": true
         },
         {
           "label": "light1 0.08",
           "sheet": "cut-light1",
-          "clip": "light1",
-          "frame": 2,
-          "col": 2,
           "row": 0,
+          "col": 2,
+          "frame": 2,
           "size": 66,
           "root": 70,
           "foot": 123,
@@ -6352,16 +6313,14 @@
             47
           ],
           "angle": -35,
-          "steel": true,
-          "bladeBehind": false
+          "steel": true
         },
         {
           "label": "light1 0.14",
           "sheet": "cut-light1",
-          "clip": "light1",
-          "frame": 4,
-          "col": 4,
           "row": 0,
+          "col": 4,
+          "frame": 4,
           "size": 66,
           "root": 70,
           "foot": 123,
@@ -6370,16 +6329,14 @@
             27
           ],
           "angle": -100,
-          "steel": true,
-          "bladeBehind": false
+          "steel": true
         },
         {
           "label": "light1 0.19",
           "sheet": "cut-light1",
-          "clip": "light1",
-          "frame": 6,
-          "col": 0,
           "row": 1,
+          "col": 0,
+          "frame": 6,
           "size": 66,
           "root": 70,
           "foot": 123,
@@ -6388,16 +6345,14 @@
             14
           ],
           "angle": -135,
-          "steel": true,
-          "bladeBehind": false
+          "steel": true
         },
         {
           "label": "light1 0.26",
           "sheet": "cut-light1",
-          "clip": "light1",
-          "frame": 10,
-          "col": 4,
           "row": 1,
+          "col": 4,
+          "frame": 10,
           "size": 66,
           "root": 70,
           "foot": 123,
@@ -6406,16 +6361,14 @@
             56
           ],
           "angle": -55,
-          "steel": true,
-          "bladeBehind": false
+          "steel": true
         },
         {
           "label": "light1 0.33",
           "sheet": "cut-light1",
-          "clip": "light1",
-          "frame": 14,
-          "col": 2,
           "row": 2,
+          "col": 2,
+          "frame": 14,
           "size": 66,
           "root": 70,
           "foot": 123,
@@ -6424,16 +6377,14 @@
             84
           ],
           "angle": 20.434721327170557,
-          "steel": true,
-          "bladeBehind": false
+          "steel": true
         },
         {
           "label": "light1 0.45",
           "sheet": "cut-light1",
-          "clip": "light1",
-          "frame": 17,
-          "col": 5,
           "row": 2,
+          "col": 5,
+          "frame": 17,
           "size": 66,
           "root": 70,
           "foot": 123,
@@ -6442,16 +6393,14 @@
             99
           ],
           "angle": 11.772805332828725,
-          "steel": true,
-          "bladeBehind": false
+          "steel": true
         },
         {
           "label": "light1 0.67",
           "sheet": "cut-light1",
-          "clip": "light1",
-          "frame": 22,
-          "col": 4,
           "row": 3,
+          "col": 4,
+          "frame": 22,
           "size": 66,
           "root": 70,
           "foot": 123,
@@ -6460,16 +6409,14 @@
             67
           ],
           "angle": 23,
-          "steel": true,
-          "bladeBehind": false
+          "steel": true
         },
         {
           "label": "heavy 0.05",
           "sheet": "cut-heavy",
-          "clip": "heavy",
-          "frame": 0,
-          "col": 0,
           "row": 0,
+          "col": 0,
+          "frame": 0,
           "size": 66,
           "root": 70,
           "foot": 124,
@@ -6478,16 +6425,14 @@
             70
           ],
           "angle": 20,
-          "steel": true,
-          "bladeBehind": false
+          "steel": true
         },
         {
           "label": "heavy 0.35",
           "sheet": "cut-heavy",
-          "clip": "heavy",
-          "frame": 6,
-          "col": 0,
           "row": 1,
+          "col": 0,
+          "frame": 6,
           "size": 66,
           "root": 70,
           "foot": 123,
@@ -6496,16 +6441,14 @@
             14
           ],
           "angle": -145,
-          "steel": true,
-          "bladeBehind": false
+          "steel": true
         },
         {
           "label": "heavy 0.6",
           "sheet": "cut-heavy",
-          "clip": "heavy",
-          "frame": 16,
-          "col": 4,
           "row": 2,
+          "col": 4,
+          "frame": 16,
           "size": 66,
           "root": 70,
           "foot": 124,
@@ -6514,16 +6457,14 @@
             98
           ],
           "angle": 12.907589343262384,
-          "steel": true,
-          "bladeBehind": false
+          "steel": true
         },
         {
           "label": "heavy 0.9",
           "sheet": "cut-heavy",
-          "clip": "heavy",
-          "frame": 21,
-          "col": 3,
           "row": 3,
+          "col": 3,
+          "frame": 21,
           "size": 66,
           "root": 70,
           "foot": 124,
@@ -6532,8 +6473,7 @@
             73
           ],
           "angle": 26,
-          "steel": true,
-          "bladeBehind": false
+          "steel": true
         },
         {
           "label": "air -330"
@@ -6570,7 +6510,7 @@
         "width": 864,
         "height": 792
       },
-      "imageSha256": "83ea9cbfc0eaf100ed186254f11d8f21112670a31b3844b91698ba36f42774ce"
+      "imageSha256": "61bb3607352250777053db8930feb72060c10262cf05c5c9fb473b2ef01aa893"
     }
   ],
   "reports": [
@@ -6602,57 +6542,57 @@
         {
           "id": "start",
           "tick": 0,
-          "imageSha256": "e459f9f414d260d3fbb344f5ae4eea5016cde3c23ad1e5c113c073fdf1f36d12"
+          "imageSha256": "6707f85e632cf168bf338de3ea431990ea9a2c4ec38646eb6bc8926b783c5ef8"
         },
         {
           "id": "walk",
           "tick": 72,
-          "imageSha256": "1937b4e4f53dddfd4d7bfb7599795c4d5fc32ea494eaade44bcfc62b745d30a8"
+          "imageSha256": "d901f04304fbd26d287c282ebbbf7652a11c0580e70fe090172e2630c7f621da"
         },
         {
           "id": "run",
           "tick": 144,
-          "imageSha256": "d30be1cca4007147805386bd42c944d8baaaf50999218abdfffb4e789ffdaa94"
+          "imageSha256": "f05b6bb6d98486f87a821d3ffd425cb6bb2b5dd51e6cf7733f2af201f440c5e8"
         },
         {
           "id": "prepare",
           "tick": 196,
-          "imageSha256": "31bc1702151502eec8b20cc144070c0c9aff1ed16328f9b5638553f811668957"
+          "imageSha256": "570f872579e61666f7041ac6e705c23c60545f8fc689582ce383bb34d2dc6a48"
         },
         {
           "id": "strike",
           "tick": 214,
-          "imageSha256": "7d2cb54a5d65daac042d786967cb3518bd71f403fbe4d474590ed02fe03c5e94"
+          "imageSha256": "6ac80bb895cf27892b5760673c11adaa430d2647e3cb03f9df4e302a28e593c3"
         },
         {
           "id": "recover",
           "tick": 238,
-          "imageSha256": "dfc3267288aeaecb91185aa7f07b198444255556f52634adec323038ff6b2ac8"
+          "imageSha256": "22efe8d78bb472caf0f7f8c0d3e6457e0842508879d6a66bfc3ad14c0f122351"
         },
         {
           "id": "rising",
           "tick": 301,
-          "imageSha256": "34b7b4411b0e517828e46f4ac4bf484a38cd77ae7f833a900699afc1f90e2f53"
+          "imageSha256": "9a315af0f2729cdd10af41d94fd276aeb19437956bf14abe526531bc980e1993"
         },
         {
           "id": "apex",
           "tick": 328,
-          "imageSha256": "160b3c0f02195c0fb7c85b00abb985136fca304331e2aba280601da06b552465"
+          "imageSha256": "9d997771e2b417c298932e3ff112637a1277d5aca8c722feeea7831cf03587cb"
         },
         {
           "id": "falling",
           "tick": 351,
-          "imageSha256": "75afeac85ed7aedf61b7f6702e01b9e6ed57e16ebb21f54f17748757b2288aa6"
+          "imageSha256": "ad43a7bd9f9b5fccc37166e0a716c8ca69357fcdeb062722ec09ba4551830483"
         },
         {
           "id": "landed",
           "tick": 381,
-          "imageSha256": "b6091acfc77aae787a0ff6ff04f48a1e59d5e626cde653fd1303fbd3d2d124a0"
+          "imageSha256": "fc113bbdf4bfdbb5a7d137178db6be9aaa5f67fe26ddba20e9814a66a7c1b888"
         },
         {
           "id": "heavy",
           "tick": 431,
-          "imageSha256": "3c16da08cbb0d97383d36c6892650264784361262d27cd41cf84a454575b7691"
+          "imageSha256": "67671ffd5f59fcee24bb735ab3b5a5f6d605d0208c32b707e23732e79699f7d1"
         }
       ]
     },
@@ -6701,42 +6641,42 @@
         {
           "id": "start",
           "tick": 0,
-          "imageSha256": "eda775cb4544d214fc4718e3f9c3ee0ea907913d7f33d0bd0e19d71b8ac17aba"
+          "imageSha256": "339ef3e78c1b8ffaa65c4ade3f392a7e39d68f861ce49b4b4bebf8c398f6fc63"
         },
         {
           "id": "idle-0",
           "tick": 1,
-          "imageSha256": "e1706c57a6cc96ce2bf56aac81ddc45b649c39c33db52c8611499d6b581580a4"
+          "imageSha256": "eb935291ceed2560008b58ab67d6640bb7f4e32a76b7c5bebe8e03e1437167ef"
         },
         {
           "id": "windup-0",
           "tick": 169,
-          "imageSha256": "94e8f56901a48ab166704103f4a475a2ec199e1987adedf682017d282442b0bd"
+          "imageSha256": "bc02e041a32633f6620101fa53410e24a45e6234c18cfac4a9b0464a9011d646"
         },
         {
           "id": "attack-0",
           "tick": 261,
-          "imageSha256": "277d25ccd80371d35d59b4b4a28560f8c4a1f7d37e87a32e6b777274efbd44fa"
+          "imageSha256": "ef235d0031b04bde3c871ec124c5b92069ccf92d3c65dcea5d4cc8ff0ee52587"
         },
         {
           "id": "windup-1",
           "tick": 292,
-          "imageSha256": "f7fcad0ba4841169b7bf60b82344c38e1987c5ed9175400ccc9541f88bb745bf"
+          "imageSha256": "4f0db2b54dfd9fd6a84115ef19dbf2ffc6388990f9fb44bea796397aa4d9bd9c"
         },
         {
           "id": "attack-1",
           "tick": 350,
-          "imageSha256": "5f4bd76688febd8e7805949f9e90650c32c91d64eb151ef09ff74b330b98de9d"
+          "imageSha256": "76ee63d5e5a1de7214d26b44b0cfd2e62ee4b2f9161539e07f28211b7cda60ac"
         },
         {
           "id": "recover-1",
           "tick": 381,
-          "imageSha256": "e846e114203c6919169702decc0534e1551476da0da37132cab4d1b85b5d98a2"
+          "imageSha256": "ed47f45e0eb0caac7665dff4c9eda92df1d0dcb00d4895467a8588684e692e15"
         },
         {
           "id": "idle-1",
           "tick": 484,
-          "imageSha256": "220b0d1e15ac958fc16bf397b803e7cdbeb29ec09a2cd3b64662536c6dec08c4"
+          "imageSha256": "5913344f5567dd70819e0394d6e0ce651f017bc06411aca86a3018e8fd9b910b"
         }
       ]
     },
@@ -6785,47 +6725,47 @@
         {
           "id": "start",
           "tick": 0,
-          "imageSha256": "eda775cb4544d214fc4718e3f9c3ee0ea907913d7f33d0bd0e19d71b8ac17aba"
+          "imageSha256": "339ef3e78c1b8ffaa65c4ade3f392a7e39d68f861ce49b4b4bebf8c398f6fc63"
         },
         {
           "id": "idle-0",
           "tick": 1,
-          "imageSha256": "e1706c57a6cc96ce2bf56aac81ddc45b649c39c33db52c8611499d6b581580a4"
+          "imageSha256": "eb935291ceed2560008b58ab67d6640bb7f4e32a76b7c5bebe8e03e1437167ef"
         },
         {
           "id": "windup-0",
           "tick": 169,
-          "imageSha256": "94e8f56901a48ab166704103f4a475a2ec199e1987adedf682017d282442b0bd"
+          "imageSha256": "bc02e041a32633f6620101fa53410e24a45e6234c18cfac4a9b0464a9011d646"
         },
         {
           "id": "attack-0",
           "tick": 261,
-          "imageSha256": "277d25ccd80371d35d59b4b4a28560f8c4a1f7d37e87a32e6b777274efbd44fa"
+          "imageSha256": "ef235d0031b04bde3c871ec124c5b92069ccf92d3c65dcea5d4cc8ff0ee52587"
         },
         {
           "id": "contact-261",
           "tick": 262,
-          "imageSha256": "a2b4a390cf129d321d30bab8533973bab5ba39892980233f200d3564299a8935"
+          "imageSha256": "2b9e45e7650729e9b59ca169659573af15c162f0310f60d1da092e8efe790382"
         },
         {
           "id": "windup-1",
           "tick": 300,
-          "imageSha256": "151c5143cf4f65977a1d763b92f4142e542bbb7bfcf0dfbcd557ead63b94e4ef"
+          "imageSha256": "494699d8cece8717de9b10a99ab06c5a8d8c21721911d05e81d7230199c37ff3"
         },
         {
           "id": "attack-1",
           "tick": 358,
-          "imageSha256": "15a2629b013298e101a0d59e2587280b685ea6136e290d78d60169c0a25157b2"
+          "imageSha256": "45d0919f1b841b0c5f3623729f7f8d41b4e22a7816b3952ce2a300cd10605a96"
         },
         {
           "id": "contact-358",
           "tick": 359,
-          "imageSha256": "f22e73e9acc3efdf2fa7f2996ffdd5e1bc73cb6226290da61f9bbd307060bcb2"
+          "imageSha256": "6f393a3f5e6a869c462a9c05d71580378ae4f42a7b062c5649dc2077969b5456"
         },
         {
           "id": "recover-1",
           "tick": 397,
-          "imageSha256": "66be99d97ad2fc27bca490ac0b05c5b4e8eafc577d73c7270f808896aad0b117"
+          "imageSha256": "f5ea7d96a868b1580c524bdf6f0dfbab45b3887a01c99a2e7d37f042a3ff0ec6"
         }
       ]
     }

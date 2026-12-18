@@ -173,3 +173,14 @@ Version 0.26.0 adds three original actor atlases, copied unchanged from OpenAI i
 | hero-air.png | exec-c6a0905a-19a2-4e2e-a411-39cc90b0633c.png | 6×4: rise, fall, landing and hurt, body-only with the existing separate sword |
 
 The references were this project's own prepared actor sprites. These are generated pixel-style drawings, not imported commercial game art or a claim of hand-pixelled animation. Source PNGs retain their original pixels; alpha/fringe cleanup, fixed material ramps and measured registration happen in the offline compiler. Each atlas has one anatomical scale and is prepared at its final 60px standing height. The 96 prepared cells include one edge-clipped final patrol death pose, excluded from playback in favour of the preceding intact pose. Buildings, backgrounds, terrain and their source artwork are retained. The original 24-frame hero sword clips and combat timing remain in use.
+
+## Armed locomotion and patrol timing · 0.26.1
+
+Two original body-only actor atlases were copied unchanged from OpenAI image-tool outputs, using this project's own actor sheets as references:
+
+| Game file | Original output | Content |
+| --- | --- | --- |
+| patrol-coherent-play.png | exec-720c3c9c-d981-4ba4-8469-9abb9e1ed6f3.png | 8×4: one walk loop, thrust, low cut, guard/hit stances |
+| hero-stride.png | exec-8f14512c-cfb4-4c66-abf5-9e629843d3da.png | 8×2: armed walk and run loops |
+
+These are generated pixel-style source drawings, not third-party commercial game assets or hand-pixelled animation. `tools/register-actors.py` measures fixed source landmarks without changing PNG pixels. The two hero rows use fixed reference-contact calibration, never a different bounding-box fit for each pose; run flight frames keep their folded feet above the fixed floor. The existing `steel-forged.png` weapon is attached to the measured empty grips at a fixed length. The older `patrol-coherent-actions.png` remains as source history but is no longer loaded or selected. Other character art and world artwork are retained.

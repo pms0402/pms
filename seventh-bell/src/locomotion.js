@@ -1,4 +1,5 @@
 import {HERO_RIG} from './hero-rig.js';
+import {ACTOR_RIG} from './actor-registration.js';
 
 export const MOVE={speed:178,acceleration:360,braking:600,turning:900,start:.22,settle:.28,walkStride:72,runStride:104};
 const approach=(v,target,step)=>v<target?Math.min(target,v+step):Math.max(target,v-step);
@@ -31,12 +32,7 @@ export function updateGait(p,dx,dt,intent){
  if(g.state==='stop'){g.time+=dt;if(g.time>=MOVE.settle&&!moving){g.state='idle';g.time=0;g.style='walk';}}
 }
 
-const WALK_HANDS=[[57,72],[56,72],[56,71],[58,71],[65,72],[72,71],[77,64],[78,62],[81,55],[59,67],[60,69],[60,72],[57,73],[57,73],[59,73],[61,73],[66,72],[72,71],[78,64],[80,61],[82,55],[60,67],[59,70],[59,72]];
-const RUN_HANDS=[[52,75],[54,75],[57,75],[58,74],[59,75],[60,75],[58,66],[60,64],[61,65],[60,67],[60,69],[61,70],[55,76],[55,76],[56,76],[58,75],[63,73],[64,73],[59,65],[60,65],[61,65],[60,67],[61,69],[61,70]];
 const TRANSITION_HANDS=[[62,74],[62,74],[61,74],[60,74],[59,73],[58,73],[59,72],[58,72],[58,72],[59,72],[59,73],[59,73],[60,73],[60,73],[60,73],[60,73],[61,73],[62,73],[63,73],[64,73],[64,73],[64,73],[64,73],[64,73]];
-// The source run cells drift sideways by up to eight source pixels. Register
-// their head/torso column once, so wrapping the sheet cannot yank the body back.
-const RUN_ROOTS=[70,71,73,73,76,78,74,75,75,73,76,77,72,71,74,74,76,78,77,77,76,77,77,76];
 export function locomotionPose(p){
  if(!p.grounded||p.action||p.hurt>0||p.dead||p.land>0)return null;
  const g=p.gait||{state:Math.abs(p.vx)>12?'stride':'idle',phase:((p.walk||0)/MOVE.walkStride)%1,cycles:0,style:Math.abs(p.vx)>140?'run':'walk'};
@@ -47,8 +43,9 @@ export function locomotionPose(p){
   frame=g.state==='start'?Math.min(7,Math.floor(g.time/MOVE.start*8)):g.state==='turn'?12+Math.min(8,Math.floor((1-Math.abs(p.vx)/Math.max(1,g.turnSpeed))*9)):12+Math.min(11,Math.floor(g.time/MOVE.settle*12));
   hand=TRANSITION_HANDS[frame];
  }else{
-  const run=g.style==='run';sheet=run?'gait-run':'gait-walk';size=HERO_RIG[run?'gaitRun':'gaitWalk'].size;
-  frame=run?Math.min(23,Math.floor(g.phase*24)):(g.cycles%2)*12+Math.min(11,Math.floor(g.phase*12));hand=(run?RUN_HANDS:WALK_HANDS)[frame];
+  const rig=ACTOR_RIG['hero-stride'],row=g.style==='run'?1:0;
+  frame=Math.min(7,Math.floor(g.phase*8));
+  return{sheet:'hero-stride',frame,col:frame,row,size:rig.size,coordinateSize:rig.coordinateSize,root:rig.root,foot:rig.foot,hand:rig.hands[row][frame],angle:24,steel:true,gait:true};
  }
- return{sheet,frame,col:frame%6,row:Math.floor(frame/6),size,root:sheet==='gait-run'?RUN_ROOTS[frame]:70,foot:sheet==='gait-transitions'?123:125,hand,angle:24,steel:true,gait:true};
+ return{sheet,frame,col:frame%6,row:Math.floor(frame/6),size,root:70,foot:sheet==='gait-transitions'?123:125,hand,angle:24,steel:true,gait:true};
 }

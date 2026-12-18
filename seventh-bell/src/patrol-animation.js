@@ -1,45 +1,55 @@
 import {ACTOR_RIG} from './actor-registration.js';
 
-const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const phase=value=>((value%1)+1)%1;
-export const PATROL_CLIP_TIMING={windup:.76,active:.25,recovery:.85,inertia:.2};
+export const PATROL_CLIP_TIMING={windup:.76,active:.25,recovery:.85,inertia:.12};
+export const PATROL_WALK_FRAMES=8;
+const PLAY='patrol-coherent-play';
 
 function frame(sheet,row,col,role,gaitFrame){
  const rig=ACTOR_RIG[sheet];
  row=clamp(Math.floor(row),0,rig.rows-1);col=clamp(Math.floor(col),0,rig.cols-1);
- return{...rig,sheet,row,col,root:rig.roots?.[row]?.[col]??rig.root,foot:rig.feet?.[row]?.[col]??rig.foot,
+ const p={sheet,row,col,size:rig.size,coordinateSize:rig.coordinateSize,root:rig.root,foot:rig.foot,
   frame:gaitFrame??row*rig.cols+col,role,authored:true,patrol:true,gait:gaitFrame!==undefined};
+ if(sheet===PLAY){
+  p.hand=rig.hands[row][col];p.steel=true;p.steelLength=44;
+  p.angle=row===2?([18,-12,-125,-24,-2,-4,16,18][col]):row===1?([18,0,0,0,5,5,10,18][col]):18;
+ }
+ return p;
 }
+const play=(row,col,role,gaitFrame)=>frame(PLAY,row,col,role,gaitFrame);
 
-// This chooses pictures from the existing AI's states. It never advances a
-// timer, changes reach, or delays the first damage frame of an attack.
+// Deliberate contact poses and holds, not a slideshow of every source cell.
+// Only the presentation is sampled here; AI timers, reach and damage stay put.
 export function patrolPose(e){
  if(e.type!=='patrol'||e.boss||e.miniboss||e.training)return null;
- // The final exported fall touches its cell edge; hold the intact prone pose.
  if(e.dead)return frame('patrol-coherent',7,Math.min(4,Math.floor(Math.max(0,e.deathT||0)/.14)),'death');
- if(e.stagger>0||e.hit>0){
-  const progress=e.stagger>0?1-Math.min(e.stagger,.32)/.32:1-Math.min(e.hit,.13)/.13;
-  return frame('patrol-coherent',6,Math.min(5,Math.floor(progress*6)),'hurt');
- }
- const t=Math.max(0,e.t||0);
+ if(e.stagger>0||e.hit>0)return play(3,e.hit>.065?5:6,'hurt');
+ const t=Math.max(0,e.t||0),low=!!(e.beat%2);
  if(e.state==='windup'){
-  const progress=clamp(t/(e.prep>0?e.prep:PATROL_CLIP_TIMING.windup),0,1);
-  return progress<.8
-   ?frame('patrol-coherent-actions',0,Math.min(5,Math.floor(progress/.8*6)),'prepare')
-   :frame('patrol-coherent-actions',1,Math.min(1,Math.floor((progress-.8)/.2*2)),'accelerate');
+  const p=clamp(t/(e.prep>0?e.prep:PATROL_CLIP_TIMING.windup),0,1);
+  // The second hit first withdraws the extended thrust, then loads overhead.
+  if(low){
+   if(p<.16)return play(1,6,'withdraw');
+   if(p<.34)return play(2,0,'prepare');
+   if(p<.58)return play(2,1,'prepare');
+   return play(2,p<.93?2:3,p<.93?'prepare':'accelerate');
+  }
+  return play(1,p<.12?0:p<.38?1:p<.93?2:3,p<.93?'prepare':'accelerate');
  }
- if(e.state==='attack')return e.beat%2
-  ?frame('patrol-coherent-actions',2,Math.min(3,Math.floor(t/PATROL_CLIP_TIMING.active*4)),'low-strike')
-  :frame('patrol-coherent-actions',1,2+Math.min(3,Math.floor(t/PATROL_CLIP_TIMING.active*4)),'strike');
+ // Contact extends through the entire unchanged active window. In particular
+ // the knee-height second hit no longer plays a retracted recovery drawing.
+ if(e.state==='attack')return play(low?2:1,t<.055?4:5,low?'low-strike':'strike');
  if(e.state==='recover'){
-  return t<PATROL_CLIP_TIMING.inertia
-   ?frame('patrol-coherent-actions',2,e.beat%2?4+Math.min(1,Math.floor(t/PATROL_CLIP_TIMING.inertia*2)):Math.min(5,Math.floor(t/PATROL_CLIP_TIMING.inertia*6)),'inertia')
-   :frame('patrol-coherent-actions',3,Math.min(5,Math.floor((t-PATROL_CLIP_TIMING.inertia)/(PATROL_CLIP_TIMING.recovery-PATROL_CLIP_TIMING.inertia)*6)),'recover');
+  if(t<PATROL_CLIP_TIMING.inertia)return play(low?2:1,5,'inertia');
+  if(t<.32)return play(low?2:1,6,'recover');
+  return play(3,0,'ready');
  }
  if(Math.abs(e.vx||0)>1||e.gaitSettling){
-  const n=Math.floor(phase(e.gaitPhase??(e.walk||0)/44)*24+1e-7)%24;
-  return frame('patrol-coherent',1+Math.floor(n/6),n%6,'walk',n);
+  const n=Math.floor(phase(e.gaitPhase??(e.walk||0)/44)*PATROL_WALK_FRAMES+1e-7)%PATROL_WALK_FRAMES;
+  return play(0,n,'walk',n);
  }
- const idle=Math.floor(phase((e.motionClock??t)/2)*6);
- return frame('patrol-coherent',e.shielding?5:0,idle,e.shielding?'guard':'idle');
+ if(e.state==='guard')return play(3,2,'guard');
+ // A quiet, grounded ready stance; do not duck and straighten every .3s.
+ return play(3,0,e.shielding?'guard':'idle');
 }

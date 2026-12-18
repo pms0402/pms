@@ -16,7 +16,7 @@ test('rise, fall, landing and hurt use the actual 24 measured cells',()=>{
 test('air poses keep the crown anchored while the legs tuck inside the body frame',()=>{
  const rig=ACTOR_RIG['hero-air'];
  for(const row of [0,1])for(const crown of rig.crowns[row])assert.ok(Math.abs(crown[1]-60)<.001);
- for(const name of ['patrol-coherent','patrol-coherent-actions','hero-air']){
+ for(const name of ['patrol-coherent','patrol-coherent-play','hero-air']){
   const r=ACTOR_RIG[name];assert.equal(r.root,r.coordinateSize/2,'render origin follows compiler centre '+name);
  }
 });

@@ -44,7 +44,7 @@ try{
  },label);
  const homeSha256=await saveImage('home',stills.home.image);delete stills.home.image;
  const patches=[];for(const patch of stills.patches){const imageSha256=await saveImage('patch-'+patch.id,patch.image);delete patch.image;patches.push({...patch,imageSha256});}
- const strips=[];for(const strip of stills.strips){const imageSha256=await saveImage('strip-'+strip.id,strip.image);delete strip.image;strips.push({...strip,imageSha256});}
+ const strips=[];for(const strip of stills.strips){const imageSha256=await saveImage('strip-'+strip.id,strip.image);delete strip.image;strip.poses=strip.poses.map(p=>Object.fromEntries(['label','sheet','row','col','frame','role','size','root','foot','hand','angle','steel'].filter(k=>p[k]!==undefined).map(k=>[k,p[k]])));strips.push({...strip,imageSha256});}
  for(const kind of ['hero-motion','patrol-cycle','patrol-contact']){
   const result=await p.evaluate(async kind=>{
    const query=new URL(document.querySelector('script[type=module]').src).search,{Game}=await import('./src/game.js'+query),{SPECIES}=await import('./src/enemy-species.js'+query);
@@ -72,5 +72,5 @@ try{
   const frameCount=result.frames.length;delete result.frames;await writeFile(new URL(label+'-'+kind+'-trace.json',out),JSON.stringify({...result,marks,traceSha256},null,2));reports.push({kind,fixture:result.fixture,stats:result.stats,traceSha256,frameCount,marks});
  }
  if(errors.length)throw Error(errors.join('\n'));
- await writeFile(new URL(label+'-report.json',out),JSON.stringify({baseline:{version:'0.25.1',commit:'96570d0e45ce643dec4bc1794e9c8aaabc32ab61'},home:{...stills.home,imageSha256:homeSha256},patches,strips,reports,errors},null,2));console.log('PASS',label,'actor strips, native world stills and 3 deterministic movement/AI clips',reports.map(r=>({kind:r.kind,traceSha256:r.traceSha256,marks:r.marks.length})));
+ await writeFile(new URL(label+'-report.json',out),JSON.stringify({baseline:{version:'0.26.0',commit:'a1fdb5a92e82e424915c70676d650f993dc29589'},home:{...stills.home,imageSha256:homeSha256},patches,strips,reports,errors},null,2));console.log('PASS',label,'actor strips, native world stills and 3 deterministic movement/AI clips',reports.map(r=>({kind:r.kind,traceSha256:r.traceSha256,marks:r.marks.length})));
 }finally{await browser.close();}

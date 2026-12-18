@@ -14,7 +14,7 @@ for(const a of before.reports){
  comparisons.push({kind:a.kind,exact:true,ticks:old.trace.length,traceSha256:a.traceSha256,states,playerHit:old.trace.some(v=>v.player.hp<100)});
 }
 assert.equal(before.strips.find(v=>v.id==='crossbow').imageSha256,after.strips.find(v=>v.id==='crossbow').imageSha256,'unmodified crossbow');
-await writeFile(new URL('comparison-report.json',root),JSON.stringify({baseline:before.baseline,version:'0.26.0',worldGeometryEqual:true,worldPatchPixelsEqual:before.patches.map(p=>p.id),unmodifiedCrossbowStripEqual:true,comparisons},null,2));
+await writeFile(new URL('comparison-report.json',root),JSON.stringify({baseline:before.baseline,version:'0.26.1',worldGeometryEqual:true,worldPatchPixelsEqual:before.patches.map(p=>p.id),unmodifiedCrossbowStripEqual:true,comparisons},null,2));
 const browser=await launchBrowser(),errors=[],checks=[];
 try{
  const p=await browser.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('response',r=>{if(r.status()>=400)errors.push(r.status()+' '+r.url());});
