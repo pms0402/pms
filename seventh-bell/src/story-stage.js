@@ -8,7 +8,7 @@ function sister(c,col,row,x,y,alpha=1){
  const rig=ATTACK_RIG['sister-memory'],im=sprite('sister-memory',col,row),size=128,scale=size/192;
  c.save();c.globalAlpha=alpha;c.translate(Math.round(x),Math.round(y));paintSprite(c,im,-rig.root*scale,-rig.foot*scale,size,size);c.restore();
 }
-function repairer(c,x,y,t,walking=false){draw(c,'repairman',walking?Math.floor(t*10)%8:Math.floor(t*3)%8,walking?1:0,x,y,72,72,false,1,true);}
+function repairer(c,x,y,t,walking=false){const previous=c.pixelStyle;c.pixelStyle=true;try{draw(c,'repairman',walking?Math.floor(t*10)%8:Math.floor(t*3)%8,walking?1:0,x,y,72,72,false,1,true);}finally{c.pixelStyle=previous;}}
 export function renderStoryStage(c,shot,{w,h,t,total,reduced=false,camera=null}){
  if(!shot.stage)return false;
  c.fillStyle='#101e29';c.fillRect(0,0,w,h);

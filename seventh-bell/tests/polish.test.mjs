@@ -36,7 +36,7 @@ test('the existing map focuses on the current region and traversed corridors wit
 });
 test('all 21 species use one anatomical scale and grounded source sole anchors through their existing attacks',()=>{
  for(const d of Object.values(SPECIES)){const rig=FOE_POSES[d.id];assert.equal(rig.rows.flat().length,18);
-  for(const state of ['windup','attack','recover']){const e={type:d.id,state,t:.05,prep:d.windup,beat:0,stagger:0},old=structuredClone(e),pose=nativeEnemyPose(e);assert.equal(pose.size,rig.size);assert.ok(Number.isFinite(pose.root));assert.ok(pose.foot>0&&pose.foot<=128);assert.deepEqual(e,old);}
+  for(const state of ['windup','attack','recover']){const e={type:d.id,state,t:.05,prep:d.windup,beat:0,stagger:0},old=structuredClone(e),pose=nativeEnemyPose(e);assert.equal(pose.size,d.id==='patrol'?128:rig.size);if(d.id==='patrol')assert.deepEqual([pose.root,pose.foot],[64,120]);assert.ok(Number.isFinite(pose.root));assert.ok(pose.foot>0&&pose.foot<=128);assert.deepEqual(e,old);}
  }
 });
 test('steel feedback uses the accepted body contact and exact sound time without modifying health or hitstop',()=>{
@@ -52,6 +52,6 @@ test('footsteps follow actual grounded contact, stay silent in air and do not mu
 });
 test('return visits react to the local boss outcome without leaking the later truth',()=>{
  const p=newProfile();p.flags.edran='freed';const early=guideLines(p,2).join();assert.ok(!early.includes('미래'));assert.ok(!early.includes('스스로'));
- p.flags.marie='freed';assert.match(guideLines(p,2)[0],/소리가 나니까/);p.flags.marie='slain';assert.match(guideLines(p,2)[0],/입을 열지/);
- for(const id of NARRATIVE_ORDER)p.flags[id]='freed';p.flags.ending='night';assert.match(guideLines(p,2)[0],/자기 불/);
+ p.flags.marie='freed';assert.match(guideLines(p,2)[0],/이름을 말했어/);p.flags.marie='slain';assert.match(guideLines(p,2)[0],/말을 못/);
+ for(const id of NARRATIVE_ORDER)p.flags[id]='freed';p.flags.ending='night';assert.match(guideLines(p,2)[0],/집집마다 불/);
 });

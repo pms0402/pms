@@ -1,3 +1,4 @@
+import {assertDialogueStructure} from './dialogue-contract.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -51,11 +52,11 @@ test('voice stairs remain genuinely collidable exactly when their four original 
  const expected=baseline.cases['voiceStairs-p1'].events;for(const[p,i]of g.arenaPlatforms.map((p,i)=>[p,i])){assert.deepEqual(numbers(p,['x','y','w','h','oneway','life','style']),Object.fromEntries(Object.entries(expected[i]).filter(([k])=>k!=='tick'&&k!=='type')));assert.ok(solids(g).includes(p));const probe={x:p.x+p.w/2,y:p.y-4,w:20,h:42,vx:0,vy:300,grounded:false};moveBody(probe,.02,[p]);assert.equal(probe.y,p.y);assert.equal(probe.support,p);assert.equal(probe.grounded,true);}
 });
 
-test('other bosses keep their phase selections, and existing story outcomes and saved progression remain unchanged',async()=>{
+test('other bosses keep their phase selections, story structure and saved progression remain unchanged',async()=>{
  // Brag now has its own visual rework and regression fixture; every other
  // boss still retains the phase drawings protected by Marie's original test.
  const actual={};for(const id of Object.keys(BOSS_DEFS).filter(id=>id!=='marie'&&id!=='brag'))for(const phase of[1,2])for(const state of['idle','windup','attack','recover','transition','weakened','dead']){const e=createBoss(id);Object.assign(e,{phase,state,t:state==='attack'?.16:.25,pattern:Object.keys(BOSS_ACTIONS).find(k=>BOSS_ACTIONS[k].owner===id),dead:state==='dead',deathT:.3,stagger:0,hit:0,vx:state==='idle'?20:0,walk:15,gaitPhase:.3,beat:0});const p=bossPose(e);actual[id+'-'+phase+'-'+state]=p?numbers(p,['sheet','row','col','frame','role','size','root','foot']):null;}assert.deepEqual(actual,Object.fromEntries(Object.entries(baseline.otherPoses).filter(([key])=>!key.startsWith('brag-'))));
- assert.equal(hash(STORY_ORDER.flatMap(id=>['freed','slain'].map(outcome=>bossStory(id,outcome)))),baseline.story.boss);assert.equal(hash(Object.keys(ENDING_TITLES).map(endingStory)),baseline.story.endings);assert.equal(hash(NARRATIVE_IDS.map(narrativeScene)),baseline.story.narrative);assert.deepEqual(newStory(),baseline.story.newStory);assert.equal(hash(newProfile()),baseline.story.newProfile);
+ assertDialogueStructure('boss',STORY_ORDER.flatMap(id=>['freed','slain'].map(outcome=>bossStory(id,outcome))));assertDialogueStructure('endings',Object.keys(ENDING_TITLES).map(endingStory));assertDialogueStructure('narrative',NARRATIVE_IDS.map(narrativeScene));assert.deepEqual(newStory(),baseline.story.newStory);assert.equal(hash(newProfile()),baseline.story.newProfile);
  assert.equal(SAVE_KEY,baseline.saveKey);const p=newProfile();p.started=true;p.flags.letter=true;p.flags.edran='freed';p.flags.echo=true;p.level=5;p.marks=517;p.points=3;p.flasks=1;p.killed=['e4'];assert.equal(p.version,baseline.profileVersion);assert.deepEqual(restoreProfile(p),p);
 });
 

@@ -1,3 +1,4 @@
+import {assertDialogueStructure} from './dialogue-contract.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
@@ -55,8 +56,8 @@ test('Brag keeps the existing threshold, phase transition duration and unrepleni
  assert.equal(e.state,'idle');assert.ok(g.clock-start>=1.6&&g.clock-start<=1.62);
 });
 
-test('other bosses retain their existing poses and all story, endings and save keys remain intact',()=>{
+test('other bosses retain their existing poses while story structure, endings and save keys remain intact',()=>{
  const other={};for(const id of BOSS_ORDER.filter(id=>id!=='brag'))for(const phase of[1,2])for(const state of['idle','windup','attack','recover','transition','weakened','dead']){const e={...BOSS_DEFS[id],id,type:id,boss:true,native:true,x:BOSS_DEFS[id].x,y:302};Object.assign(e,{phase,state,t:state==='attack'?.16:.25,pattern:Object.keys(BOSS_ACTIONS).find(k=>BOSS_ACTIONS[k].owner===id),dead:state==='dead',deathT:.3,stagger:0,hit:0,vx:state==='idle'?20:0,walk:15,gaitPhase:.3,beat:0});const p=bossPose(e);other[id+'-'+phase+'-'+state]=p?numbers(p,['sheet','row','col','frame','role','size','root','foot']):null;}assert.deepEqual(other,baseline.otherPoses);
- assert.equal(hash(STORY_ORDER.flatMap(id=>['freed','slain'].map(outcome=>bossStory(id,outcome)))),baseline.story.boss);assert.equal(hash(Object.keys(ENDING_TITLES).map(endingStory)),baseline.story.endings);assert.equal(hash(NARRATIVE_IDS.map(narrativeScene)),baseline.story.narrative);assert.deepEqual(newStory(),baseline.story.newStory);assert.equal(hash(newProfile()),baseline.story.newProfile);assert.equal(SAVE_KEY,baseline.saveKey);
+ assertDialogueStructure('boss',STORY_ORDER.flatMap(id=>['freed','slain'].map(outcome=>bossStory(id,outcome))));assertDialogueStructure('endings',Object.keys(ENDING_TITLES).map(endingStory));assertDialogueStructure('narrative',NARRATIVE_IDS.map(narrativeScene));assert.deepEqual(newStory(),baseline.story.newStory);assert.equal(hash(newProfile()),baseline.story.newProfile);assert.equal(SAVE_KEY,baseline.saveKey);
  const p=newProfile();p.started=true;p.tutorial.state='done';p.flags.letter=true;p.flags.edran='freed';p.flags.marie='slain';p.flags.echo=true;p.level=5;p.points=3;p.marks=517;p.flasks=1;p.opened=['ash-cache'];assert.equal(p.version,baseline.profileVersion);assert.deepEqual(restoreProfile(p),p);
 });

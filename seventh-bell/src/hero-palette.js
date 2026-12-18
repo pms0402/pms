@@ -21,11 +21,17 @@ export function heroPalette(pixels){
   });
  });
 }
-export function matchHeroPalette(pixels,palette,preserveDark=false){
- const hist=Array.from({length:4},()=>new Uint32Array(256)),totals=[0,0,0,0];
- for(let i=0;i<pixels.length;i+=4)if(pixels[i+3]>=150){const m=heroMaterial(pixels[i],pixels[i+1],pixels[i+2]);if(m>=0){hist[m][light(pixels[i],pixels[i+1],pixels[i+2])]++;totals[m]++;}}
- // Body-only gait sheets have fewer metal highlights. Keep their dark hair
- // and cloth shadows from being promoted to bright neutral/brass tones.
- const lut=hist.map((bins,m)=>{let sum=0;return Array.from(bins,count=>{const q=(sum+count*.5)/Math.max(1,totals[m]);sum+=count;return palette[m][Math.min(31,Math.floor(q*32))];});});
- for(let i=0;i<pixels.length;i+=4)if(pixels[i+3]>=150){const source=[pixels[i],pixels[i+1],pixels[i+2]],m=heroMaterial(...source);if(m>=0){const rgb=lut[m][light(...source)],sourceLight=light(...source),dark=preserveDark&&Math.max(...source)<90&&Math.max(...source)-Math.min(...source)<28,scale=dark?Math.min(1,Math.max(18,sourceLight*1.12)/Math.max(1,light(...rgb))):1;for(let k=0;k<3;k++)pixels[i+k]=Math.round(rgb[k]*scale);}}
+const tables=new WeakMap();
+export function matchHeroPalette(pixels,palette){
+ // A colour has one meaning across the entire character. The former
+ // per-frame histogram promoted dark cloth when the amount of exposed skin
+ // or armour changed, making the character brighten during a sword swing.
+ let table=tables.get(palette);if(!table){table={ramps:palette.map(r=>[1,6,12,18,24,31].map(i=>r[i])),cache:new Map()};tables.set(palette,table);}
+ for(let i=0;i<pixels.length;i+=4)if(pixels[i+3]>=150){
+  const r=pixels[i],g=pixels[i+1],b=pixels[i+2],m=heroMaterial(r,g,b);
+  if(m<0){pixels[i+3]=0;continue;}
+  const key=m*32768+(r>>3)*1024+(g>>3)*32+(b>>3);let rgb=table.cache.get(key);
+  if(!rgb){const qr=(r>>3)*8+4,qg=(g>>3)*8+4,qb=(b>>3)*8+4;let distance=Infinity;for(const candidate of table.ramps[m]){const d=(qr-candidate[0])**2*2+(qg-candidate[1])**2*3+(qb-candidate[2])**2;if(d<distance){distance=d;rgb=candidate;}}table.cache.set(key,rgb);}
+  pixels[i]=rgb[0];pixels[i+1]=rgb[1];pixels[i+2]=rgb[2];
+ }
 }

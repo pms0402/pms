@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "width": 1440,
+      "key": "hero-motion"
+    },
+    {
+      "width": 1440,
+      "key": "patrol-cycle"
+    },
+    {
+      "width": 1440,
+      "key": "patrol-contact"
+    },
+    {
+      "width": 1440,
+      "key": "strip-hero"
+    },
+    {
+      "width": 1440,
+      "key": "strip-patrol"
+    },
+    {
+      "width": 1440,
+      "key": "home"
+    },
+    {
+      "width": 390,
+      "key": "hero-motion"
+    },
+    {
+      "width": 390,
+      "key": "patrol-cycle"
+    },
+    {
+      "width": 390,
+      "key": "patrol-contact"
+    },
+    {
+      "width": 390,
+      "key": "strip-hero"
+    },
+    {
+      "width": 390,
+      "key": "strip-patrol"
+    },
+    {
+      "width": 390,
+      "key": "home"
+    },
+    {
+      "width": 320,
+      "key": "hero-motion"
+    },
+    {
+      "width": 320,
+      "key": "patrol-cycle"
+    },
+    {
+      "width": 320,
+      "key": "patrol-contact"
+    },
+    {
+      "width": 320,
+      "key": "strip-hero"
+    },
+    {
+      "width": 320,
+      "key": "strip-patrol"
+    },
+    {
+      "width": 320,
+      "key": "home"
+    }
+  ],
+  "videoPairsPlayed": 3,
+  "errors": []
+}

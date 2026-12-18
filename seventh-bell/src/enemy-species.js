@@ -1,3 +1,4 @@
+import {patrolPose} from './patrol-animation.js';
 import {FOE_POSES} from './foe-pose-registration.js';
 import {stageValue} from './stage-difficulty.js';
 import {creatureGaitPose,FOE_GAIT_SOURCES} from './creature-motion.js';
@@ -13,7 +14,7 @@ const rows=[
 export const SPECIES=Object.fromEntries(rows.map(([id,name,role,hp,w,h,speed,windup,combo,reach],i)=>[id,{id,name,role,hp,w,h,speed,windup,combo,reach,chapter:1+Math.floor(i/3),slot:i%3,sheet:'foes-'+(1+Math.floor(i/3)),flying:['dive','notes','paper','lantern','resonator'].includes(role)}]));
 export const CHAPTER_ENEMIES=Array.from({length:7},(_,i)=>Object.keys(SPECIES).slice(i*3,i*3+3));
 export function makeSpecies(e,id){const d=SPECIES[id];return{...e,type:id,rank:d.chapter-1,w:d.w,h:d.h,hp:stageValue(d.hp,d.chapter,'enemy','hp'),maxHp:stageValue(d.hp,d.chapter,'enemy','hp'),flying:d.flying,cooldown:1.4,guardHits:0,attackCycle:0,beat:0,elite:!!e.elite};}
-export function nativeEnemyPose(e){const d=SPECIES[e.type];if(!d)return null;let row=d.slot*3,col=0;
+export function nativeEnemyPose(e){const coherent=patrolPose(e);if(coherent)return coherent;const d=SPECIES[e.type];if(!d)return null;let row=d.slot*3,col=0;
  if(e.dead){row+=2;col=Math.min(5,3+Math.floor(e.deathT*3));}
  else if(e.stagger>0){row+=2;col=2;}
  else if(e.shielding&&['idle','guard'].includes(e.state)&&Math.abs(e.vx)<1&&!e.gaitSettling){row+=2;col=e.state==='guard'?1:0;}

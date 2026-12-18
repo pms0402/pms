@@ -1,6 +1,6 @@
 {
   "name": "echoes-of-the-seventh-bell",
-  "version": "0.25.1",
+  "version": "0.26.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -67,6 +67,9 @@
     "test:architecture": "node tests/architecture-browser.mjs",
     "review:brag": "node tools/capture-brag.mjs",
     "review:architecture": "node tools/capture-architecture.mjs",
-    "test:drop-through": "node tests/drop-through-browser.mjs"
+    "test:drop-through": "node tests/drop-through-browser.mjs",
+    "test:actors": "node tests/actors-browser.mjs",
+    "review:actors": "node tools/capture-actors.mjs",
+    "test:dialogue": "node --test tests/dialogue.test.mjs"
   }
 }

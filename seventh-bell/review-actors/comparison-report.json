@@ -1,0 +1,49 @@
+{
+  "baseline": {
+    "version": "0.25.1",
+    "commit": "96570d0e45ce643dec4bc1794e9c8aaabc32ab61"
+  },
+  "version": "0.26.0",
+  "worldGeometryEqual": true,
+  "worldPatchPixelsEqual": [
+    "floor",
+    "sky"
+  ],
+  "unmodifiedCrossbowStripEqual": true,
+  "comparisons": [
+    {
+      "kind": "hero-motion",
+      "exact": true,
+      "ticks": 564,
+      "traceSha256": "688f88c3d407964fd5d2b6407321ddba60b9e2894046e02680717a370eae6cbc",
+      "states": [],
+      "playerHit": false
+    },
+    {
+      "kind": "patrol-cycle",
+      "exact": true,
+      "ticks": 672,
+      "traceSha256": "ea39532eca03320ed167e34b9e1b9d3d00400cbc8f0676d6a09aa4aa6c41b17f",
+      "states": [
+        "idle",
+        "windup",
+        "attack",
+        "recover"
+      ],
+      "playerHit": false
+    },
+    {
+      "kind": "patrol-contact",
+      "exact": true,
+      "ticks": 480,
+      "traceSha256": "2443f4036cc45e715154e8d57b7aacfe16869bf64a39197f51c443c19eb6d66b",
+      "states": [
+        "idle",
+        "windup",
+        "attack",
+        "recover"
+      ],
+      "playerHit": true
+    }
+  ]
+}

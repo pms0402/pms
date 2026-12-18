@@ -162,3 +162,14 @@ Version 0.25.0 adds four original Brag character atlases and two architecture at
 The Brag sources contain 176 drawings: two 8×8 action sheets, a 6×4 reaction sheet and a 6×4 distance-driven stride sheet. Two chain-action cells have a clipped source boundary and are excluded from live animation. The hammer uses sixteen source poses. Registration measurements retain one scale and neutral anatomy height per sheet, rather than resizing each pose. Offline extraction removes saturated export-key remnants and uses hard alpha; native rendering applies the shared forty-colour material palette. These are generated pixel-style sprite drawings, not a claim of hand-pixelled commercial assets or perfect frame-by-frame anatomy.
 
 The 4×3 door and 3×3 structure sheets redraw nineteen previously used passage props; two extra doorway cells remain available for inspection. The existing destination rectangles, foot anchors and passage geometry remain in place. The eleven original stone/wood floor cells retain their 128px preparation, exact RGBA pixels and pivots. Prop cells are prepared at 256 logical pixels and rasterized onto the same native output grid as actors; the original source PNGs are not fetched at runtime. Lossless packed runtime pages are rebuilt from these sources and the retained existing artwork. Impact audio is synthesized in Web Audio; no external recordings were added.
+
+
+Version 0.26.0 adds three original actor atlases, copied unchanged from OpenAI image-tool outputs:
+
+| Asset | Source output | Use |
+| --- | --- | --- |
+| patrol-coherent.png | exec-ed40d911-3161-4e98-9265-c0e87ee53abd.png | 6×8: idle, 24-step walk, guard, hurt and death |
+| patrol-coherent-actions.png | exec-a57054eb-d95b-4b84-b2c3-1f10a4739bff.png | 6×4: preparation, acceleration, contact, inertia and recovery |
+| hero-air.png | exec-c6a0905a-19a2-4e2e-a411-39cc90b0633c.png | 6×4: rise, fall, landing and hurt, body-only with the existing separate sword |
+
+The references were this project's own prepared actor sprites. These are generated pixel-style drawings, not imported commercial game art or a claim of hand-pixelled animation. Source PNGs retain their original pixels; alpha/fringe cleanup, fixed material ramps and measured registration happen in the offline compiler. Each atlas has one anatomical scale and is prepared at its final 60px standing height. The 96 prepared cells include one edge-clipped final patrol death pose, excluded from playback in favour of the preceding intact pose. Buildings, backgrounds, terrain and their source artwork are retained. The original 24-frame hero sword clips and combat timing remain in use.

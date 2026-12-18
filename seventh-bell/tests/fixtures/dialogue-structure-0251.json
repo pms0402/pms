@@ -1,0 +1,1671 @@
+{
+  "baseline": "96570d0 (0.25.1)",
+  "narrative": [
+    {
+      "id": "homecoming",
+      "title": "남아 있는 자리",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "누나",
+          "action": "repair",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "setting": "home",
+          "memory": true
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "수리공",
+          "action": "repair",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "setting": "home",
+          "memory": true
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "누나",
+          "action": "touch",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "setting": "home",
+          "memory": true
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "수리공",
+          "action": "return",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "setting": "home",
+          "next": "집 안을 살펴본다"
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "수리공",
+          "action": "search",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "setting": "home",
+          "next": "엘마에게 묻는다"
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "엘마",
+          "action": "deny",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "setting": "home"
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "수리공",
+          "action": "trace",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "setting": "home",
+          "next": "종 안쪽의 종이를 꺼낸다"
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "누나의 편지",
+          "action": "letter",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "setting": "home"
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "수리공",
+          "action": "vow",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "setting": "home",
+          "next": "누나의 편지를 챙긴다"
+        }
+      ]
+    },
+    {
+      "id": "arrival-1",
+      "title": "잊힌 성벽",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "엘마",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "수리공",
+          "action": "inspect",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "엘마",
+          "action": "guide",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "parley-edran",
+      "title": "에드란 앞에서",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "수리공",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "edran"
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "에드란",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "edran"
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "수리공",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "edran"
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "에드란",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "edran"
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "수리공",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "edran"
+        },
+        {
+          "stage": "world",
+          "chapter": 1,
+          "speaker": "에드란",
+          "action": "bar-way",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "edran"
+        }
+      ]
+    },
+    {
+      "id": "arrival-2",
+      "title": "침묵의 대성당",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 2,
+          "speaker": "엘마",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 2,
+          "speaker": "수리공",
+          "action": "inspect",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 2,
+          "speaker": "엘마",
+          "action": "guide",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "parley-marie",
+      "title": "마리에 앞에서",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 2,
+          "speaker": "수리공",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "marie"
+        },
+        {
+          "stage": "world",
+          "chapter": 2,
+          "speaker": "마리에",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "marie"
+        },
+        {
+          "stage": "world",
+          "chapter": 2,
+          "speaker": "수리공",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "marie"
+        },
+        {
+          "stage": "world",
+          "chapter": 2,
+          "speaker": "마리에",
+          "action": "bar-way",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "marie"
+        }
+      ]
+    },
+    {
+      "id": "arrival-3",
+      "title": "불 꺼진 제철도시",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 3,
+          "speaker": "엘마",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 3,
+          "speaker": "수리공",
+          "action": "inspect",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 3,
+          "speaker": "엘마",
+          "action": "guide",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "parley-brag",
+      "title": "브라그 앞에서",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 3,
+          "speaker": "수리공",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "brag"
+        },
+        {
+          "stage": "world",
+          "chapter": 3,
+          "speaker": "브라그",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "brag"
+        },
+        {
+          "stage": "world",
+          "chapter": 3,
+          "speaker": "수리공",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "brag"
+        },
+        {
+          "stage": "world",
+          "chapter": 3,
+          "speaker": "브라그",
+          "action": "bar-way",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "brag"
+        }
+      ]
+    },
+    {
+      "id": "arrival-4",
+      "title": "뒤집힌 서고",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 4,
+          "speaker": "엘마",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 4,
+          "speaker": "수리공",
+          "action": "inspect",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 4,
+          "speaker": "엘마",
+          "action": "guide",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "parley-leonel",
+      "title": "레오넬 앞에서",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 4,
+          "speaker": "수리공",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "leonel"
+        },
+        {
+          "stage": "world",
+          "chapter": 4,
+          "speaker": "레오넬",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "leonel"
+        },
+        {
+          "stage": "world",
+          "chapter": 4,
+          "speaker": "수리공",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "leonel"
+        },
+        {
+          "stage": "world",
+          "chapter": 4,
+          "speaker": "레오넬",
+          "action": "bar-way",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "leonel"
+        }
+      ]
+    },
+    {
+      "id": "arrival-5",
+      "title": "왕관 없는 궁전",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 5,
+          "speaker": "엘마",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 5,
+          "speaker": "수리공",
+          "action": "inspect",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 5,
+          "speaker": "엘마",
+          "action": "guide",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "parley-arkein",
+      "title": "아르케인 앞에서",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 5,
+          "speaker": "수리공",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "arkein"
+        },
+        {
+          "stage": "world",
+          "chapter": 5,
+          "speaker": "아르케인",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "arkein"
+        },
+        {
+          "stage": "world",
+          "chapter": 5,
+          "speaker": "수리공",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "arkein"
+        },
+        {
+          "stage": "world",
+          "chapter": 5,
+          "speaker": "아르케인",
+          "action": "bar-way",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "arkein"
+        }
+      ]
+    },
+    {
+      "id": "arrival-6",
+      "title": "멎은 항구",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 6,
+          "speaker": "엘마",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 6,
+          "speaker": "수리공",
+          "action": "inspect",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 6,
+          "speaker": "엘마",
+          "action": "guide",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "parley-neris",
+      "title": "네리스 앞에서",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 6,
+          "speaker": "수리공",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "neris"
+        },
+        {
+          "stage": "world",
+          "chapter": 6,
+          "speaker": "네리스",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "neris"
+        },
+        {
+          "stage": "world",
+          "chapter": 6,
+          "speaker": "수리공",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "neris"
+        },
+        {
+          "stage": "world",
+          "chapter": 6,
+          "speaker": "네리스",
+          "action": "bar-way",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "neris"
+        }
+      ]
+    },
+    {
+      "id": "arrival-7",
+      "title": "일곱 번째 종탑",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 7,
+          "speaker": "엘마",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 7,
+          "speaker": "수리공",
+          "action": "inspect",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "stage": "world",
+          "chapter": 7,
+          "speaker": "엘마",
+          "action": "guide",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "parley-carillon",
+      "title": "카리온 앞에서",
+      "kind": "scene",
+      "cue": "memory",
+      "shots": [
+        {
+          "stage": "world",
+          "chapter": 7,
+          "speaker": "수리공",
+          "action": "approach",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "carillon"
+        },
+        {
+          "stage": "world",
+          "chapter": 7,
+          "speaker": "카리온",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "carillon"
+        },
+        {
+          "stage": "world",
+          "chapter": 7,
+          "speaker": "수리공",
+          "action": "speak",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "carillon"
+        },
+        {
+          "stage": "world",
+          "chapter": 7,
+          "speaker": "카리온",
+          "action": "bar-way",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1,
+          "boss": "carillon"
+        }
+      ]
+    }
+  ],
+  "boss": [
+    {
+      "id": "edran",
+      "title": "닫힌 문 바깥",
+      "kind": "boss",
+      "cue": "bell",
+      "shots": [
+        {
+          "atlas": "story-scenes",
+          "index": 0,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 0,
+          "speaker": "수리공",
+          "focus": [
+            0.46,
+            0.5
+          ],
+          "zoom": 1.05
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 0,
+          "speaker": "에드란",
+          "focus": [
+            0.53,
+            0.46
+          ],
+          "zoom": 1.1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 0,
+          "speaker": "",
+          "focus": [
+            0.56,
+            0.48
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "edran",
+      "title": "닫힌 문 바깥",
+      "kind": "boss",
+      "cue": "bell",
+      "shots": [
+        {
+          "atlas": "story-scenes",
+          "index": 0,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 0,
+          "speaker": "수리공",
+          "focus": [
+            0.46,
+            0.5
+          ],
+          "zoom": 1.05
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 0,
+          "speaker": "",
+          "focus": [
+            0.53,
+            0.46
+          ],
+          "zoom": 1.1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 0,
+          "speaker": "",
+          "focus": [
+            0.56,
+            0.48
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "marie",
+      "title": "맡겨 둔 목소리",
+      "kind": "boss",
+      "cue": "bell",
+      "shots": [
+        {
+          "atlas": "story-scenes",
+          "index": 1,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 1,
+          "speaker": "수리공",
+          "focus": [
+            0.46,
+            0.5
+          ],
+          "zoom": 1.05
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 1,
+          "speaker": "마리에",
+          "focus": [
+            0.53,
+            0.46
+          ],
+          "zoom": 1.1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 1,
+          "speaker": "",
+          "focus": [
+            0.56,
+            0.48
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "marie",
+      "title": "맡겨 둔 목소리",
+      "kind": "boss",
+      "cue": "bell",
+      "shots": [
+        {
+          "atlas": "story-scenes",
+          "index": 1,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 1,
+          "speaker": "수리공",
+          "focus": [
+            0.46,
+            0.5
+          ],
+          "zoom": 1.05
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 1,
+          "speaker": "",
+          "focus": [
+            0.53,
+            0.46
+          ],
+          "zoom": 1.1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 1,
+          "speaker": "",
+          "focus": [
+            0.56,
+            0.48
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "brag",
+      "title": "사람을 들이지 말 것",
+      "kind": "boss",
+      "cue": "mechanism",
+      "shots": [
+        {
+          "atlas": "story-scenes",
+          "index": 2,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 2,
+          "speaker": "수리공",
+          "focus": [
+            0.46,
+            0.5
+          ],
+          "zoom": 1.05
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 2,
+          "speaker": "브라그",
+          "focus": [
+            0.53,
+            0.46
+          ],
+          "zoom": 1.1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 2,
+          "speaker": "",
+          "focus": [
+            0.56,
+            0.48
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "brag",
+      "title": "사람을 들이지 말 것",
+      "kind": "boss",
+      "cue": "mechanism",
+      "shots": [
+        {
+          "atlas": "story-scenes",
+          "index": 2,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 2,
+          "speaker": "수리공",
+          "focus": [
+            0.46,
+            0.5
+          ],
+          "zoom": 1.05
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 2,
+          "speaker": "",
+          "focus": [
+            0.53,
+            0.46
+          ],
+          "zoom": 1.1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 2,
+          "speaker": "",
+          "focus": [
+            0.56,
+            0.48
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "leonel",
+      "title": "아직 쓰지 않은 삶",
+      "kind": "boss",
+      "cue": "bell",
+      "shots": [
+        {
+          "atlas": "story-scenes",
+          "index": 3,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 3,
+          "speaker": "수리공",
+          "focus": [
+            0.46,
+            0.5
+          ],
+          "zoom": 1.05
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 3,
+          "speaker": "레오넬",
+          "focus": [
+            0.53,
+            0.46
+          ],
+          "zoom": 1.1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 3,
+          "speaker": "",
+          "focus": [
+            0.56,
+            0.48
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "leonel",
+      "title": "아직 쓰지 않은 삶",
+      "kind": "boss",
+      "cue": "bell",
+      "shots": [
+        {
+          "atlas": "story-scenes",
+          "index": 3,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 3,
+          "speaker": "수리공",
+          "focus": [
+            0.46,
+            0.5
+          ],
+          "zoom": 1.05
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 3,
+          "speaker": "",
+          "focus": [
+            0.53,
+            0.46
+          ],
+          "zoom": 1.1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 3,
+          "speaker": "",
+          "focus": [
+            0.56,
+            0.48
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "arkein",
+      "title": "한 번만 더",
+      "kind": "boss",
+      "cue": "bell",
+      "shots": [
+        {
+          "atlas": "story-scenes",
+          "index": 4,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 4,
+          "speaker": "수리공",
+          "focus": [
+            0.46,
+            0.5
+          ],
+          "zoom": 1.05
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 4,
+          "speaker": "아르케인",
+          "focus": [
+            0.53,
+            0.46
+          ],
+          "zoom": 1.1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 4,
+          "speaker": "",
+          "focus": [
+            0.56,
+            0.48
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "arkein",
+      "title": "한 번만 더",
+      "kind": "boss",
+      "cue": "bell",
+      "shots": [
+        {
+          "atlas": "story-scenes",
+          "index": 4,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 4,
+          "speaker": "수리공",
+          "focus": [
+            0.46,
+            0.5
+          ],
+          "zoom": 1.05
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 4,
+          "speaker": "",
+          "focus": [
+            0.53,
+            0.46
+          ],
+          "zoom": 1.1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 4,
+          "speaker": "",
+          "focus": [
+            0.56,
+            0.48
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "neris",
+      "title": "돌아올 곳",
+      "kind": "boss",
+      "cue": "echo",
+      "shots": [
+        {
+          "atlas": "story-scenes",
+          "index": 5,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 5,
+          "speaker": "수리공",
+          "focus": [
+            0.46,
+            0.5
+          ],
+          "zoom": 1.05
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 5,
+          "speaker": "네리스",
+          "focus": [
+            0.53,
+            0.46
+          ],
+          "zoom": 1.1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 5,
+          "speaker": "",
+          "focus": [
+            0.56,
+            0.48
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "neris",
+      "title": "돌아올 곳",
+      "kind": "boss",
+      "cue": "echo",
+      "shots": [
+        {
+          "atlas": "story-scenes",
+          "index": 5,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 5,
+          "speaker": "수리공",
+          "focus": [
+            0.46,
+            0.5
+          ],
+          "zoom": 1.05
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 5,
+          "speaker": "",
+          "focus": [
+            0.53,
+            0.46
+          ],
+          "zoom": 1.1
+        },
+        {
+          "atlas": "story-scenes",
+          "index": 5,
+          "speaker": "",
+          "focus": [
+            0.56,
+            0.48
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "carillon",
+      "title": "종 안에 남은 사람",
+      "kind": "boss",
+      "cue": "bell",
+      "shots": [
+        {
+          "atlas": "finale-scenes",
+          "index": 0,
+          "speaker": "",
+          "focus": [
+            0.5,
+            0.35
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 0,
+          "speaker": "작은 목소리",
+          "focus": [
+            0.5,
+            0.25
+          ],
+          "zoom": 1.12
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 0,
+          "speaker": "수리공",
+          "focus": [
+            0.35,
+            0.5
+          ],
+          "zoom": 1.06
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 0,
+          "speaker": "누나",
+          "focus": [
+            0.64,
+            0.44
+          ],
+          "zoom": 1.08
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 0,
+          "speaker": "누나",
+          "focus": [
+            0.63,
+            0.47
+          ],
+          "zoom": 1.08
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 0,
+          "speaker": "누나",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "carillon",
+      "title": "종 안에 남은 사람",
+      "kind": "boss",
+      "cue": "bell",
+      "shots": [
+        {
+          "atlas": "finale-scenes",
+          "index": 0,
+          "speaker": "",
+          "focus": [
+            0.5,
+            0.35
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 0,
+          "speaker": "",
+          "focus": [
+            0.5,
+            0.25
+          ],
+          "zoom": 1.12
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 0,
+          "speaker": "수리공",
+          "focus": [
+            0.35,
+            0.5
+          ],
+          "zoom": 1.06
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 0,
+          "speaker": "누나",
+          "focus": [
+            0.64,
+            0.44
+          ],
+          "zoom": 1.08
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 0,
+          "speaker": "누나",
+          "focus": [
+            0.63,
+            0.47
+          ],
+          "zoom": 1.08
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 0,
+          "speaker": "누나",
+          "focus": [
+            0.5,
+            0.5
+          ],
+          "zoom": 1
+        }
+      ]
+    }
+  ],
+  "endings": [
+    {
+      "id": "today",
+      "title": "영원한 오늘",
+      "kind": "ending",
+      "cue": "bell",
+      "shots": [
+        {
+          "atlas": "finale-scenes",
+          "index": 1,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 1,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1.12
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 1,
+          "speaker": "아이",
+          "focus": [
+            0.2,
+            0.7
+          ],
+          "zoom": 1.45
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 1,
+          "speaker": "",
+          "focus": [
+            0.2,
+            0.7
+          ],
+          "zoom": 1.45
+        }
+      ]
+    },
+    {
+      "id": "night",
+      "title": "진정한 밤",
+      "kind": "ending",
+      "cue": "shatter",
+      "shots": [
+        {
+          "atlas": "finale-scenes",
+          "index": 2,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.64
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 2,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.64
+          ],
+          "zoom": 1.12
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 2,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.64
+          ],
+          "zoom": 1
+        }
+      ]
+    },
+    {
+      "id": "dawn",
+      "title": "여명의 잔향",
+      "kind": "ending",
+      "cue": "bell",
+      "shots": [
+        {
+          "atlas": "finale-scenes",
+          "index": 3,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 3,
+          "speaker": "누나",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1.12
+        },
+        {
+          "atlas": "finale-scenes",
+          "index": 3,
+          "speaker": "",
+          "focus": [
+            0.48,
+            0.5
+          ],
+          "zoom": 1
+        }
+      ]
+    }
+  ]
+}

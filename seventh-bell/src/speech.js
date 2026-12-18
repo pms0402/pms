@@ -1,10 +1,10 @@
 import {guideLines} from './narrative.js';
 import {dockkeeperScript} from './late-story.js';
 export function elmaScript(profile){const f=profile.flags;
- const greeting=f.marie?guideLines(profile)[0]:f.edran==='freed'?'문지기가 내려왔더라. 이름을 물었는데, 한참을 생각했어.':f.edran==='slain'?'종은 울리는데 골목이 어두워. 아까는 이렇지 않았어.':'문은 아직 닫혀 있어. 아래 묘지에 장치가 하나 남아 있을 거야.';
- if(profile.quests.elma==='done')return{lines:[greeting,'덕분에 금은 다 메웠어. 오늘 밤은 넘기겠네. 고맙다.'],choice:null};
- if(profile.quests.elma==='active')return f.lead?{lines:['찾아왔구나. 납은 이쪽에 놓아줘.'],choice:'deliver'}:{lines:['보급함은 순례교 위쪽에 있어. 무너진 발판을 타고 올라가면 돼.','난 여기 있을게. 발밑 조심하고.'],choice:null};
- return f.lead?{lines:[greeting,'손에 든 건 종 수리할 때 쓰는 납이네.','내 종에 금이 갔어. 조금 나눠 줄 수 있겠니? 값은 줄게.'],choice:'accept'}:{lines:[greeting,'네 집 열쇠는 내가 고쳐 줬지. …누구랑 살았더라.','종에 금이 갔어. 순례교 보급함에 납이 좀 남아 있을 텐데.','찾으면 가져다줄래? 동전 스무 개는 줄 수 있어.'],choice:'accept'};
+ const greeting=f.marie?guideLines(profile)[0]:f.edran==='freed'?'에드란이 내려왔더라. 자기 이름을 대는데 한참 걸렸어.':f.edran==='slain'?'종은 아까도 울렸어. 그런데 골목이 점점 어두워지네.':'문은 아직 안 열렸어. 아래 묘지로 돌아가 봐. 장치가 하나 남아 있을 거야.';
+ if(profile.quests.elma==='done')return{lines:[greeting,'납은 잘 썼어. 금 간 데도 다 메웠고. 고맙다. 이제 종을 쳐도 되겠어.'],choice:null};
+ if(profile.quests.elma==='active')return f.lead?{lines:['찾았구나. 그 납은 작업대에 놓아 주겠니?'],choice:'deliver'}:{lines:['순례교 위쪽 보급함이야. 무너진 발판을 밟고 올라가면 보일 거야.','난 여기서 손보고 있을게. 발밑 잘 보고.'],choice:null};
+ return f.lead?{lines:[greeting,'그거 수리용 납이지? 마침 잘됐다.','내 종에 금이 갔거든. 조금만 나눠 주겠니? 값은 치를게.'],choice:'accept'}:{lines:[greeting,'집 열쇠는 잘 맞니? 전에 고쳐 준 뒤로 통 못 봤네.','이 종도 좀 봐. 금이 갔어. 순례교 보급함에 수리용 납이 남았을 텐데.','가는 길에 찾아다 주겠니? 동전 스무 개는 줄게.'],choice:'accept'};
 }
 // World-clock timing keeps speech in step with menus and never pauses the game.
 export class ProximitySpeech{
