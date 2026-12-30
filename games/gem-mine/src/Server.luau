@@ -10,6 +10,7 @@ local Dig = require(script.Parent.DigLayout)
 local DigTerrain = require(script.Parent.DigTerrain)
 local Rebirth = require(script.Parent.Rebirth)
 local Plots = require(script.Parent.Plots)
+local Guide = require(script.Parent.MineGuide)
 local Works = script.Parent.MineWorks and require(script.Parent.MineWorks)
 local Config = require(script.Parent.Config)
 local world = workspace:WaitForChild("GrindWorld")
@@ -117,8 +118,12 @@ local function syncIndustry(player, profile)
 	end
 	local state = Works.snapshot(profile, Config)
 	state.coins = Money.format(profile.coins)
+	state.saleValue = Rebirth.sales(profile, profile.value)
 	state.level = profile.level
 	player:SetAttribute("MineWorks", HttpService:JSONEncode(state))
+	local objective, detail = Guide.next(Config, profile, state)
+	player:SetAttribute("MineObjective", objective)
+	player:SetAttribute("MineObjectiveDetail", detail)
 end
 
 local function updateHud(player, profile)
@@ -457,6 +462,8 @@ local function confirmRebirth(player, command)
 	Works.advance(entry.profile, Config, os.time(), false)
 	local didRebirth, reason = Rebirth.apply(entry.profile)
 	if didRebirth then
+		entry.beacon = nil
+		player:SetAttribute("HasBeacon", false)
 		sendHome(player,entry,character)
 		rebirthRemote:FireClient(player,"Close")
 		task.spawn(function()
@@ -473,6 +480,51 @@ end
 local function insideMine(position)
 	return Dig.inside(position.X, position.Z, 4)
 		or (position.Y < -130 and position.X > 25 and position.X <= 84 and math.abs(position.Z - Dig.centerZ) < 19)
+end
+
+local function clearBeacon(player, entry)
+	entry.beacon = nil
+	player:SetAttribute("HasBeacon", false)
+end
+
+local function rememberBeacon(player, entry, character, root)
+	if entry.profile.rebirths < 1 or root.Position.Y > -7 or not Dig.inside(root.Position.X, root.Position.Z) then
+		return false
+	end
+	local floor = Dig.floorAtDepth(2.5 - root.Position.Y)
+	if not Works.canEnter(entry.profile, Config, floor) then return false end
+	local filter = RaycastParams.new()
+	filter.FilterDescendantsInstances = {character}
+	filter.FilterType = Enum.RaycastFilterType.Exclude
+	local heel = workspace:Raycast(root.Position, Vector3.new(0,-7,0), filter)
+	if not heel or not terrain.byPart[heel.Instance] then
+		return false
+	end
+	entry.beacon = {ground=heel.Instance, pose=root.CFrame, floor=floor}
+	player:SetAttribute("HasBeacon", true)
+	return true
+end
+
+local function returnToFace(player,entry,character,root)
+	local beacon=entry.beacon
+	if root.Position.Y < -4 or not beacon then
+		message(player,"지상에서 복귀 비콘을 사용하세요.")
+		return
+	end
+	if not terrain.byPart[beacon.ground] then
+		clearBeacon(player,entry)
+		message(player,"비콘을 둔 자리가 바뀌었어요. 안정된 땅에서 다시 남겨 주세요.")
+		return
+	end
+	local allowed, failure=Works.canEnter(entry.profile,Config,beacon.floor)
+	if not allowed then
+		message(player,failure)
+		return
+	end
+	character:PivotTo(beacon.pose)
+	player:SetAttribute("MineFloor",beacon.floor)
+	clearSurvey(player,entry)
+	message(player,"비콘을 남겨둔 광맥으로 돌아왔어요.")
 end
 
 local function readDepth(player, entry, character, root)
@@ -519,13 +571,21 @@ local function useDig(player, command, target, point)
 	local character, root = activeCharacter(player)
 	if not root then return end
 	local now = workspace:GetServerTimeNow()
-	if command == "Recall" or command == "Home" then
+	if command == "Recall" or command == "Home" or command == "Beacon" then
 		if now - (entry.lastRecall or 0) >= 1.5 then
 			entry.lastRecall = now
+			if command == "Beacon" then
+				returnToFace(player,entry,character,root)
+				return
+			end
+			local marked=rememberBeacon(player,entry,character,root)
 			if command == "Home" then
 				sendHome(player,entry,character)
 			else
 				recall(player, entry, character)
+			end
+			if marked then
+				message(player,"광맥에 비콘을 남겼어요. G로 이 위치로 돌아갈 수 있어요.")
 			end
 		end
 		return
@@ -570,14 +630,18 @@ local function useDig(player, command, target, point)
 	local amount = Rules.blockAmount(Config, profile, block)
 	local where, hue = target.Position, target.Color
 	local outcome = terrain:hit(target, Rules.miningPower(profile), profile.bag + amount <= Rules.capacity(profile))
-	if outcome == "Full" then
+	if outcome == "Hit" then
+		digRemote:FireClient(player,"Strike",ray.Position or aim,hue)
+	elseif outcome == "Full" then
 		message(player, "가방이 가득 찼어요. T로 지상 판매대에 돌아가세요.")
 	elseif outcome == "Broken" then
 		local marked = block.key == entry.scanKey and now < entry.scanUntil
+		local name = block.ore and Rules.station(Config, profile, block.tier).name or block.name
 		message(player, Rules.harvestBlock(Config, profile, block, marked))
 		if marked then clearSurvey(player, entry) end
 		updateHud(player, profile)
 		digRemote:FireAllClients("Break", where, hue, block.ore)
+		digRemote:FireClient(player,"Loot",name,amount,block.ore)
 	end
 end
 
@@ -832,6 +896,9 @@ if workshopRemote then
 					local totals = Works.advance(entry.profile, Config, stamp, false)
 					if totals and totals.coins > 0 then
 						player:SetAttribute("CoinsText", Money.format(entry.profile.coins))
+					end
+					if entry.beacon and not terrain.byPart[entry.beacon.ground] then
+						clearBeacon(player,entry)
 					end
 					if entry.scanKey and now >= entry.scanUntil then
 						entry.scanKey = nil

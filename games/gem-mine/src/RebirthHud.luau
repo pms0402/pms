@@ -20,9 +20,9 @@ end
 
 local panel=create("Frame","RebirthPanel",screen,{
 	AnchorPoint=Vector2.new(.5,.5),Position=UDim2.fromScale(.5,.5),
-	Size=UDim2.new(1,-24,0,307),Visible=false,BackgroundColor3=slate,BorderSizePixel=0,ZIndex=20,
+	Size=UDim2.new(1,-24,0,339),Visible=false,BackgroundColor3=slate,BorderSizePixel=0,ZIndex=20,
 })
-create("UISizeConstraint","Width",panel,{MaxSize=Vector2.new(450,307)})
+create("UISizeConstraint","Width",panel,{MaxSize=Vector2.new(450,339)})
 corner(panel,14)
 create("UIStroke","Border",panel,{Color=bronze,Transparency=.55,Thickness=1.3})
 
@@ -47,8 +47,9 @@ local requirements=label("Requirements",49,34,"",13,muted)
 local power=label("Power",92,20,"",14,parchment)
 local sale=label("Sale",118,20,"",14,parchment)
 local ore=label("Ore",144,20,"",14,parchment)
-label("Reset",178,48,"코인·곡괭이·가방은 초기화돼요. 설비·훈련·토큰·탐험 기록은 남아요.",12,muted)
-local prompt=label("Status",226,26,"",12,bronze)
+label("BeaconPerk",171,33,"첫 환생 보상 · 광맥 복귀 비콘(G)으로 왕복 줄이기",13,bronze)
+label("Reset",205,48,"코인·곡괭이·가방은 초기화돼요. 설비·훈련·토큰·탐험 기록은 남아요.",12,muted)
+local prompt=label("Status",253,30,"",12,bronze)
 local cancel=button("Dismiss",UDim2.new(1,-183,1,-44),UDim2.fromOffset(69,34),"닫기",Color3.fromRGB(81,69,62))
 local confirm=button("Confirm",UDim2.new(1,-108,1,-44),UDim2.fromOffset(95,34),"환생",Color3.fromRGB(125,84,55))
 

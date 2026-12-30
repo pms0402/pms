@@ -31,15 +31,6 @@ end
 local function round(owner, radius)
 	create("UICorner","Radius",owner,{CornerRadius=UDim.new(0,radius)})
 end
-local depth = create("Frame","DepthGauge",screen,{
-	AnchorPoint=Vector2.new(1,0),Position=UDim2.new(1,-12,0,12),
-	Size=UDim2.fromOffset(156,48),BackgroundColor3=ash,BackgroundTransparency=.1,BorderSizePixel=0,
-})
-round(depth,8)
-local elevation = text(depth,"Now",UDim2.new(1,-10,0,22),UDim2.fromOffset(5,3),"지하 0 m",17)
-local record = text(depth,"Record",UDim2.new(1,-10,0,17),UDim2.fromOffset(5,25),"최심 0 m",11)
-record.TextColor3 = Color3.fromRGB(197,173,141)
-
 local targetBox = create("Frame","FocusedBlock",screen,{
 	AnchorPoint=Vector2.new(.5,0),Position=UDim2.new(.5,0,.5,42),
 	Size=UDim2.fromOffset(198,48),BackgroundColor3=ash,BackgroundTransparency=.13,BorderSizePixel=0,Visible=false,
@@ -56,6 +47,13 @@ local fill=create("Frame","Integrity",gauge,{
 })
 round(fill,3)
 
+local pickup=text(screen,"PickupPopup",UDim2.fromOffset(210,28),UDim2.new(.5,0,.5,-38),"",17)
+pickup.AnchorPoint=Vector2.new(.5,.5)
+pickup.TextStrokeTransparency=.46
+pickup.Visible=false
+local popupTween
+local popupVersion=0
+
 local function control(name, value, position)
 	local button=create("TextButton",name,screen,{
 		AnchorPoint=Vector2.new(1,1),Position=position,
@@ -67,7 +65,14 @@ local function control(name, value, position)
 end
 local escape=control("ReturnSurface","T · 지상 복귀",UDim2.new(1,-12,1,-54))
 local home=control("ReturnPlot","B · 내 작업장",UDim2.new(1,-12,1,-102))
-local touchDig=control("TouchDig","채굴",UDim2.new(1,-12,1,-146))
+local beacon=control("ReturnBeacon","G · 광맥 복귀",UDim2.new(1,-12,1,-147))
+local touchDig=control("TouchDig","채굴",UDim2.new(1,-12,1,-194))
+local function showBeacon()
+	beacon.Visible=player:GetAttribute("HasBeacon")==true and (player:GetAttribute("DigMeters") or 0)<2
+end
+player:GetAttributeChangedSignal("HasBeacon"):Connect(showBeacon)
+player:GetAttributeChangedSignal("DigMeters"):Connect(showBeacon)
+showBeacon()
 touchDig.Visible=UserInput.TouchEnabled
 local dot=text(screen,"Aim",UDim2.fromOffset(20,20),UDim2.fromScale(.5,.5),"·",24)
 dot.AnchorPoint=Vector2.new(.5,.5)
@@ -87,12 +92,29 @@ local lastSwing=-1
 local holding=false
 local pickaxeMotor
 local swingTween
+local tool
+local toolColors={
+	Color3.fromRGB(111,104,91),Color3.fromRGB(164,178,172),Color3.fromRGB(122,187,189),
+	Color3.fromRGB(211,164,93),Color3.fromRGB(212,153,204),
+}
+local function stylePickaxe()
+	if not tool or not tool.Parent then return end
+	local level=math.clamp(player:GetAttribute("Level") or 1,1,#toolColors)
+	for _, part in ipairs(tool:GetChildren()) do
+		if part.Name=="ForgedHead" or part.Name=="PickTip" then
+			part.Color=toolColors[level]
+			part.Material=level==1 and Enum.Material.Slate or Enum.Material.Metal
+		end
+	end
+end
+player:GetAttributeChangedSignal("Level"):Connect(stylePickaxe)
 
 local function attachPickaxe(character)
 	pickaxeMotor=nil
 	local hand=character:FindFirstChild("RightHand") or character:WaitForChild("RightHand",2) or character:FindFirstChild("Right Arm")
 	if not hand or player.Character~=character then return end
 	local item=create("Model","LocalPickaxe",character,{})
+	tool=item
 	local handle=create("Part","HickoryHandle",item,{
 		Size=Vector3.new(.17,1.84,.19),Color=Color3.fromRGB(151,100,62),Material=Enum.Material.Wood,
 		Massless=true,CanCollide=false,CanQuery=false,CanTouch=false,CFrame=hand.CFrame,
@@ -113,6 +135,7 @@ local function attachPickaxe(character)
 	pickaxeMotor=create("Motor6D","PickGrip",hand,{
 		Part0=hand,Part1=handle,C0=CFrame.new(.13,-.16,-.14)*CFrame.Angles(math.rad(65),0,math.rad(-12)),
 	})
+	stylePickaxe()
 end
 player.CharacterAdded:Connect(function(character) task.spawn(attachPickaxe,character) end)
 if player.Character then task.spawn(attachPickaxe,player.Character) end
@@ -141,11 +164,19 @@ local function returnHome()
 	remote:FireServer("Home")
 end
 home.Activated:Connect(returnHome)
+local function returnToFace()
+	if beacon.Visible then
+		holding=false
+		remote:FireServer("Beacon")
+	end
+end
+beacon.Activated:Connect(returnToFace)
 touchDig.Activated:Connect(swing)
 UserInput.InputBegan:Connect(function(input, processed)
 	if processed then return end
 	if input.KeyCode==Enum.KeyCode.T then recall() end
 	if input.KeyCode==Enum.KeyCode.B then returnHome() end
+	if input.KeyCode==Enum.KeyCode.G then returnToFace() end
 	if input.UserInputType==Enum.UserInputType.MouseButton1 or input.KeyCode==Enum.KeyCode.ButtonR2 then
 		holding=true
 		swing()
@@ -173,30 +204,51 @@ end
 player:GetAttributeChangedSignal("SurveyKey"):Connect(refreshSignal)
 refreshSignal()
 
-local function refreshDepth()
-	local meters=player:GetAttribute("DigMeters") or 0
-	elevation.Text=("지하 %d m"):format(meters)
-	record.Text=("최심 %d m"):format(player:GetAttribute("DigRecord") or 0)
-end
-for _, stat in {"DigMeters","DigRecord"} do player:GetAttributeChangedSignal(stat):Connect(refreshDepth) end
-refreshDepth()
-
 local FX=create("Folder","LocalMiningEffects",workspace,{})
-remote.OnClientEvent:Connect(function(name, position, pigment, premium)
-	if name~="Break" then return end
+local hitUntil=0
+remote.OnClientEvent:Connect(function(action, value, auxiliary, ore)
+	if action=="Loot" then
+		popupVersion+=1
+		local id=popupVersion
+		if popupTween then popupTween:Cancel() end
+		pickup.Visible=true
+		pickup.Position=UDim2.new(.5,0,.5,-39)
+		pickup.Text=("%s  +%d"):format(value,auxiliary)
+		pickup.TextColor3=ore and Color3.fromRGB(180,242,185) or linen
+		pickup.TextTransparency=0
+		pickup.TextStrokeTransparency=.46
+		task.delay(.55,function()
+			if id~=popupVersion then return end
+			popupTween=TweenService:Create(pickup,TweenInfo.new(.27),{
+				TextTransparency=1,TextStrokeTransparency=1,Position=UDim2.new(.5,0,.5,-58),
+			})
+			popupTween:Play()
+		end)
+		return
+	end
+	if action~="Break" and action~="Strike" then return end
 	local camera=workspace.CurrentCamera
-	if not camera or (camera.CFrame.Position-position).Magnitude>105 then return end
-	for i=1, premium and 6 or 4 do
-		local seed=math.random()
-		local size=.25+seed*.29
+	if not camera or (camera.CFrame.Position-value).Magnitude>85 then return end
+	local final=action=="Break"
+	if not final then hitUntil=os.clock()+.14 end
+	for _=1,final and (ore and 8 or 5) or 4 do
+		local random=math.random()
+		local spread=final and 2.2 or .55
+		local size=final and (.27+random*.24) or (.11+random*.16)
+		local initial=value+Vector3.new((math.random()-.5)*spread,(math.random()-.5)*spread,(math.random()-.5)*spread)
 		local chip=create("Part","Chip",FX,{
-			Position=position+Vector3.new((math.random()-.5)*3,(math.random()-.5)*3,(math.random()-.5)*3),
-			Size=Vector3.new(size,size,size),Color=pigment,Material=premium and Enum.Material.Neon or Enum.Material.Rock,
+			CFrame=CFrame.new(initial)*CFrame.Angles(random*3,random*4,random*2),
+			Size=Vector3.new(size,size*.7,size),Color=auxiliary,Material=ore and Enum.Material.Neon or Enum.Material.Rock,
 			Anchored=true,CanCollide=false,CanQuery=false,CanTouch=false,CastShadow=false,
 		})
-		local endPoint=chip.Position+Vector3.new((math.random()-.5)*5,1+seed*2,(math.random()-.5)*5)
-		TweenService:Create(chip,TweenInfo.new(.34),{Position=endPoint,Transparency=1,Size=Vector3.new(.07,.07,.07)}):Play()
-		Debris:AddItem(chip,.37)
+		local rise=final and 1.7 or .74
+		local endPoint=initial+Vector3.new((math.random()-.5)*spread*2,rise+random*1.32,(math.random()-.5)*spread*2)
+		local duration=final and .36 or .22
+		TweenService:Create(chip,TweenInfo.new(duration,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{
+			CFrame=CFrame.new(endPoint)*CFrame.Angles(random*5,random*4,random*6),
+			Transparency=1,Size=Vector3.new(.04,.04,.04),
+		}):Play()
+		Debris:AddItem(chip,duration+.03)
 	end
 end)
 
@@ -222,11 +274,13 @@ RunService.RenderStepped:Connect(function()
 	targetBox.Visible=focused~=nil
 	selection.Adornee=focused
 	selection.Enabled=focused~=nil
+	selection.FillTransparency=os.clock()<hitUntil and .67 or .9
 	if focused then
 		local hp, max=focused:GetAttribute("Health"),focused:GetAttribute("MaxHealth")
 		if hp and max then
-			targetLabel.Text=("%s · %d/%d"):format(focused:GetAttribute("BlockName") or "지층",hp,max)
+			targetLabel.Text=("%s  ·  %d/%d"):format(focused:GetAttribute("BlockName") or "지층",hp,max)
 			fill.Size=UDim2.fromScale(hp/max,1)
+			fill.BackgroundColor3=gold:Lerp(Color3.fromRGB(207,96,69),1-hp/max)
 		end
 		if holding then swing() end
 	end

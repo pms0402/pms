@@ -13,6 +13,7 @@ local money = load(scripts.Money)
 local rebirth = load(scripts.Rebirth,{script={Parent={Money=money}},require=pass})
 local works = load(scripts.MineWorks,{script={Parent={Money=money,Rebirth=rebirth}},require=pass})
 local rules = load(scripts.Rules,{script={Parent={Money=money,Rebirth=rebirth,MineWorks=works}},require=pass})
+local guide=load(scripts.MineGuide,{script={Parent={Money=money}},require=pass})
 local layout = load(scripts.PlotLayout)
 local plots = load(scripts.Plots,{script={Parent={PlotLayout=layout}},require=pass,Vector3=roblox.Vector3,CFrame=roblox.CFrame,Color3=roblox.Color3})
 local config = load(scripts.Config,{game={GetService=function()
@@ -58,6 +59,28 @@ town:release(players[1])
 local replacement={UserId=500,DisplayName="New Miner",SetAttribute=function() end}
 local first=town:assign(replacement)
 assert(first.Name=="Plot1" and first.DrillParts.DrillBit.Transparency==1)
+
+local function nextStep(state)
+	local snapshot=works.snapshot(state,config)
+	snapshot.coins=money.format(state.coins)
+	return guide.next(config,state,snapshot)
+end
+local miner=rules.newProfile()
+assert(nextStep(miner)=="첫 곡괭이 강화")
+miner.bag,miner.value=5,"45"
+assert(nextStep(miner):find("준비 완료"))
+miner.coins="45"
+assert(nextStep(miner):find("라온"))
+rules.upgrade(miner,config.gear,config)
+miner.works.floors[1].feed=8
+assert(nextStep(miner):find("비취 제련"))
+works.smelt(miner,config,1)
+assert(nextStep(miner):find("제련 중"))
+miner.works.parts[1]=2
+miner.coins="80"
+assert(nextStep(miner):find("지금 설치"))
+works.buy(miner,config,"Drill1")
+assert(nextStep(miner):find("운반 카트"))
 
 local profile=rules.newProfile({
 	level=5,coins=16000,deepestMeters=150,deepestFloor=3,tokens=24,

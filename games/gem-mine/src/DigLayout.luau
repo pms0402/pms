@@ -51,9 +51,11 @@ function Dig.describe(x, row, z, seed)
 	local layer = Dig.floorAtDepth((row - 1) * Dig.cell)
 	local within = (row - 1) % Dig.rowsPerLayer
 	local roll = hash(x, row, z, seed)
-	local ore = roll % 100 < (row < 7 and 47 or 36)
+	local pocket = hash(math.floor((x-1)/2), math.floor((row-1)/3), math.floor((z-1)/2), seed) % 100
+	local chance = pocket < 33 and 61 or 18
+	local ore = roll % 100 < (row < 7 and chance+8 or chance)
 	-- A few readable veins greet a new miner at the lip of the pit.
-	if row == 1 and z == Dig.width and (x == 3 or x == 5 or x == 7) then
+	if row <= 2 and z == Dig.width and (x == 3 or x == 5 or x == 7) then
 		ore = true
 	end
 	local tier = ore and row > 81 and roll % 3 == 0 and 4 or layer

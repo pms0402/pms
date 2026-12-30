@@ -29,6 +29,13 @@ local terrainModule = load(scripts.DigTerrain, {
 	script={Parent={DigLayout=dig}},require=passThrough,
 	Enum=roblox.Enum,Vector3=roblox.Vector3,CFrame=roblox.CFrame,Color3=roblox.Color3,Instance=roblox.Instance,
 })
+local runtimeTerrain
+local newTerrain=terrainModule.new
+terrainModule.new=function(...)
+	runtimeTerrain=newTerrain(...)
+	return runtimeTerrain
+end
+local guide=load(scripts.MineGuide,{script={Parent={Money=money}},require=passThrough})
 local plotLayout=load(scripts.PlotLayout)
 local plotModule=load(scripts.Plots, {
 	script={Parent={PlotLayout=plotLayout}},require=passThrough,
@@ -42,7 +49,14 @@ local rebirthRemote = {
 		rebirthPayload= action=="Open" and payload or nil
 	end,
 }
-local breaks = 0
+local breaks, strikes, pickups = 0, 0, 0
+mineRemote.FireClient = function(_,_,event)
+	if event=="Strike" then
+		strikes+=1
+	elseif event=="Loot" then
+		pickups+=1
+	end
+end
 mineRemote.FireAllClients = function(_, command)
 	assert(command=="Break")
 	breaks += 1
@@ -154,7 +168,7 @@ local function tick()
 	end
 end
 load(scripts.Server, {
-	script = {Parent = {MineWorks = works, Money = money, Rules = rules, Config = config, DigLayout=dig, DigTerrain=terrainModule, Rebirth=rebirth, Plots=plotModule}},
+	script = {Parent = {MineWorks = works, Money = money, Rules = rules, Config = config, DigLayout=dig, DigTerrain=terrainModule, Rebirth=rebirth, Plots=plotModule, MineGuide=guide}},
 	require = passThrough, workspace = workspace, os = {time = function() return math.floor(now) end, clock = os.clock},
 	game = {GetService = function(_, name) return services[name] end, BindToClose = function() end},
 	task = scheduler,
@@ -221,10 +235,10 @@ local candidate=selected
 root.Position=candidate.Position+roblox.Vector3.new(0,5,0)
 now+=.4
 mineRemote.OnServerEvent:Fire(miner,"Hit",candidate)
-assert(attrs.Bag==0 and candidate:GetAttribute("Health")<candidate:GetAttribute("MaxHealth"))
+assert(attrs.Bag==0 and strikes==1 and candidate:GetAttribute("Health")<candidate:GetAttribute("MaxHealth"))
 now+=.4
 mineRemote.OnServerEvent:Fire(miner,"Hit",candidate)
-assert(attrs.Bag==1 and attrs.SurveyKey=="" and attrs.Status:find("희귀") and breaks==1)
+assert(attrs.Bag==1 and attrs.SurveyKey=="" and attrs.Status:find("희귀") and breaks==1 and pickups==1)
 now+=.4
 mineRemote.OnServerEvent:Fire(miner,"Hit",candidate)
 assert(attrs.Bag==1 and breaks==1)
@@ -261,6 +275,23 @@ assert(veteranAttrs.Tokens==77 and veteranRoot.Position.Z>65)
 assert(records.player_3.rebirths==1 and records.player_3.runDepth==0)
 rebirthRemote.OnServerEvent:Fire(veteran,"Confirm")
 assert(veteranAttrs.Rebirths==1)
+local foothold=runtimeTerrain:spawn(4,4,8)
+assert(foothold)
+local face=roblox.CFrame.new(foothold.Position+roblox.Vector3.new(0,6,0))
+veteranRoot.Position, veteranRoot.CFrame=face.Position,face
+selected=foothold
+now+=2
+mineRemote.OnServerEvent:Fire(veteran,"Recall")
+assert(veteranAttrs.HasBeacon and veteranRoot.Position.Z==17)
+now+=2
+mineRemote.OnServerEvent:Fire(veteran,"Beacon")
+assert(veteranRoot.Position==face.Position)
+now+=2
+mineRemote.OnServerEvent:Fire(veteran,"Recall")
+runtimeTerrain:hit(foothold,999,true)
+now+=2
+mineRemote.OnServerEvent:Fire(veteran,"Beacon")
+assert(veteranRoot.Position.Z==17 and not veteranAttrs.HasBeacon)
 players.PlayerRemoving:Fire(veteran)
 players.PlayerRemoving:Fire(idle)
 print("Verified shared digging, separate assigned plots, owner-only storage, plot reuse, NPC rebirth checks, and saved bonuses.")

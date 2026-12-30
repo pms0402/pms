@@ -239,14 +239,14 @@ local function buildHud(model, config)
 	local trainingHeight = config.training and 58 or 0
 	local height = 174 + playtimeHeight + trainingHeight
 	local panel = new("Frame", "Panel", hud, {
-		Position = UDim2.fromOffset(12, 12), Size = UDim2.new(1, -24, 0, 112),
+		Position = UDim2.fromOffset(12, 12), Size = UDim2.new(1, -24, 0, 139),
 		BackgroundColor3 = color(config.ink), BackgroundTransparency = 0.08, BorderSizePixel = 0,
 	})
 	corner(panel, 15)
 	new("UISizeConstraint", "MaxWidth", panel, {MaxSize = roblox.Vector2.new(405, height)})
 	new("UIStroke", "Outline", panel, {Color = color(config.accent), Transparency = 0.66, Thickness = 1})
 	label(panel, "Title", config.title, config.accent, {
-		Position = UDim2.fromOffset(13, 7), Size = UDim2.new(1, -26, 0, 23), TextSize = 20,
+		Position = UDim2.fromOffset(13, 7), Size = UDim2.new(1, -95, 0, 23), TextSize = 20,
 	})
 	local details = new("TextButton", "DetailsToggle", panel, {
 		Position=UDim2.new(1,-75,0,8),Size=UDim2.fromOffset(65,24),Text="광산 기록",
@@ -255,6 +255,12 @@ local function buildHud(model, config)
 	corner(details,6)
 	label(panel, "Stats", "", "FFFFFF", {
 		Position = UDim2.fromOffset(13, 34), Size = UDim2.new(1, -26, 0, 20), TextSize = 15,
+	})
+	label(panel, "Objective", "", "F0D09D", {
+		Position=UDim2.fromOffset(13,61),Size=UDim2.new(1,-26,0,20),TextSize=14,
+	})
+	label(panel, "ObjectiveDetail", "", "D6E5D7", {
+		Position=UDim2.fromOffset(13,84),Size=UDim2.new(1,-26,0,18),TextSize=12,
 	})
 	label(panel, "Upgrade", "", config.accent, {
 		Position = UDim2.fromOffset(13, 56), Size = UDim2.new(1, -26, 0, 16), TextSize = 12,
@@ -284,7 +290,7 @@ local function buildHud(model, config)
 	panel:SetAttribute("ExpandedHeight",height)
 	panel:SetAttribute("ExpandedStatusY",119 + playtimeHeight + trainingHeight)
 	label(panel, "Status", config.instruction, "ECF2FA", {
-		Position = UDim2.fromOffset(13, 65), Size = UDim2.new(1, -26, 0, 46),
+		Position = UDim2.fromOffset(13, 103), Size = UDim2.new(1, -26, 0, 32),
 		TextSize = 14, TextWrapped = true, TextTruncate = Enum.TextTruncate.None,
 	})
 	if config.rankBoard then
@@ -332,6 +338,7 @@ new("ModuleScript", "Config", folder, {
 new("ModuleScript", "Money", folder, {Source = fs.readFile(source .. "Money.luau")})
 new("ModuleScript", "Rebirth", folder, {Source = fs.readFile(source .. "Rebirth.luau")})
 new("ModuleScript", "Plots", folder, {Source = fs.readFile(source .. "Plots.luau")})
+new("ModuleScript", "MineGuide", folder, {Source = fs.readFile(source .. "MineGuide.luau")})
 new("ModuleScript", "PlotLayout", folder, {Source = fs.readFile(source .. "PlotLayout.luau")})
 new("ModuleScript", "MineWorks", folder, {Source = fs.readFile(source .. "MineWorks.luau")})
 new("ModuleScript", "DigLayout", folder, {Source = fs.readFile(source .. "DigLayout.luau")})

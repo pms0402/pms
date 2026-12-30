@@ -23,8 +23,10 @@ local function arrange()
 		local item = panel:FindFirstChild(name)
 		if item then item.Visible = expanded end
 	end
-	panel.Status.Position = UDim2.fromOffset(13, expanded and panel:GetAttribute("ExpandedStatusY") or 65)
-	panel.Size = UDim2.new(1,-24,0,expanded and panel:GetAttribute("ExpandedHeight") or 112)
+	panel.Objective.Visible = not expanded
+	panel.ObjectiveDetail.Visible = not expanded
+	panel.Status.Position = UDim2.fromOffset(13, expanded and panel:GetAttribute("ExpandedStatusY") or 103)
+	panel.Size = UDim2.new(1,-24,0,expanded and panel:GetAttribute("ExpandedHeight") or 139)
 	details.Text = expanded and "기록 접기" or "광산 기록"
 end
 details.Activated:Connect(function()
@@ -35,7 +37,11 @@ arrange()
 
 local function draw()
 	local resets = player:GetAttribute("Rebirths") or 0
-	panel.Title.Text = resets > 0 and ("보석 광산 · 환생 %d회"):format(resets) or "보석 광산"
+	local meters = player:GetAttribute("DigMeters") or 0
+	panel.Title.Text = meters > 0 and ("지하 %d m"):format(meters) or "지상 작업장"
+	if resets > 0 then panel.Title.Text ..= (" · 환생 %d회"):format(resets) end
+	panel.Objective.Text = player:GetAttribute("MineObjective") or "광산 준비 중…"
+	panel.ObjectiveDetail.Text = player:GetAttribute("MineObjectiveDetail") or ""
 	local coins = player:GetAttribute("CoinsText") or "0"
 	local bag = player:GetAttribute("Bag") or 0
 	local capacity = player:GetAttribute("Capacity") or 9
@@ -52,7 +58,9 @@ local function draw()
 	end
 	panel.Upgrade.Text = wallet .. "  ·  " .. (player:GetAttribute("UpgradeLine") or "")
 	panel.Order.Text = player:GetAttribute("OrderLine") or ""
-	panel.Expedition.Text = player:GetAttribute("ExpeditionLine") or ""
+	panel.Expedition.Text = ("최심 %dm  ·  %s"):format(
+		player:GetAttribute("DigRecord") or 0, player:GetAttribute("ExpeditionLine") or ""
+	)
 	panel.Status.Text = player:GetAttribute("Status") or "불러오는 중…"
 	if strength then
 		strength.Text = player:GetAttribute("StrengthLine") or ""
@@ -66,7 +74,7 @@ local function draw()
 end
 
 for _, attribute in {
-	"CoinsText", "Bag", "Capacity", "Level", "Tuning", "Tokens", "AuraCost",
+	"CoinsText", "Bag", "Capacity", "Level", "DigMeters", "DigRecord", "MineObjective", "MineObjectiveDetail", "Tuning", "Tokens", "AuraCost",
 	"UpgradeLine", "OwnsSupporter", "OrderLine", "ExpeditionLine", "Status", "PlaytimeLine", "PlaytimeReward", "Rebirths", "StrengthLine", "HaulingLine", "AppraisalLine",
 } do
 	player:GetAttributeChangedSignal(attribute):Connect(draw)
