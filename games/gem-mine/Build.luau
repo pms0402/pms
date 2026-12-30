@@ -14,8 +14,8 @@ end
 local config = {
 	id = "GemMine", mode = "Mine", title = "보석 광산", gear = "곡괭이",
 	instruction = "내 작업장의 이동 안내판에서 공용 갱도로 갈 수 있어요. 땅을 클릭해 채굴하세요.",
-	action = "채굴", accent = "F1CA8D", ink = "2A2521",
-	sky = "DBD3C1", clock = 14.35,
+	action = "채굴", accent = "EDCA87", ink = "202B28",
+	sky = "D2E3D6", clock = 14.4,
 	orderGoal = 13, firstOrderGoal = 9, expeditionGoal = 11, tokenReward = 2,
 	training = true, rankBoard = true,
 	industry = {
@@ -103,12 +103,12 @@ end
 
 local function sign(base, headline, detail, accent)
 	local gui = new("BillboardGui", "Sign", base, {
-		Size = UDim2.fromOffset(198, 60), StudsOffsetWorldSpace = Vector3.new(0, 5.8, 0),
+		Size = UDim2.fromOffset(176, 55), StudsOffsetWorldSpace = Vector3.new(0, 5.8, 0),
 		MaxDistance = 33, LightInfluence = 0, AlwaysOnTop = false,
 	})
 	local box = new("Frame", "SignPanel", gui, {
-		Size = UDim2.fromScale(1, 1), BackgroundColor3 = color("18243A"),
-		BackgroundTransparency = 0.07, BorderSizePixel = 0,
+		Size = UDim2.fromScale(1, 1), BackgroundColor3 = color("202923"),
+		BackgroundTransparency = 0.16, BorderSizePixel = 0,
 	})
 	corner(box, 12)
 	label(box, "Station", headline, "FFFFFF", {
@@ -137,11 +137,25 @@ end
 
 local function booth(world, name, x, accent)
 	part(world,name.."Counter",Vector3.new(x,1,7),Vector3.new(6.2,2,3.4),"685341",{Material=Enum.Material.WoodPlanks})
-	part(world,name.."OakTop",Vector3.new(x,2.1,7),Vector3.new(6.55,.27,3.7),"947454",{Material=Enum.Material.Wood})
+	part(world,name.."OakTop",Vector3.new(x,2.1,7),Vector3.new(6.55,.27,3.7),"AD926A",{Material=Enum.Material.Wood})
+	part(world,name.."CounterPaint",Vector3.new(x,1.15,8.72),Vector3.new(5.38,1.06,.15),accent,{
+		Material=Enum.Material.WoodPlanks,CanCollide=false,CanQuery=false,
+	})
+	for _, offset in {-2.83,2.83} do
+		part(world,name.."CounterTrim",Vector3.new(x+offset,1.08,8.78),Vector3.new(.17,1.72,.18),"C4A97B",{
+			Material=Enum.Material.Wood,CanCollide=false,CanQuery=false,
+		})
+	end
 	for _, offset in {-2.65,2.65} do
 		part(world,name.."Upright",Vector3.new(x+offset,2.4,5.2),Vector3.new(.34,4.8,.34),"6B513D",{Material=Enum.Material.Wood})
 	end
-	part(world,name.."Awning",CFrame.new(x,4.9,6.2)*CFrame.Angles(math.rad(8),0,0),Vector3.new(6.9,.27,4.5),accent,{Material=Enum.Material.Fabric})
+	part(world,name.."Awning",CFrame.new(x,4.9,6.2)*CFrame.Angles(math.rad(8),0,0),Vector3.new(6.9,.20,4.5),accent,{Material=Enum.Material.Fabric})
+	part(world,name.."AwningTrim",Vector3.new(x,4.68,8.44),Vector3.new(6.96,.22,.19),"C3AD7F",{
+		Material=Enum.Material.Wood,CanCollide=false,CanQuery=false,
+	})
+	part(world,name.."SampleCrate",Vector3.new(x-1.73,2.42,6.68),Vector3.new(.98,.5,1.04),"8C7354",{
+		Material=Enum.Material.WoodPlanks,CanCollide=false,CanQuery=false,
+	})
 	local terminal=part(world,name,Vector3.new(x,1.5,8.75),Vector3.new(3.3,2,1.1),"715943",{
 		CanCollide=false,CanQuery=false,Transparency=1,
 	})
@@ -154,29 +168,24 @@ local function buildWorld(model, config)
 	workspace:SetAttribute("SupporterPassId", 0)
 	local lighting = model:GetService("Lighting")
 	lighting.ClockTime = config.clock
-	lighting.Brightness = 2
-	lighting.Ambient = color("6B6260")
-	lighting.OutdoorAmbient = color("A59680")
+	lighting.Brightness = 2.6
+	lighting.Ambient = color("8D8E75")
+	lighting.OutdoorAmbient = color("BBBA9F")
 	lighting.GlobalShadows = true
 	new("Atmosphere", "Dust", lighting, {
-		Density = 0.19, Offset = 0.06, Color = color(config.sky), Haze = 0.61, Glare = 0.08,
+		Density = 0.17, Offset = 0.06, Color = color(config.sky), Haze = 0.53, Glare = 0.08,
+	})
+	new("ColorCorrectionEffect","QuarryGrade",lighting,{
+		Brightness=.023,Contrast=.029,Saturation=.08,TintColor=color("FFF5E1"),
 	})
 
 	local world = new("Folder", "GrindWorld", workspace)
 	part(world,"CampBedrock",Vector3.new(0,-5,0),Vector3.new(76,10,66),"675847",{Material=Enum.Material.Rock})
 	part(world,"CampGround",Vector3.new(0,-.29,0),Vector3.new(76,.55,66),"76644F",{Material=Enum.Material.Ground})
-	local outside = new("Folder","SurroundingQuarry",world)
-	for _, x in {-58,58} do
-		part(outside,"SlopingShoulder",CFrame.new(x,-3.7,-27)*CFrame.Angles(0,0,math.rad(x<0 and -7 or 7)),
-			Vector3.new(44,7,136),"6A5E4F",{Material=Enum.Material.Ground})
-	end
-	part(outside,"SouthBank",Vector3.new(0,-2.15,45),Vector3.new(121,5,29),"70604E",{Material=Enum.Material.Ground})
-	part(outside,"NorthBank",Vector3.new(0,-2.4,-102),Vector3.new(120,5,27),"61564A",{Material=Enum.Material.Rock})
-	for i=1,9 do
-		local x=(i-5)*11.7
-		part(outside,"WeatheredCrest",CFrame.new(x,2+i%4,-94-i%3*3)*CFrame.Angles(0,i*.36,.19),
-			Vector3.new(14,7+i%5,13),"60584E",{Material=Enum.Material.Slate})
-	end
+	local context={
+		new=new,part=part,sign=sign,prompt=addPrompt,Vector3=Vector3,CFrame=CFrame,Enum=Enum,color=color,dig=dig,layout=layout,
+	}
+	require("./src/QuarryArt")(context,world)
 	part(world,"Trail",Vector3.new(0,.03,-4.2),Vector3.new(9,.07,55),"A18669",{Material=Enum.Material.Ground,CanCollide=false,CanQuery=false})
 	local spawn = new("SpawnLocation", "StartSpawn", workspace, {
 		Anchored = true, Neutral = true, Duration = 0, Material = Enum.Material.SmoothPlastic,
@@ -194,15 +203,6 @@ local function buildWorld(model, config)
 		})
 	end
 
-	for side = -1, 1, 2 do
-		for index = 1, 8 do
-			local height = 4+(index*7)%14
-			local cliff = part(world,"CutCliff",CFrame.new(side*(35+(index%2)*1.7),height/2-1,28-index*7.2)
-				*CFrame.Angles(math.rad(index%3*4),math.rad(side*(index*11)%45),math.rad(side*7)),
-				Vector3.new(5.7+(index%4),height,8.7),index%2==0 and "6E6052" or "7A6A58",{Material=Enum.Material.Rock})
-			cliff.CastShadow = true
-		end
-	end
 	for _, position in {{-20,16},{8,9},{25,17},{-16,-21},{31,-11},{-29,1}} do
 		part(world,"MineCrate",CFrame.new(position[1],.95,position[2])*CFrame.Angles(0,.22,0),Vector3.new(1.8,1.9,2.1),"806142",{Material=Enum.Material.WoodPlanks})
 	end

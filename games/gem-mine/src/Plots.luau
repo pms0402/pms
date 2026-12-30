@@ -28,6 +28,13 @@ function Plots:plaza(ring)
 	plaza.Name="CircularPlaza"..ring
 	plaza.CFrame=plaza.CFrame+Vector3.new(0,0,center-Layout.startZ)
 	plaza.Parent=self.root
+	local ornaments=self.root.RingArt:Clone()
+	ornaments.Name="RingArt"..ring
+	local offset=Vector3.new(0,0,center-Layout.startZ)
+	for _, part in ipairs(ornaments:GetDescendants()) do
+		if part:IsA("BasePart") then part.CFrame=part.CFrame+offset end
+	end
+	ornaments.Parent=self.root
 	local causeway=self.root.QuarryCauseway:Clone()
 	causeway.Name="OverflowCauseway"..ring
 	causeway.Size=Vector3.new(8,.25,17)
@@ -52,6 +59,7 @@ function Plots:assign(player)
 		for _, object in ipairs(site:GetDescendants()) do
 			if object:IsA("BasePart") then
 				object.CFrame=placement * templateOrigin * object.CFrame
+				if object.Name=="RoofPanel" then object.Color=Color3.fromHex(Layout.roof(index)) end
 			end
 		end
 		site.Parent=self.root.Plots

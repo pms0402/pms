@@ -14,7 +14,7 @@ local rebirth = load(scripts.Rebirth,{script={Parent={Money=money}},require=pass
 local works = load(scripts.MineWorks,{script={Parent={Money=money,Rebirth=rebirth}},require=pass})
 local rules = load(scripts.Rules,{script={Parent={Money=money,Rebirth=rebirth,MineWorks=works}},require=pass})
 local layout = load(scripts.PlotLayout)
-local plots = load(scripts.Plots,{script={Parent={PlotLayout=layout}},require=pass,Vector3=roblox.Vector3,CFrame=roblox.CFrame})
+local plots = load(scripts.Plots,{script={Parent={PlotLayout=layout}},require=pass,Vector3=roblox.Vector3,CFrame=roblox.CFrame,Color3=roblox.Color3})
 local config = load(scripts.Config,{game={GetService=function()
 	return {JSONDecode=function(_, value) return serde.decode("json",value) end}
 end}})
@@ -22,6 +22,12 @@ end}})
 local gui=model:GetService("StarterGui").ProgressHud
 assert(luau.compile(gui.RebirthHud.Source))
 assert(#world.TownNPCs:GetChildren()==4)
+assert(world.MiningCommons.RingArt.CommonsLift.Interact:GetAttribute("Action")=="PublicMine")
+-- The two nearest plots flank the northbound causeway.
+local plazaPlots=world.MiningCommons.Plots
+local left=plazaPlots.Plot7.Pivot.CFrame.Position
+local right=plazaPlots.Plot6.Pivot.CFrame.Position
+assert(left.X < -9 and right.X > 9 and math.abs(left.Z-right.Z)<.01)
 for _, npc in world.TownNPCs:GetChildren() do
 	assert(npc.Head and npc.Torso.Interact:GetAttribute("Action"))
 end

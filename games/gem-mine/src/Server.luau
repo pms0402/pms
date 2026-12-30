@@ -677,6 +677,9 @@ local function handle(prompt, player)
 			character:PivotTo(CFrame.new(0,3,-22))
 			message(player,"공용 갱도 입구에 도착했어요.")
 		end
+	elseif action == "PublicMine" then
+		character:PivotTo(CFrame.new(0,3,-22))
+		message(player,"공용 갱도 입구에 도착했어요.")
 	elseif action == "Rebirth" then
 		entry.rebirthWindow = now + 45
 		rebirthRemote:FireClient(player,"Open",Rebirth.status(profile))

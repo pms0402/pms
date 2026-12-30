@@ -32,7 +32,7 @@ local terrainModule = load(scripts.DigTerrain, {
 local plotLayout=load(scripts.PlotLayout)
 local plotModule=load(scripts.Plots, {
 	script={Parent={PlotLayout=plotLayout}},require=passThrough,
-	Vector3=roblox.Vector3,CFrame=roblox.CFrame,
+	Vector3=roblox.Vector3,CFrame=roblox.CFrame,Color3=roblox.Color3,
 })
 local mineRemote = {OnServerEvent=signal()}
 local rebirthPayload
