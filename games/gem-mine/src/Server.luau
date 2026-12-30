@@ -32,7 +32,7 @@ local workshopRemote, industry
 local digRemote = game:GetService("ReplicatedStorage"):WaitForChild("GemMineDig")
 local rebirthRemote = game:GetService("ReplicatedStorage"):WaitForChild("GemMineRebirth")
 local commons = world:WaitForChild("MiningCommons")
-local plots = Plots.new(commons, game:GetService("ServerStorage"):WaitForChild("GemMinePlot"))
+local plots = Plots.new(commons)
 local warden = world:WaitForChild("TownNPCs"):WaitForChild("DepthWarden"):WaitForChild("Torso")
 local terrain = DigTerrain.new(world:WaitForChild("Excavation"):WaitForChild("Blocks"), 7)
 local idleMineSince
@@ -259,6 +259,10 @@ local function addPlayer(player)
 	if entries[player] then
 		return
 	end
+	if not plots:assign(player) then
+		player:Kick("이 서버의 작업장이 모두 찼어요. 빈 서버에 접속해 주세요.")
+		return
+	end
 	local entry = {
 		joinedAt = Config.playtime and workspace:GetServerTimeNow(),
 		nextPlaytime = 1,
@@ -268,7 +272,6 @@ local function addPlayer(player)
 		lastAction = 0,
 	}
 	entries[player] = entry
-	plots:assign(player)
 	message(player, "불러오는 중…")
 	if saveStore then
 		for attempt = 1, 4 do
@@ -838,7 +841,6 @@ end
 for _, instance in world:GetDescendants() do
 	bindPrompt(instance)
 end
-world.DescendantAdded:Connect(bindPrompt)
 rebirthRemote.OnServerEvent:Connect(confirmRebirth)
 
 MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, purchasedId, wasPurchased)

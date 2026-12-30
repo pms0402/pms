@@ -26,17 +26,18 @@ assert(#world.TownNPCs:GetChildren()==4)
 assert(world.MiningCommons.RingArt.CommonsLift.Interact:GetAttribute("Action")=="PublicMine")
 -- The two nearest plots flank the northbound causeway.
 local plazaPlots=world.MiningCommons.Plots
-local left=plazaPlots.Plot7.Pivot.CFrame.Position
-local right=plazaPlots.Plot6.Pivot.CFrame.Position
-assert(left.X < -9 and right.X > 9 and math.abs(left.Z-right.Z)<.01)
+assert(layout.capacity==5 and #plazaPlots:GetChildren()==5)
+local left=plazaPlots.Plot4.Pivot.CFrame.Position
+local right=plazaPlots.Plot3.Pivot.CFrame.Position
+assert(left.X < -25 and right.X > 25 and math.abs(left.Z-right.Z)<.01)
 for _, npc in world.TownNPCs:GetChildren() do
 	assert(npc.Head and npc.Torso.Interact:GetAttribute("Action"))
 end
 
-local town=plots.new(world.MiningCommons,model:GetService("ServerStorage").GemMinePlot)
+local town=plots.new(world.MiningCommons)
 local players={}
-local seen={}
-for index=1,layout.perRing+1 do
+local positions={}
+for index=1,layout.capacity do
 	local attributes={}
 	local player={
 		UserId=index,DisplayName="광부 "..index,
@@ -46,19 +47,24 @@ for index=1,layout.perRing+1 do
 	assert(town:assign(player)==assigned and assigned:GetAttribute("OwnerUserId")==index)
 	assert(attributes.PlotSlot==index and town:owns(player,index))
 	assert(assigned.PlotSocket:GetAttribute("PlotSlot")==index)
+	assert(assigned.MineGate:GetAttribute("PlotSlot")==index)
 	local position=assigned.Pivot.CFrame.Position
-	assert(not seen[tostring(position)])
-	seen[tostring(position)]=true
+	for _, other in positions do
+		assert((position-other).Magnitude>50)
+	end
+	table.insert(positions,position)
 	table.insert(players,player)
 end
-assert(world.MiningCommons.CircularPlaza2)
+local replacement={UserId=500,DisplayName="New Miner",SetAttribute=function() end}
+assert(town:assign(replacement)==nil and town:site(replacement)==nil)
+assert(#plazaPlots:GetChildren()==5)
 assert(not town:owns(players[1],2))
 town:update(players[1],true)
 assert(town:site(players[1]).DrillParts.DrillBit.Transparency==0)
 town:release(players[1])
-local replacement={UserId=500,DisplayName="New Miner",SetAttribute=function() end}
 local first=town:assign(replacement)
 assert(first.Name=="Plot1" and first.DrillParts.DrillBit.Transparency==1)
+assert(first:GetAttribute("OwnerUserId")==replacement.UserId and town:owns(replacement,1))
 
 local function nextStep(state)
 	local snapshot=works.snapshot(state,config)
@@ -115,4 +121,4 @@ assert(money.percent("100000000000000000000000",135)=="135000000000000000000000"
 assert(money.percent("1",1)=="0")
 local saved=rules.newProfile(profile)
 assert(saved.rebirths==1 and saved.runDepth==0 and saved.coins=="27")
-print("Verified twelve radial plots, overflow and reuse, four interactive NPCs, saved rebirth reset, yield, mining power and manual/offline sale bonuses.")
+print("Verified five spaced radial plots, full capacity and reuse, four interactive NPCs, saved rebirth reset, yield, mining power and manual/offline sale bonuses.")

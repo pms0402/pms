@@ -1,4 +1,4 @@
-local function build(ctx, world, storage)
+local function build(ctx, world)
 	local new, part, sign, prompt = ctx.new, ctx.part, ctx.sign, ctx.prompt
 	local V, C, Enum, layout = ctx.Vector3, ctx.CFrame, ctx.Enum, ctx.layout
 	local commons = new("Folder", "MiningCommons", world)
@@ -17,24 +17,25 @@ local function build(ctx, world, storage)
 		})
 	end
 
-	cylinder(commons,"CircularPlaza",0,-.93,center,102,2.03,"777B68",Enum.Material.Cobblestone,true):SetAttribute("Ring",1)
+	cylinder(commons,"CircularPlaza",0,-.93,center,layout.plazaRadius*2,2.03,"777B68",Enum.Material.Cobblestone,true)
 	cylinder(ring,"SunkenCourt",0,.122,center,55,.09,"646F60",Enum.Material.Cobblestone,false)
 	cylinder(ring,"GovernorDais",0,.229,center,18,.19,"B0A184",Enum.Material.Slate,false)
 
+	local ledge=layout.plazaRadius-2
 	for index=1,24 do
 		local angle=(index-.5)*math.pi*2/24
-		local x,z=math.sin(angle)*49,center+math.cos(angle)*49
+		local x,z=math.sin(angle)*ledge,center+math.cos(angle)*ledge
 		if math.abs(x)>7 then
 			local cf=C.lookAt(V.new(x,.42,z),V.new(0,.42,center))
 			trim(ring,"OuterCurb",cf,V.new(11.7,.56,1.3),"A69877",Enum.Material.Slate,true)
 		end
 	end
-	for index=1,layout.perRing do
-		local _,x,z=layout.slot(index)
+	for index=1,layout.capacity do
+		local x,z=layout.slot(index)
 		local radial=V.new(x,0,z-center).Unit
-		local foot=V.new(0,.22,center)+radial*26
+		local foot=V.new(0,.22,center)+radial*27.65
 		local facing=C.lookAt(foot,V.new(0,.22,center))
-		trim(ring,"SpokePaving",facing,V.new(3.25,.08,18.7),"A79E82",Enum.Material.Cobblestone,false)
+		trim(ring,"SpokePaving",facing,V.new(3.25,.08,23.3),"A79E82",Enum.Material.Cobblestone,false)
 		local light=part(ring,"TrailMarker",facing*C.new(1.75,.24,5.8),V.new(.22,.39,.62),"E8BE79",{
 			Material=Enum.Material.Neon,CanCollide=false,CanQuery=false,CanTouch=false,
 		})
@@ -71,7 +72,7 @@ local function build(ctx, world, storage)
 	guide.StudsOffsetWorldSpace=V.new(0,3.8,0)
 	prompt(lift,"PublicMine","갱도 입구로","공용 승강기")
 
-	local template=new("Model","GemMinePlot",storage)
+	local template=new("Model","GemMinePlot")
 	local pivot=part(template,"Pivot",V.new(0,0,0),V.new(.2,.2,.2),"000000",{CanCollide=false,CanQuery=false,Transparency=1})
 	template.PrimaryPart=pivot
 	trim(template,"PlotMasonry",C.new(0,.04,0),V.new(13.8,.32,12.45),"98977F",Enum.Material.Slate,true)
@@ -135,8 +136,8 @@ local function build(ctx, world, storage)
 		trim(drill,pieces[1],C.new(pieces[2],pieces[3],-1.12),V.new(pieces[4],pieces[5],.78),pieces[6],Enum.Material.Metal,false).Transparency=1
 	end
 
-	for index=1,layout.perRing do
-		local _,x,z,mid=layout.slot(index)
+	for index=1,layout.capacity do
+		local x,z=layout.slot(index)
 		local site=template:Clone()
 		site.Name="Plot"..index
 		site:SetAttribute("PlotSlot",index)
@@ -144,7 +145,7 @@ local function build(ctx, world, storage)
 		site.PlotSocket:SetAttribute("PlotSlot",index)
 		site.MineGate:SetAttribute("PlotSlot",index)
 		local location=V.new(x,.19,z)
-		local placement=C.lookAt(location,V.new(0,.19,mid))
+		local placement=C.lookAt(location,V.new(0,.19,center))
 		for _, piece in ipairs(site:GetDescendants()) do
 			if piece:IsA("BasePart") then
 				piece.CFrame=placement*piece.CFrame

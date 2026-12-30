@@ -87,7 +87,6 @@ local services = {
 	Players = players, MarketplaceService = {PromptGamePassPurchaseFinished = signal()}, HttpService = json,
 	DataStoreService = {GetDataStore = function() return store end, GetOrderedDataStore = function() return {} end},
 	RunService = {IsStudio = function() return false end},
-	ServerStorage = {WaitForChild=function(_, name) return model:GetService("ServerStorage")[name] end},
 	ReplicatedStorage = {WaitForChild = function(_, name)
 		if name=="GemMineWorkshop" then return remote end
 		if name=="GemMineDig" then return mineRemote end
@@ -139,7 +138,6 @@ local world = {
 		return excavation
 	end,
 	GetDescendants = function() return {workshop,socket,socketTwo,lift,guard,gateway} end,
-	DescendantAdded=signal(),
 }
 local selected
 local workspace = {
@@ -183,6 +181,7 @@ local function player(id)
 		Parent = players, Name = "Miner" .. id, DisplayName="Miner" .. id, UserId = id, CharacterAdded = signal(),
 		SetAttribute = function(_, key, value) attrs[key] = value end,
 		GetAttribute = function(_, key) return attrs[key] end,
+		Kick = function(_, reason) attrs.Kicked = reason end,
 		Character = {
 			Parent=true,
 			FindFirstChild = function() return root end,
@@ -199,6 +198,20 @@ assert(attrs.PlotSlot==1 and idleAttrs.PlotSlot==2 and root.Position~=idleRoot.P
 assert(commons.Plots.Plot1:GetAttribute("OwnerUserId")==1 and commons.Plots.Plot2:GetAttribute("OwnerUserId")==2)
 assert(idleAttrs.Status:find("오프라인 생산"))
 assert(json:JSONDecode(idleAttrs.MineWorks).floors[1].chest == 24)
+local third, _, thirdAttrs = player(4)
+local fourth, _, fourthAttrs = player(5)
+local fifth, _, fifthAttrs = player(6)
+assert(thirdAttrs.PlotSlot==3 and fourthAttrs.PlotSlot==4 and fifthAttrs.PlotSlot==5)
+local rejected, _, rejectedAttrs = player(7)
+assert(rejectedAttrs.Kicked:find("작업장") and rejectedAttrs.PlotSlot==nil and records.player_7==nil)
+players.PlayerRemoving:Fire(rejected)
+players.PlayerRemoving:Fire(fourth)
+local replacement, _, replacementAttrs = player(7)
+assert(replacementAttrs.Kicked==nil and replacementAttrs.PlotSlot==4)
+assert(#commons.Plots:GetChildren()==5 and commons.Plots.Plot4:GetAttribute("OwnerUserId")==7)
+players.PlayerRemoving:Fire(third)
+players.PlayerRemoving:Fire(fifth)
+players.PlayerRemoving:Fire(replacement)
 local function at(target, action)
 	root.Position = target.Parent.Position
 	now += 0.4
@@ -294,4 +307,4 @@ mineRemote.OnServerEvent:Fire(veteran,"Beacon")
 assert(veteranRoot.Position.Z==17 and not veteranAttrs.HasBeacon)
 players.PlayerRemoving:Fire(veteran)
 players.PlayerRemoving:Fire(idle)
-print("Verified shared digging, separate assigned plots, owner-only storage, plot reuse, NPC rebirth checks, and saved bonuses.")
+print("Verified shared digging, five-player admission, owner-only storage, plot reuse, NPC rebirth checks, and saved bonuses.")

@@ -1,27 +1,20 @@
 local Layout = {}
 
-Layout.perRing = 12
+Layout.capacity = 5
 Layout.startZ = 97
-Layout.spacing = 108
-Layout.radius = 40
+Layout.radius = 44
+Layout.plazaRadius = 56
 
-function Layout.center(ring)
-	function Layout.roof(index)
-	return ({"567569", "8C7058", "607879", "978765"})[(index - 1) % 4 + 1]
-end
-
-return Layout.startZ + (ring - 1) * Layout.spacing
-end
+local roofColors = {"567569", "8C7058", "607879", "978765", "776A7C"}
 
 function Layout.slot(index)
-	local ring = math.floor((index - 1) / Layout.perRing) + 1
-	local angle = (((index - 1) % Layout.perRing) + .5) * math.pi * 2 / Layout.perRing
-	local center = Layout.center(ring)
-	return ring, math.sin(angle) * Layout.radius, center + math.cos(angle) * Layout.radius, center
+	-- The approach road is north of the plaza, between slots 3 and 4.
+	local angle = (index - 1) * math.pi * 2 / Layout.capacity
+	return math.sin(angle) * Layout.radius, Layout.startZ + math.cos(angle) * Layout.radius
 end
 
 function Layout.roof(index)
-	return ({"567569", "8C7058", "607879", "978765"})[(index - 1) % 4 + 1]
+	return roofColors[index]
 end
 
 return Layout

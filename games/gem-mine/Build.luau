@@ -227,7 +227,7 @@ local function buildWorld(model, config)
 	}
 	require("./src/IndustryWorld")(ctx,world,config)
 	require("./src/ShaftWorld")(ctx,world)
-	require("./src/SocialWorld")(ctx,world,model:GetService("ServerStorage"))
+	require("./src/SocialWorld")(ctx,world)
 end
 
 local function buildHud(model, config)
