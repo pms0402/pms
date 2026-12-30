@@ -34,6 +34,8 @@ end)
 arrange()
 
 local function draw()
+	local resets = player:GetAttribute("Rebirths") or 0
+	panel.Title.Text = resets > 0 and ("보석 광산 · 환생 %d회"):format(resets) or "보석 광산"
 	local coins = player:GetAttribute("CoinsText") or "0"
 	local bag = player:GetAttribute("Bag") or 0
 	local capacity = player:GetAttribute("Capacity") or 9
@@ -65,7 +67,7 @@ end
 
 for _, attribute in {
 	"CoinsText", "Bag", "Capacity", "Level", "Tuning", "Tokens", "AuraCost",
-	"UpgradeLine", "OwnsSupporter", "OrderLine", "ExpeditionLine", "Status", "PlaytimeLine", "PlaytimeReward", "StrengthLine", "HaulingLine", "AppraisalLine",
+	"UpgradeLine", "OwnsSupporter", "OrderLine", "ExpeditionLine", "Status", "PlaytimeLine", "PlaytimeReward", "Rebirths", "StrengthLine", "HaulingLine", "AppraisalLine",
 } do
 	player:GetAttributeChangedSignal(attribute):Connect(draw)
 end

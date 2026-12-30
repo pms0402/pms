@@ -13,8 +13,9 @@ end
 
 local money = load(scripts.Money)
 local requireStub = function(value) return value end
-local works = load(scripts.MineWorks, {script = {Parent = {Money = money}}, require = requireStub})
-local rules = load(scripts.Rules, {script = {Parent = {Money = money, MineWorks = works}}, require = requireStub})
+local rebirth = load(scripts.Rebirth, {script = {Parent = {Money = money}}, require = requireStub})
+local works = load(scripts.MineWorks, {script = {Parent = {Money = money, Rebirth = rebirth}}, require = requireStub})
+local rules = load(scripts.Rules, {script = {Parent = {Money = money, MineWorks = works, Rebirth = rebirth}}, require = requireStub})
 local config = load(scripts.Config, {
 	game = {GetService = function() return {JSONDecode = function(_, json) return serde.decode("json", json) end} end},
 })
@@ -25,10 +26,12 @@ assert(luau.compile(gui.DigHud.Source))
 assert(model:GetService("ReplicatedStorage").GemMineWorkshop:IsA("RemoteEvent"))
 local world = model:GetService("Workspace").GrindWorld
 local industry = world.MineIndustry
+	assert(world.MiningCommons.Plots.Plot1.PlotSocket.Interact:GetAttribute("Action") == "PlotSocket")
+	assert(world.TownNPCs.DepthWarden.Torso.Interact:GetAttribute("Action") == "Rebirth")
 for tier = 1, 3 do
 	local floor = industry["Floor" .. tier]
 	assert(floor.Arrival.CFrame.Position.Y < 1)
-	assert(floor.Socket.Interact:GetAttribute("Tier") == tier)
+	if tier > 1 then assert(floor.Socket.Interact:GetAttribute("Tier") == tier) end
 end
 assert(math.abs(industry.Floor3.Arrival.CFrame.Position.Y - industry.Floor2.Arrival.CFrame.Position.Y + 180) < .1)
 assert(industry.Workshop.Interact:GetAttribute("Action") == "Workshop")

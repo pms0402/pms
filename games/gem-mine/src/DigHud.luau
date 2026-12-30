@@ -66,7 +66,8 @@ local function control(name, value, position)
 	return button
 end
 local escape=control("ReturnSurface","T · 지상 복귀",UDim2.new(1,-12,1,-54))
-local touchDig=control("TouchDig","채굴",UDim2.new(1,-12,1,-102))
+local home=control("ReturnPlot","B · 내 작업장",UDim2.new(1,-12,1,-102))
+local touchDig=control("TouchDig","채굴",UDim2.new(1,-12,1,-146))
 touchDig.Visible=UserInput.TouchEnabled
 local dot=text(screen,"Aim",UDim2.fromOffset(20,20),UDim2.fromScale(.5,.5),"·",24)
 dot.AnchorPoint=Vector2.new(.5,.5)
@@ -135,10 +136,16 @@ local function recall()
 	remote:FireServer("Recall")
 end
 escape.Activated:Connect(recall)
+local function returnHome()
+	holding=false
+	remote:FireServer("Home")
+end
+home.Activated:Connect(returnHome)
 touchDig.Activated:Connect(swing)
 UserInput.InputBegan:Connect(function(input, processed)
 	if processed then return end
 	if input.KeyCode==Enum.KeyCode.T then recall() end
+	if input.KeyCode==Enum.KeyCode.B then returnHome() end
 	if input.UserInputType==Enum.UserInputType.MouseButton1 or input.KeyCode==Enum.KeyCode.ButtonR2 then
 		holding=true
 		swing()
@@ -197,8 +204,9 @@ RunService.RenderStepped:Connect(function()
 	local camera, character=workspace.CurrentCamera,player.Character
 	local root=character and character:FindFirstChild("HumanoidRootPart")
 	local panel=screen:FindFirstChild("Workbench")
+	local rebirth=screen:FindFirstChild("RebirthPanel")
 	focused, impact=nil,nil
-	if root and camera and not (panel and panel.Visible) then
+	if root and camera and not (panel and panel.Visible) and not (rebirth and rebirth.Visible) then
 		local pointer=UserInput:GetMouseLocation()
 		local input=UserInput:GetLastInputType()
 		if input==Enum.UserInputType.Touch or input.Name:match("^Gamepad") then

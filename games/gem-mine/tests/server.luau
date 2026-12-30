@@ -20,15 +20,28 @@ local json = {
 	GenerateGUID = function() return "test-guid" end,
 }
 local money = load(scripts.Money)
-local works = load(scripts.MineWorks, {script = {Parent = {Money = money}}, require = passThrough})
-local rules = load(scripts.Rules, {script = {Parent = {Money = money, MineWorks = works}}, require = passThrough})
+local rebirth = load(scripts.Rebirth, {script = {Parent = {Money = money}}, require = passThrough})
+local works = load(scripts.MineWorks, {script = {Parent = {Money = money, Rebirth = rebirth}}, require = passThrough})
+local rules = load(scripts.Rules, {script = {Parent = {Money = money, MineWorks = works, Rebirth = rebirth}}, require = passThrough})
 local config = load(scripts.Config, {game = {GetService = function() return json end}})
 local dig = load(scripts.DigLayout)
 local terrainModule = load(scripts.DigTerrain, {
 	script={Parent={DigLayout=dig}},require=passThrough,
 	Enum=roblox.Enum,Vector3=roblox.Vector3,CFrame=roblox.CFrame,Color3=roblox.Color3,Instance=roblox.Instance,
 })
+local plotLayout=load(scripts.PlotLayout)
+local plotModule=load(scripts.Plots, {
+	script={Parent={PlotLayout=plotLayout}},require=passThrough,
+	Vector3=roblox.Vector3,CFrame=roblox.CFrame,
+})
 local mineRemote = {OnServerEvent=signal()}
+local rebirthPayload
+local rebirthRemote = {
+	OnServerEvent=signal(),
+	FireClient=function(_,_,action,payload)
+		rebirthPayload= action=="Open" and payload or nil
+	end,
+}
 local breaks = 0
 mineRemote.FireAllClients = function(_, command)
 	assert(command=="Break")
@@ -45,6 +58,9 @@ local players = {
 local records = {
 	player_1 = {level=4,coins=5000,works={parts={50,30,10}}},
 	player_2 = {level=1,coins=40,works={clock=1000,floors={{drill=true}}}},
+	player_3 = {level=5,coins=18000,deepestMeters=150,deepestFloor=3,tokens=77,strengthXp=14,works={
+		parts={7,2,2},owned={Lantern=true},floors={{drill=true}},
+	}},
 }
 local store = {
 	UpdateAsync = function(_, key, transform)
@@ -57,13 +73,18 @@ local services = {
 	Players = players, MarketplaceService = {PromptGamePassPurchaseFinished = signal()}, HttpService = json,
 	DataStoreService = {GetDataStore = function() return store end, GetOrderedDataStore = function() return {} end},
 	RunService = {IsStudio = function() return false end},
+	ServerStorage = {WaitForChild=function(_, name) return model:GetService("ServerStorage")[name] end},
 	ReplicatedStorage = {WaitForChild = function(_, name)
 		if name=="GemMineWorkshop" then return remote end
 		if name=="GemMineDig" then return mineRemote end
+		if name=="GemMineRebirth" then return rebirthRemote end
 		return {}
 	end},
 }
-local cube = model:GetService("Workspace").GrindWorld.MineIndustry
+local actualWorld=model:GetService("Workspace").GrindWorld
+local cube=actualWorld.MineIndustry
+local commons=actualWorld.MiningCommons
+local warden=actualWorld.TownNPCs.DepthWarden.Torso
 local function wrap(part)
 	local prompt = part:FindFirstChild("Interact")
 	if not prompt then
@@ -81,7 +102,10 @@ local function wrap(part)
 	}
 end
 local workshop = wrap(cube.Workshop)
-local socket = wrap(cube.Floor1.Socket)
+local socket=wrap(commons.Plots.Plot1.PlotSocket)
+local socketTwo=wrap(commons.Plots.Plot2.PlotSocket)
+local guard=wrap(warden)
+local gateway=wrap(commons.Plots.Plot1.MineGate)
 local lift = wrap(cube.Floor1.Lift)
 local blocks = model:GetService("Workspace").GrindWorld.Excavation.Blocks
 local excavation = {WaitForChild = function() return blocks end}
@@ -93,10 +117,15 @@ local industrial = {
 local world = {
 	WaitForChild = function(_, name)
 		if name=="MineIndustry" then return industrial end
+		if name=="MiningCommons" then return commons end
+		if name=="TownNPCs" then
+			return {WaitForChild=function() return {WaitForChild=function() return guard.Parent end} end}
+		end
 		assert(name=="Excavation")
 		return excavation
 	end,
-	GetDescendants = function() return {workshop,socket,lift} end,
+	GetDescendants = function() return {workshop,socket,socketTwo,lift,guard,gateway} end,
+	DescendantAdded=signal(),
 }
 local selected
 local workspace = {
@@ -125,7 +154,7 @@ local function tick()
 	end
 end
 load(scripts.Server, {
-	script = {Parent = {MineWorks = works, Money = money, Rules = rules, Config = config, DigLayout=dig, DigTerrain=terrainModule}},
+	script = {Parent = {MineWorks = works, Money = money, Rules = rules, Config = config, DigLayout=dig, DigTerrain=terrainModule, Rebirth=rebirth, Plots=plotModule}},
 	require = passThrough, workspace = workspace, os = {time = function() return math.floor(now) end, clock = os.clock},
 	game = {GetService = function(_, name) return services[name] end, BindToClose = function() end},
 	task = scheduler,
@@ -135,14 +164,15 @@ load(scripts.Server, {
 })
 local function player(id)
 	local attrs = {}
-	local root = {Position = workshop.Parent.Position}
+	local root = {Position = workshop.Parent.Position,Size=roblox.Vector3.new(2,2,1)}
 	local miner = {
-		Parent = players, Name = "Miner" .. id, UserId = id, CharacterAdded = signal(),
+		Parent = players, Name = "Miner" .. id, DisplayName="Miner" .. id, UserId = id, CharacterAdded = signal(),
 		SetAttribute = function(_, key, value) attrs[key] = value end,
 		GetAttribute = function(_, key) return attrs[key] end,
 		Character = {
+			Parent=true,
 			FindFirstChild = function() return root end,
-			FindFirstChildOfClass = function() return {Health=100} end,
+			FindFirstChildOfClass = function() return {Health=100,HipHeight=1.5} end,
 			PivotTo = function(_, at) root.Position = at.Position end,
 		},
 	}
@@ -150,6 +180,11 @@ local function player(id)
 	return miner,root,attrs
 end
 local miner, root, attrs = player(1)
+local idle, idleRoot, idleAttrs = player(2)
+assert(attrs.PlotSlot==1 and idleAttrs.PlotSlot==2 and root.Position~=idleRoot.Position)
+assert(commons.Plots.Plot1:GetAttribute("OwnerUserId")==1 and commons.Plots.Plot2:GetAttribute("OwnerUserId")==2)
+assert(idleAttrs.Status:find("오프라인 생산"))
+assert(json:JSONDecode(idleAttrs.MineWorks).floors[1].chest == 24)
 local function at(target, action)
 	root.Position = target.Parent.Position
 	now += 0.4
@@ -162,8 +197,14 @@ at(workshop,function() workshop.Triggered:Fire(miner) end)
 assert(replicated[miner] == "Open")
 buy("Cart")
 assert(attrs.Status:find("비취 드릴부터"))
+at(socketTwo,function() socketTwo.Triggered:Fire(miner) end)
+assert(attrs.Status:find("다른 광부"))
+assert(json:JSONDecode(idleAttrs.MineWorks).floors[1].chest == 24)
 at(socket,function() socket.Triggered:Fire(miner) end)
 assert(json:JSONDecode(attrs.MineWorks).floors[1].drill)
+assert(commons.Plots.Plot1:GetAttribute("StarterDrill"))
+at(gateway,function() gateway.Triggered:Fire(miner) end)
+assert(root.Position.Z == -22)
 buy("Cart")
 buy("Sorter")
 buy("Scanner")
@@ -204,8 +245,22 @@ at(socket,function() remote.OnServerEvent:Fire(miner,"Bin") end)
 assert(not json:JSONDecode(attrs.MineWorks).owned.Bin)
 players.PlayerRemoving:Fire(miner)
 assert(records.player_1.works.owned.Scanner and records.player_1.lock == nil and records.player_1.deepestFloor==2)
-local idle, _, idleAttrs = player(2)
-assert(idleAttrs.Status:find("오프라인 생산"))
-assert(json:JSONDecode(idleAttrs.MineWorks).floors[1].chest == 24)
+assert(commons.Plots.Plot1:GetAttribute("OwnerUserId")==0)
+local veteran,veteranRoot,veteranAttrs=player(3)
+assert(veteranAttrs.PlotSlot==1 and idleAttrs.PlotSlot==2)
+veteranRoot.Position=guard.Parent.Position
+now+=.4
+rebirthRemote.OnServerEvent:Fire(veteran,"Confirm")
+assert(veteranAttrs.Rebirths==0)
+now+=.4
+guard.Triggered:Fire(veteran)
+assert(rebirthPayload.allowed and rebirthPayload.next.salePercent==135)
+rebirthRemote.OnServerEvent:Fire(veteran,"Confirm")
+assert(veteranAttrs.Rebirths==1 and veteranAttrs.Level==1 and veteranAttrs.CoinsText=="0")
+assert(veteranAttrs.Tokens==77 and veteranRoot.Position.Z>65)
+assert(records.player_3.rebirths==1 and records.player_3.runDepth==0)
+rebirthRemote.OnServerEvent:Fire(veteran,"Confirm")
+assert(veteranAttrs.Rebirths==1)
+players.PlayerRemoving:Fire(veteran)
 players.PlayerRemoving:Fire(idle)
-print("Verified real dig remote and health, ore on final hit only, scanner, 50m depth gate, elevator, recall and save.")
+print("Verified shared digging, separate assigned plots, owner-only storage, plot reuse, NPC rebirth checks, and saved bonuses.")

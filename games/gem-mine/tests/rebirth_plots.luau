@@ -1,0 +1,89 @@
+local fs = require("@lune/fs")
+local luau = require("@lune/luau")
+local roblox = require("@lune/roblox")
+local serde = require("@lune/serde")
+local model = roblox.deserializePlace(fs.readFile("GemMine.rbxl"))
+local scripts = model:GetService("ServerScriptService").GrindGame
+local world = model:GetService("Workspace").GrindWorld
+local function load(module, environment)
+	return luau.load(module.Source,{environment=environment})()
+end
+local function pass(value) return value end
+local money = load(scripts.Money)
+local rebirth = load(scripts.Rebirth,{script={Parent={Money=money}},require=pass})
+local works = load(scripts.MineWorks,{script={Parent={Money=money,Rebirth=rebirth}},require=pass})
+local rules = load(scripts.Rules,{script={Parent={Money=money,Rebirth=rebirth,MineWorks=works}},require=pass})
+local layout = load(scripts.PlotLayout)
+local plots = load(scripts.Plots,{script={Parent={PlotLayout=layout}},require=pass,Vector3=roblox.Vector3,CFrame=roblox.CFrame})
+local config = load(scripts.Config,{game={GetService=function()
+	return {JSONDecode=function(_, value) return serde.decode("json",value) end}
+end}})
+
+local gui=model:GetService("StarterGui").ProgressHud
+assert(luau.compile(gui.RebirthHud.Source))
+assert(#world.TownNPCs:GetChildren()==4)
+for _, npc in world.TownNPCs:GetChildren() do
+	assert(npc.Head and npc.Torso.Interact:GetAttribute("Action"))
+end
+
+local town=plots.new(world.MiningCommons,model:GetService("ServerStorage").GemMinePlot)
+local players={}
+local seen={}
+for index=1,layout.perRing+1 do
+	local attributes={}
+	local player={
+		UserId=index,DisplayName="광부 "..index,
+		SetAttribute=function(_,name,value) attributes[name]=value end,
+	}
+	local assigned=town:assign(player)
+	assert(town:assign(player)==assigned and assigned:GetAttribute("OwnerUserId")==index)
+	assert(attributes.PlotSlot==index and town:owns(player,index))
+	assert(assigned.PlotSocket:GetAttribute("PlotSlot")==index)
+	local position=assigned.Pivot.CFrame.Position
+	assert(not seen[tostring(position)])
+	seen[tostring(position)]=true
+	table.insert(players,player)
+end
+assert(world.MiningCommons.CircularPlaza2)
+assert(not town:owns(players[1],2))
+town:update(players[1],true)
+assert(town:site(players[1]).DrillParts.DrillBit.Transparency==0)
+town:release(players[1])
+local replacement={UserId=500,DisplayName="New Miner",SetAttribute=function() end}
+local first=town:assign(replacement)
+assert(first.Name=="Plot1" and first.DrillParts.DrillBit.Transparency==1)
+
+local profile=rules.newProfile({
+	level=5,coins=16000,deepestMeters=150,deepestFloor=3,tokens=24,
+	strengthXp=31,haulingXp=23,appraisalXp=12,bag=2,value="30",earnedAura=true,
+	works={parts={2,4,9},floors={{drill=true}},owned={Cart=true,Lantern=true}},
+})
+assert(rebirth.check(profile) and profile.runDepth==150)
+assert(rebirth.apply(profile))
+assert(profile.rebirths==1 and profile.level==1 and profile.coins=="0" and profile.bag==0)
+assert(profile.runDepth==0 and profile.deepestMeters==150 and profile.deepestFloor==3)
+assert(profile.works.owned.Cart and profile.works.parts[3]==9 and profile.earnedAura and profile.tokens==24)
+assert(profile.strengthXp==31 and rules.miningPower(profile)==3)
+assert(not rebirth.apply(profile))
+local ore={ore=true,tier=1,layer=1}
+assert(rules.blockAmount(config,profile,ore)==2)
+rules.harvestBlock(config,profile,ore,false)
+assert(profile.bag==2 and profile.value=="20")
+rules.sell(profile,true)
+assert(profile.coins=="27")
+
+local function cartProfile(count)
+	local current=rules.newProfile({rebirths=count,works={
+		clock=100,owned={Cart=true},floors={{drill=true}},
+	}})
+	return current
+end
+local firstTimer,secondTimer=cartProfile(0),cartProfile(1)
+assert(works.advance(firstTimer,config,118,true).coins==9)
+assert(works.advance(secondTimer,config,118,true).coins==12)
+assert(#money.percent(string.rep("9",4096),135)==4096)
+assert(money.percent("100000000000000000000000",135)=="135000000000000000000000")
+assert(money.percent("1",1)=="0")
+local saved=rules.newProfile(profile)
+assert(saved.rebirths==1 and saved.runDepth==0 and saved.coins=="27")
+print("Verified twelve radial plots, overflow and reuse, four interactive NPCs, saved rebirth reset, yield, mining power and manual/offline sale bonuses.")

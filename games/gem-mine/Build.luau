@@ -6,13 +6,14 @@ local UDim, UDim2, Enum = roblox.UDim, roblox.UDim2, roblox.Enum
 
 local source = "src/"
 local dig = require("./src/DigLayout")
+local layout = require("./src/PlotLayout")
 local function color(hex)
 	return Color3.fromHex(hex)
 end
 
 local config = {
 	id = "GemMine", mode = "Mine", title = "보석 광산", gear = "곡괭이",
-	instruction = "갱도 입구에서 땅을 클릭해 파세요. 가방이 차면 T로 지상에 돌아오세요.",
+	instruction = "내 작업장의 이동 안내판에서 공용 갱도로 갈 수 있어요. 땅을 클릭해 채굴하세요.",
 	action = "채굴", accent = "F1CA8D", ink = "2A2521",
 	sky = "DBD3C1", clock = 14.35,
 	orderGoal = 13, firstOrderGoal = 9, expeditionGoal = 11, tokenReward = 2,
@@ -208,11 +209,9 @@ local function buildWorld(model, config)
 
 	local seller = booth(world,"Market",-10,"63705D")
 	sign(seller,"광물 매입","가방 속 자원 판매","E6D4A8")
-	addPrompt(seller,"Sell","전부 판매","광물 매입")
 
 	local upgrades = booth(world,"Upgrades",10,"9A744D")
 	sign(upgrades,"장비점","곡괭이 · 가방 강화","F5D59F")
-	addPrompt(upgrades,"Upgrade","곡괭이 강화",config.gear)
 
 	local earnedAura = booth(world,"TokenShop",-24,"7C624E")
 	sign(earnedAura,"작업 토큰 상점","골드 오라 · 160토큰","F5D59F")
@@ -224,10 +223,11 @@ local function buildWorld(model, config)
 	addPrompt(pass,"Supporter","로벅스로 구매","골드 오라").Enabled=false
 
 	local ctx={
-		new=new,part=part,sign=sign,prompt=addPrompt,Vector3=Vector3,CFrame=CFrame,Enum=Enum,color=color,dig=dig,
+		new=new,part=part,sign=sign,prompt=addPrompt,Vector3=Vector3,CFrame=CFrame,Enum=Enum,color=color,dig=dig,layout=layout,
 	}
 	require("./src/IndustryWorld")(ctx,world,config)
 	require("./src/ShaftWorld")(ctx,world)
+	require("./src/SocialWorld")(ctx,world,model:GetService("ServerStorage"))
 end
 
 local function buildHud(model, config)
@@ -318,6 +318,7 @@ local replicated = model:GetService("ReplicatedStorage")
 if config.industry then
 	new("RemoteEvent", "GemMineWorkshop", replicated)
 	new("RemoteEvent", "GemMineDig", replicated)
+	new("RemoteEvent", "GemMineRebirth", replicated)
 	new("StringValue", "GemMineBlueprints", replicated, {Value = serde.encode("json", config.industry)})
 end
 if config.rankBoard then
@@ -329,6 +330,9 @@ new("ModuleScript", "Config", folder, {
 	Source = ("local HttpService = game:GetService('HttpService')\nreturn HttpService:JSONDecode(%q)"):format(serde.encode("json", config)),
 })
 new("ModuleScript", "Money", folder, {Source = fs.readFile(source .. "Money.luau")})
+new("ModuleScript", "Rebirth", folder, {Source = fs.readFile(source .. "Rebirth.luau")})
+new("ModuleScript", "Plots", folder, {Source = fs.readFile(source .. "Plots.luau")})
+new("ModuleScript", "PlotLayout", folder, {Source = fs.readFile(source .. "PlotLayout.luau")})
 new("ModuleScript", "MineWorks", folder, {Source = fs.readFile(source .. "MineWorks.luau")})
 new("ModuleScript", "DigLayout", folder, {Source = fs.readFile(source .. "DigLayout.luau")})
 new("ModuleScript", "DigTerrain", folder, {Source = fs.readFile(source .. "DigTerrain.luau")})
@@ -336,6 +340,9 @@ new("ModuleScript", "Rules", folder, {Source = fs.readFile(source .. "Rules.luau
 new("Script", "Server", folder, {Source = fs.readFile(source .. "Server.luau")})
 buildWorld(model, config)
 buildHud(model, config)
+new("LocalScript", "RebirthHud", model:GetService("StarterGui").ProgressHud, {
+	Source = fs.readFile(source .. "RebirthHud.luau"),
+})
 new("LocalScript", "DigHud", model:GetService("StarterGui").ProgressHud, {
 	Source = fs.readFile(source .. "DigHud.luau"),
 })

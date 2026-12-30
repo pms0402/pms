@@ -1,4 +1,5 @@
 local Money = require(script.Parent.Money)
+local Rebirth = require(script.Parent.Rebirth)
 local Works = script.Parent.MineWorks and require(script.Parent.MineWorks)
 local Rules = {}
 
@@ -50,7 +51,7 @@ function Rules.capacity(profile)
 end
 
 function Rules.miningPower(profile)
-	return profile.level + Rules.trainingLevel(profile.strengthXp or 0, 24) - 1
+	return profile.level + Rules.trainingLevel(profile.strengthXp or 0, 24) - 1 + (profile.rebirths or 0)
 end
 
 function Rules.appraisedValue(profile, base)
@@ -70,6 +71,7 @@ function Rules.newProfile(saved)
 		orderCount = whole(saved.orderCount, 0, 50),
 		deepestFloor = whole(saved.deepestFloor, 1, 3),
 		deepestMeters = whole(saved.deepestMeters, 0, 150),
+		rebirths = whole(saved.rebirths, 0, Rebirth.Max),
 		expedition = whole(saved.expedition, 1, MAX_COUNTER),
 		expeditionCount = whole(saved.expeditionCount, 0, 50),
 		tuning = 0,
@@ -77,6 +79,8 @@ function Rules.newProfile(saved)
 		haulingXp = whole(saved.haulingXp, 0, MAX_BALANCE),
 		appraisalXp = whole(saved.appraisalXp, 0, MAX_BALANCE),
 	}
+	local oldDepth = profile.rebirths == 0 and profile.deepestMeters or 0
+	profile.runDepth = whole(saved.runDepth == nil and oldDepth or saved.runDepth, 0, 150)
 	profile.orderTier = whole(saved.orderTier, 1, unlockedTier(profile.level))
 	profile.bag = whole(saved.bag, 0, Rules.capacity(profile))
 	profile.value = profile.bag > 0 and Money.read(saved.value) or "0"
@@ -209,13 +213,15 @@ function Rules.blockAmount(config, profile, block)
 	if not block.ore then
 		return 1
 	end
-	return Rules.haulSize(config, block.tier, Rules.station(config, profile, block.tier))
+	local original = Rules.haulSize(config, block.tier, Rules.station(config, profile, block.tier))
+	local free = math.max(original, Rules.capacity(profile) - profile.bag)
+	return math.min(free, original + (profile.rebirths or 0))
 end
 
 function Rules.harvestBlock(config, profile, block, scanned)
 	if block.ore then
 		local ore = Rules.station(config, profile, block.tier)
-		return collect(config, profile, block.tier, ore, Rules.haulSize(config, block.tier, ore), block.rare or scanned)
+		return collect(config, profile, block.tier, ore, Rules.blockAmount(config, profile, block), block.rare or scanned)
 	end
 	local payout = Money.read(block.layer * 2 - 1)
 	profile.bag += 1
@@ -228,7 +234,7 @@ function Rules.sell(profile, training)
 	if profile.bag == 0 then
 		return "가방에 팔 물건이 없어요."
 	end
-	local earned = profile.value
+	local earned = Rebirth.sales(profile, profile.value)
 	if training then
 		profile.haulingXp = math.min(MAX_BALANCE, profile.haulingXp + profile.bag)
 	end

@@ -145,6 +145,17 @@ local floors = {}
 local colors = {Color3.fromRGB(125,235,175), Color3.fromRGB(181,147,255), Color3.fromRGB(247,170,89)}
 local visuals = create("Folder", "LocalCargo", industry)
 local activeCargo = {}
+local ownPlot, personalBit, bitStart
+local plotModels = workspace:WaitForChild("GrindWorld"):WaitForChild("MiningCommons"):WaitForChild("Plots")
+local function mapPlot()
+	local assigned = player:GetAttribute("PlotSlot")
+	ownPlot = assigned and plotModels:FindFirstChild("Plot"..assigned) or nil
+	personalBit = ownPlot and ownPlot.DrillParts:FindFirstChild("DrillBit") or nil
+	bitStart = personalBit and personalBit.CFrame or nil
+end
+plotModels.ChildAdded:Connect(mapPlot)
+player:GetAttributeChangedSignal("PlotSlot"):Connect(mapPlot)
+mapPlot()
 
 for tier = 1, 3 do
 	local floor = industry:WaitForChild("Floor" .. tier)
@@ -172,7 +183,8 @@ local function refresh()
 	local updated = HttpService:JSONDecode(raw)
 	local floorIndex = player:GetAttribute("MineFloor") or 1
 	local localFloor = updated.floors[floorIndex]
-	floorStatus.Text = floorIndex .. "층 · " .. config.floors[floorIndex].name
+	local plotNumber = player:GetAttribute("PlotSlot") or 1
+	floorStatus.Text = ("%d층 · 내 작업장 %d번"):format(floorIndex,plotNumber)
 	local drill = config.blueprints["Drill" .. floorIndex]
 	local drillCost = tostring(drill.coins) .. "코인"
 	for tier, cost in ipairs(drill.parts) do
@@ -210,7 +222,7 @@ end
 remote.OnClientEvent:Connect(function(action)
 	view.Visible = action ~= "Close"
 end)
-for _, attr in {"MineWorks","MineFloor"} do
+for _, attr in {"MineWorks","MineFloor","PlotSlot"} do
 	player:GetAttributeChangedSignal(attr):Connect(refresh)
 end
 refresh()
@@ -223,6 +235,10 @@ RunService.RenderStepped:Connect(function()
 	local data = state.floors[tier]
 	if data.drill and data.chest < data.cap then
 		floor.bit.CFrame = floor.origin * CFrame.Angles(0, now * 4, 0) + Vector3.new(0, math.sin(now * 9) * .28, 0)
+	end
+	local surface = state.floors[1]
+	if personalBit and surface.drill and surface.chest < surface.cap then
+		personalBit.CFrame = bitStart * CFrame.Angles(0,now*4,0) + Vector3.new(0,math.sin(now*9)*.22,0)
 	end
 	for index = #activeCargo, 1, -1 do
 		local ore = activeCargo[index]

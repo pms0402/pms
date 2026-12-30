@@ -70,6 +70,24 @@ function Money.shift(value, zeros)
 	return digits .. string.rep("0", zeros)
 end
 
+function Money.percent(digits, percent)
+	if digits == "0" or percent == 100 then
+		return digits
+	end
+	local result, carry = {}, 0
+	for index = #digits, 1, -1 do
+		local product = (string.byte(digits, index) - 48) * percent + carry
+		result[#result + 1] = string.char(48 + product % 10)
+		carry = math.floor(product / 10)
+	end
+	if carry > 0 then
+		result[#result + 1] = tostring(carry):reverse()
+	end
+	local full = table.concat(result):reverse()
+	-- Drop the fractional two digits before applying the wallet ceiling.
+	return #full <= 2 and "0" or Money.read(full:sub(1, #full - 2))
+end
+
 local function decimal(digits, wholeLength)
 	local whole = digits:sub(1, wholeLength)
 	local fraction = digits:sub(wholeLength + 1, wholeLength + 2):gsub("0+$", "")

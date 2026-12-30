@@ -8,6 +8,8 @@ local Rules = require(script.Parent.Rules)
 local Money = require(script.Parent.Money)
 local Dig = require(script.Parent.DigLayout)
 local DigTerrain = require(script.Parent.DigTerrain)
+local Rebirth = require(script.Parent.Rebirth)
+local Plots = require(script.Parent.Plots)
 local Works = script.Parent.MineWorks and require(script.Parent.MineWorks)
 local Config = require(script.Parent.Config)
 local world = workspace:WaitForChild("GrindWorld")
@@ -27,6 +29,10 @@ if Config.rankBoard then
 end
 local workshopRemote, industry
 local digRemote = game:GetService("ReplicatedStorage"):WaitForChild("GemMineDig")
+local rebirthRemote = game:GetService("ReplicatedStorage"):WaitForChild("GemMineRebirth")
+local commons = world:WaitForChild("MiningCommons")
+local plots = Plots.new(commons, game:GetService("ServerStorage"):WaitForChild("GemMinePlot"))
+local warden = world:WaitForChild("TownNPCs"):WaitForChild("DepthWarden"):WaitForChild("Torso")
 local terrain = DigTerrain.new(world:WaitForChild("Excavation"):WaitForChild("Blocks"), 7)
 local idleMineSince
 if Config.industry then
@@ -119,6 +125,7 @@ local function updateHud(player, profile)
 	player:SetAttribute("CoinsText", Money.format(profile.coins))
 	player:SetAttribute("Bag", profile.bag)
 	player:SetAttribute("DigRecord", profile.deepestMeters)
+	player:SetAttribute("Rebirths", profile.rebirths)
 	player:SetAttribute("Capacity", Rules.capacity(profile))
 	player:SetAttribute("Level", profile.level)
 	player:SetAttribute("Tuning", profile.tuning)
@@ -157,6 +164,7 @@ local function updateHud(player, profile)
 	end
 	player:SetAttribute("ExpeditionLine", expeditionText)
 	syncIndustry(player, profile)
+	plots:update(player, profile.works.floors[1].drill)
 end
 
 local function clockText(seconds)
@@ -255,6 +263,7 @@ local function addPlayer(player)
 		lastAction = 0,
 	}
 	entries[player] = entry
+	plots:assign(player)
 	message(player, "불러오는 중…")
 	if saveStore then
 		for attempt = 1, 4 do
@@ -311,17 +320,31 @@ local function addPlayer(player)
 	else
 		message(player, Config.instruction)
 	end
-	player.CharacterAdded:Connect(function(character)
-		if Config.industry then
+	local function enterPlot(character)
+		task.spawn(function()
+			local root = character:FindFirstChild("HumanoidRootPart") or character:WaitForChild("HumanoidRootPart", 8)
+			local deadline = os.clock() + 8
+			while not character.Parent and player.Character == character and os.clock() < deadline do
+				task.wait()
+			end
+			local site = plots:site(player)
+			if not root or not character.Parent or not site or entries[player] ~= entry or entry.closing or player.Character ~= character then
+				return
+			end
+			character:PivotTo(site.Arrival.CFrame + Vector3.new(0, 3, 0))
 			player:SetAttribute("MineFloor", 1)
 			player:SetAttribute("DigMeters", 0)
 			player:SetAttribute("SurveyKey", "")
 			entry.scanKey = nil
-		end
-		if player:GetAttribute("OwnsSupporter") then
-			addAura(character)
-		end
-	end)
+			if player:GetAttribute("OwnsSupporter") then
+				addAura(character)
+			end
+		end)
+	end
+	player.CharacterAdded:Connect(enterPlot)
+	if player.Character then
+		enterPlot(player.Character)
+	end
 	if entry.profile.earnedAura then
 		setSupporter(player)
 	else
@@ -376,6 +399,7 @@ local function removePlayer(player)
 		updatePlaytime(player, entry, workspace:GetServerTimeNow(), false)
 	end
 	entry.closing = true
+	plots:release(player)
 	while entry.loading or entry.saving do
 		task.wait()
 	end
@@ -407,6 +431,45 @@ local function recall(player, entry, character)
 	message(player, "지상 작업장에 돌아왔어요.")
 end
 
+local function sendHome(player, entry, character)
+	local site = plots:site(player)
+	if not site then return end
+	character:PivotTo(site.Arrival.CFrame + Vector3.new(0, 3, 0))
+	player:SetAttribute("MineFloor", 1)
+	player:SetAttribute("DigMeters", 0)
+	clearSurvey(player, entry)
+	workshopRemote:FireClient(player,"Close")
+	message(player,"내 작업장으로 돌아왔어요.")
+end
+
+local function confirmRebirth(player, command)
+	if command ~= "Confirm" then return end
+	local entry = entries[player]
+	if not entry or not entry.profile or entry.closing then return end
+	local character, root = activeCharacter(player)
+	local now = workspace:GetServerTimeNow()
+	if not root or (root.Position - warden.Position).Magnitude > 13 or not entry.rebirthWindow or now > entry.rebirthWindow then
+		rebirthRemote:FireClient(player,"Close")
+		return
+	end
+	entry.rebirthWindow = nil
+	updatePlaytime(player,entry,now,true)
+	Works.advance(entry.profile, Config, os.time(), false)
+	local didRebirth, reason = Rebirth.apply(entry.profile)
+	if didRebirth then
+		sendHome(player,entry,character)
+		rebirthRemote:FireClient(player,"Close")
+		task.spawn(function()
+			while entry.saving and not entry.closing do task.wait() end
+			if not entry.closing then save(player,entry,false) end
+		end)
+	else
+		rebirthRemote:FireClient(player,"Open",Rebirth.status(entry.profile))
+	end
+	message(player,reason)
+	updateHud(player,entry.profile)
+end
+
 local function insideMine(position)
 	return Dig.inside(position.X, position.Z, 4)
 		or (position.Y < -130 and position.X > 25 and position.X <= 84 and math.abs(position.Z - Dig.centerZ) < 19)
@@ -416,7 +479,9 @@ local function readDepth(player, entry, character, root)
 	if not insideMine(root.Position) then
 		return false
 	end
-	local depth = math.max(0, 2.5 - root.Position.Y)
+	local humanoid = character:FindFirstChildOfClass("Humanoid")
+	local footOffset = math.max(2.5, humanoid.HipHeight + root.Size.Y / 2)
+	local depth = math.max(0, footOffset - root.Position.Y)
 	local tier = Dig.floorAtDepth(depth)
 	local profile = entry.profile
 	if tier > 1 then
@@ -433,6 +498,7 @@ local function readDepth(player, entry, character, root)
 		player:SetAttribute("MineFloor", tier)
 	end
 	local meters = Dig.meters(depth)
+	profile.runDepth = math.max(profile.runDepth, meters)
 	player:SetAttribute("DigMeters", meters)
 	if meters > profile.deepestMeters then
 		profile.deepestMeters = meters
@@ -453,10 +519,14 @@ local function useDig(player, command, target, point)
 	local character, root = activeCharacter(player)
 	if not root then return end
 	local now = workspace:GetServerTimeNow()
-	if command == "Recall" then
+	if command == "Recall" or command == "Home" then
 		if now - (entry.lastRecall or 0) >= 1.5 then
 			entry.lastRecall = now
-			recall(player, entry, character)
+			if command == "Home" then
+				sendHome(player,entry,character)
+			else
+				recall(player, entry, character)
+			end
 		end
 		return
 	end
@@ -596,7 +666,21 @@ local function handle(prompt, player)
 	if Config.industry then
 		Works.advance(profile, Config, os.time(), false)
 	end
-	if action == "Workshop" then
+	if action == "PlotSocket" or action == "PlotMine" then
+		if not plots:owns(player,prompt.Parent:GetAttribute("PlotSlot")) then
+			message(player,"다른 광부의 작업장이에요. B로 내 작업장에 갈 수 있어요.")
+			return
+		end
+		if action == "PlotSocket" then
+			message(player,Works.socket(profile,Config,1,Rules.capacity(profile)))
+		else
+			character:PivotTo(CFrame.new(0,3,-22))
+			message(player,"공용 갱도 입구에 도착했어요.")
+		end
+	elseif action == "Rebirth" then
+		entry.rebirthWindow = now + 45
+		rebirthRemote:FireClient(player,"Open",Rebirth.status(profile))
+	elseif action == "Workshop" then
 		syncIndustry(player, profile)
 		workshopRemote:FireClient(player)
 	elseif action == "Lift" then
@@ -670,7 +754,7 @@ local function handle(prompt, player)
 	end
 end
 
-for _, instance in world:GetDescendants() do
+local function bindPrompt(instance)
 	if instance:IsA("ProximityPrompt") then
 		local prompt = instance
 		if prompt:GetAttribute("Action") == "Supporter" then
@@ -683,6 +767,12 @@ for _, instance in world:GetDescendants() do
 		end)
 	end
 end
+
+for _, instance in world:GetDescendants() do
+	bindPrompt(instance)
+end
+world.DescendantAdded:Connect(bindPrompt)
+rebirthRemote.OnServerEvent:Connect(confirmRebirth)
 
 MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, purchasedId, wasPurchased)
 	local entry = entries[player]

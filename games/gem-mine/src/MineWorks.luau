@@ -1,4 +1,5 @@
 local Money = require(script.Parent.Money)
+local Rebirth = require(script.Parent.Rebirth)
 local Works = {}
 local MAX_COUNT = 1000000
 local LOT_LIMIT = 128
@@ -371,7 +372,9 @@ function Works.advance(profile, config, now, offline)
 		elapsed -= seconds
 	end
 	if totals.coins > 0 then
-		profile.coins = Money.add(profile.coins, Money.read(totals.coins))
+		local sale = Rebirth.sales(profile, Money.read(totals.coins))
+		profile.coins = Money.add(profile.coins, sale)
+		totals.coins = tonumber(sale)
 	end
 	return totals
 end

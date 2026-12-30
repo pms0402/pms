@@ -54,8 +54,12 @@ local function build(ctx, world, config)
 
 		local socketX, socketZ = tier == 1 and 14 or -2, tier == 1 and -18 or -11
 		local socket = place("Socket", socketX, .49, socketZ, 6.8, .98, 6.3, metal, {Material = Enum.Material.DiamondPlate})
-		sign(socket, ("%d층 드릴 받침대"):format(tier), "드릴 설치 · 상자 수거", "DCC28D")
-		prompt(socket, "Socket", "설치 / 수거", item.name, tier)
+		if tier > 1 then
+			sign(socket, ("%d층 드릴 받침대"):format(tier), "드릴 설치 · 상자 수거", "DCC28D")
+			prompt(socket, "Socket", "설치 / 수거", item.name, tier)
+		else
+			sign(socket, "지상 드릴 견본", "1층 드릴은 내 작업장에 설치하세요", "DCC28D")
+		end
 		place("Chest", socketX+4, 1, socketZ, 2.8, 2, 2.8, "7B5B43", {Material = Enum.Material.WoodPlanks})
 		place("ChestBand", socketX+4, 1.45, socketZ, 2.95, .27, 2.95, metal, {Material = Enum.Material.Metal, CanCollide = false, CanQuery = false})
 		place("OreCache", socketX, .99, socketZ, 3.7, 1.02, 2.9, item.color, {Material = Enum.Material.Slate, CanCollide = false, CanQuery = false})
