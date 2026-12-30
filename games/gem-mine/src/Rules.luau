@@ -68,6 +68,8 @@ function Rules.newProfile(saved)
 		orderIndex = whole(saved.orderIndex, 1, MAX_COUNTER),
 		orderTier = 1,
 		orderCount = whole(saved.orderCount, 0, 50),
+		deepestFloor = whole(saved.deepestFloor, 1, 3),
+		deepestMeters = whole(saved.deepestMeters, 0, 150),
 		expedition = whole(saved.expedition, 1, MAX_COUNTER),
 		expeditionCount = whole(saved.expeditionCount, 0, 50),
 		tuning = 0,
@@ -201,6 +203,25 @@ local function collect(config, profile, tier, item, amount, rare)
 		end
 	end
 	return message
+end
+
+function Rules.blockAmount(config, profile, block)
+	if not block.ore then
+		return 1
+	end
+	return Rules.haulSize(config, block.tier, Rules.station(config, profile, block.tier))
+end
+
+function Rules.harvestBlock(config, profile, block, scanned)
+	if block.ore then
+		local ore = Rules.station(config, profile, block.tier)
+		return collect(config, profile, block.tier, ore, Rules.haulSize(config, block.tier, ore), block.rare or scanned)
+	end
+	local payout = Money.read(block.layer * 2 - 1)
+	profile.bag += 1
+	profile.value = Money.add(profile.value, payout)
+	profile.strengthXp = math.min(MAX_BALANCE, profile.strengthXp + 1)
+	return ("%s +1 · 판매가 %s 코인"):format(block.name, Money.format(payout))
 end
 
 function Rules.sell(profile, training)

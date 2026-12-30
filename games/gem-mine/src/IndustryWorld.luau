@@ -1,102 +1,91 @@
 local function build(ctx, world, config)
-	local new, part, sign, prompt, mineArt = ctx.new, ctx.part, ctx.sign, ctx.prompt, ctx.mineArt
-	local V, C, Enum = ctx.Vector3, ctx.CFrame, ctx.Enum
+	local new, part, sign, prompt = ctx.new, ctx.part, ctx.sign, ctx.prompt
+	local V, C, Enum, dig = ctx.Vector3, ctx.CFrame, ctx.Enum, ctx.dig
 	local industry = new("Folder", "MineIndustry", world)
+	local timber, metal, gold = "6D4930", "4F5252", "D2A461"
 
 	for tier, spec in ipairs(config.industry.floors) do
 		local item = config.items[tier]
-		local y = -34 * (tier - 1)
+		local y = -dig.layerStuds * (tier - 1)
+		local roomX, roomZ = tier == 1 and 0 or 55, tier == 1 and 0 or dig.centerZ
 		local floor = new("Folder", "Floor" .. tier, industry)
 		local function place(name, x, depth, z, width, height, length, color, extra)
-			return part(floor, name, V.new(x, y + depth, z), V.new(width, height, length), color, extra)
+			return part(floor, name, V.new(roomX+x, y+depth, roomZ+z), V.new(width, height, length), color, extra)
 		end
+		local lumen = tier == 2 and "E1C7B0" or "FFD596"
 		if tier > 1 then
-			place("Bedrock", 0, -2, -4, 68, 4, 58, tier == 2 and "403951" or "503C3E", {Material = Enum.Material.Slate})
-			for _, x in {-33, 33} do
-				place("Wall", x, 7, -4, 2, 14, 58, "293448", {Material = Enum.Material.Slate})
+			local stone = tier == 2 and "4C5356" or "55443E"
+			place("Bedrock", .5, -2, 0, 57, 4, 35, stone, {Material = Enum.Material.Slate})
+			place("Ceiling", .5, 10, 0, 57, 2, 35, "3C3733", {Material = Enum.Material.Rock})
+			place("FarWall", 28.5, 4.8, 0, 1.6, 9.6, 35, stone, {Material = Enum.Material.Slate})
+			for _, z in {-17,17} do
+				place("SideWall", .5, 4.8, z, 57, 9.6, 1.4, stone, {Material = Enum.Material.Slate})
 			end
-			for _, z in {-32, 24} do
-				place("Wall", 0, 7, z, 67, 14, 2, "293448", {Material = Enum.Material.Slate})
+			for _, x in {-19,0,19} do
+				for _, z in {-12,12} do
+					place("TimberPost", x, 4, z, 1.05, 8, 1.05, timber, {Material = Enum.Material.Wood})
+				end
+				place("TimberTie", x, 8, 0, 1.15, 1.15, 25, timber, {Material = Enum.Material.Wood})
+				local fixture = place("WarmLamp", x, 7.2, 0, 1.1, .42, .8, lumen, {Material = Enum.Material.Neon})
+				new("PointLight", "Light", fixture, {Range = 29, Brightness = 1.45, Color = ctx.color(lumen)})
 			end
-			for _, x in {-24, 0, 24} do
-				local fixture = place("Lamp", x, 9, -7, 1.4, 0.3, 1.4, item.color, {Material = Enum.Material.Neon})
-				new("PointLight", "Light", fixture, {Range = 24, Brightness = 1.4})
+			for _, z in {-1.2,1.2} do
+				place("TrackRail", -10, .08, z, 34, .11, .16, metal, {Material = Enum.Material.Metal, CanCollide = false, CanQuery = false})
 			end
-			local mining = new("Folder", "ManualVein", floor)
-			local vein = mineArt(mining, -15, -11, item)
-			for _, child in mining:GetDescendants() do
-				if child:IsA("BasePart") then child.CFrame = child.CFrame + V.new(0,y,0) end
-			end
-			vein.Name = "Station" .. tier
-			sign(vein, item.name, ("Lv.%d · 직접 채굴"):format(item.level), item.color)
-			prompt(vein, "Gather", "채굴", item.name, tier)
-
-			local seller = place("Market", -14, 1.15, 13, 5, 2.3, 3, "496C67")
-			sign(seller, "판매대", "가방 속 광석을 코인으로", "7CE8AE")
+			local seller = place("Market", 13, 1.25, 11, 5, 2.5, 3, timber, {Material = Enum.Material.WoodPlanks})
+			place("MarketTop", 13, 2.6, 11, 5.4, .3, 3.2, "967255", {Material = Enum.Material.Wood})
+			sign(seller, "광물 매입", "가방 속 광석과 암석 판매", "DACDB7")
 			prompt(seller, "Sell", "전부 판매", "가방")
 		end
 
-		place("ElevatorPad", 24, 0.2, 13, 8, 0.4, 8, "536782")
-		place("Arrival", 24, 0.25, 13, 2, 0.4, 2, item.color, {CanCollide = false, Material = Enum.Material.Neon})
-		local lift = place("Lift", 24, 2, 9, 4, 4, 1, "536782")
-		sign(lift, ("%d층 · %s"):format(tier, spec.name), "승강기", item.color)
+		local liftX, liftZ = 22, tier == 1 and 9 or -11
+		place("ElevatorPad", liftX, .16, liftZ+3.8, 6.6, .3, 6.6, metal, {Material = Enum.Material.Metal})
+		place("Arrival", liftX, .36, liftZ+3.8, 2, .11, 2, gold, {CanCollide = false, CanQuery = false, Material = Enum.Material.Neon})
+		local lift = place("Lift", liftX, 1.7, liftZ, 3.6, 3.4, .9, "66645B", {Material = Enum.Material.DiamondPlate})
+		sign(lift, ("%d층 · %s"):format(tier, spec.name), "이미 도달한 층으로 이동", "E9CB96")
 		if tier < 3 then
-			prompt(lift, "Lift", "아래층", tostring(tier + 1) .. "층", tier + 1)
+			prompt(lift, "Lift", "아래층", tostring(tier+1) .. "층", tier+1)
 		end
 		if tier > 1 then
-			local up = prompt(lift, "Lift", "위층", tostring(tier - 1) .. "층", tier - 1)
+			local up = prompt(lift, "Lift", "위층", tostring(tier-1) .. "층", tier-1)
 			up.KeyboardKeyCode = Enum.KeyCode.R
 			up.GamepadKeyCode = Enum.KeyCode.ButtonY
 		end
 
-		local socket = place("Socket", 10, 0.7, -15, 9, 1.4, 8, "3F536A")
-		sign(socket, ("%d층 드릴 설치 블록"):format(tier), "설치 · 상자 수거", item.color)
+		local socketX, socketZ = tier == 1 and 14 or -2, tier == 1 and -18 or -11
+		local socket = place("Socket", socketX, .49, socketZ, 6.8, .98, 6.3, metal, {Material = Enum.Material.DiamondPlate})
+		sign(socket, ("%d층 드릴 받침대"):format(tier), "드릴 설치 · 상자 수거", "DCC28D")
 		prompt(socket, "Socket", "설치 / 수거", item.name, tier)
-		place("Chest", 14, 1, -15, 3, 2, 3, "987455")
-		place("OreCache", 10, 1.25, -15, 3.8, 1.1, 3.8, item.color, {Material = Enum.Material.Slate, CanCollide = false})
+		place("Chest", socketX+4, 1, socketZ, 2.8, 2, 2.8, "7B5B43", {Material = Enum.Material.WoodPlanks})
+		place("ChestBand", socketX+4, 1.45, socketZ, 2.95, .27, 2.95, metal, {Material = Enum.Material.Metal, CanCollide = false, CanQuery = false})
+		place("OreCache", socketX, .99, socketZ, 3.7, 1.02, 2.9, item.color, {Material = Enum.Material.Slate, CanCollide = false, CanQuery = false})
 		local motion = new("Folder", "DrillVisual", floor)
-		for _, specPart in {
-			{8,3,-15,0.6,3.4,3.0,"566F87","Stand"},
-			{10,5,-15,4.6,0.65,2.8,"74889B","Crown"},
-			{10,3.4,-15,1.6,2.7,1.6,item.color,"Bit"},
+		for _, piece in {
+			{-2,2.7,0,.63,3.7,2.7,"696D67","Stand"},
+			{2,2.7,0,.63,3.7,2.7,"696D67","RearStand"},
+			{0,4.7,0,4.6,.65,2.8,"B68F54","Crown"},
+			{0,3.15,0,1.35,2.9,1.35,"A8ACA5","Bit"},
 		} do
-			part(motion, specPart[8], V.new(specPart[1],y + specPart[2],specPart[3]),
-				V.new(specPart[4],specPart[5],specPart[6]), specPart[7], {CanCollide = false, Transparency = 1})
-		end
-
-		for index, coordinates in {{-25,-21}, {23,-20}} do
-			local rare = place("Survey" .. index, coordinates[1], 1.6, coordinates[2], 2.2, 3.2, 2.2, item.color,
-				{Transparency = 1, Material = Enum.Material.Neon, CanCollide = false})
-			rare:SetAttribute("SurveyIndex", index)
-			local label = sign(rare, "숨은 광맥", "스캐너로 발견한 희귀 광석", item.color)
-			label.Enabled = false
-			prompt(rare, "Survey", "희귀 광석 채굴", item.name, tier)
+			part(motion,piece[8],V.new(roomX+socketX+piece[1],y+piece[2],roomZ+socketZ+piece[3]),
+				V.new(piece[4],piece[5],piece[6]),piece[7],{CanCollide = false, CanQuery = false, Transparency = 1, Material = Enum.Material.Metal})
 		end
 	end
 
-	local workshop = part(industry, "Workshop", V.new(0, 1.65, -2), V.new(7, 3.3, 5), "715747")
-	sign(workshop, "제련소 · 작업대", "원광 → 부품 → 설비", "FFCB87")
-	prompt(workshop, "Workshop", "작업대 열기", "제련소")
-	part(industry, "ForgeGlow", V.new(0, 1.65, 0.53), V.new(4.6, 1.1, .16), "DE7A36", {Material = Enum.Material.Neon, CanCollide = false})
+	local workshop = part(industry, "Workshop", V.new(-11,1.7,-13), V.new(6.5,3.4,4.7), "665149", {Material = Enum.Material.Brick})
+	sign(workshop,"제련소","제련 · 설비 작업대","FAC68C")
+	prompt(workshop,"Workshop","작업대 열기","제련소")
+	part(industry,"ForgeGlow",V.new(-11,1.52,-10.6),V.new(3,.86,.18),"F09442",{Material=Enum.Material.Neon,CanCollide=false,CanQuery=false})
+	part(industry,"Chimney",V.new(-12.9,3.7,-14.2),V.new(.85,4.7,.85),"5E4539",{Material=Enum.Material.Brick,CanCollide=false})
 	for _, route in {
-		{C.new(9.5,0.32,-5), V.new(12,0.5,1.3), "526B85"},
-		{C.new(13,0.32,-2) * C.Angles(0,0.9,0), V.new(6,0.5,1.3), "C49B69"},
-		{C.new(13,0.32,-8) * C.Angles(0,-0.9,0), V.new(6,0.5,1.3), "527C72"},
+		{C.new(10,-.02,-4),V.new(12,.16,1.2),"6C6561"},
+		{C.new(13,.02,-1.5)*C.Angles(0,.7,0),V.new(6,.16,1.15),"AE875A"},
+		{C.new(13,.02,-6)*C.Angles(0,-.7,0),V.new(6,.16,1.15),"847558"},
 	} do
-		part(industry, "SortTrack", route[1], route[2], route[3], {CanCollide = false})
+		part(industry,"SortTrack",route[1],route[2],route[3],{Material=Enum.Material.Metal,CanCollide=false,CanQuery=false})
 	end
-	local divider = part(industry, "Divider", V.new(11,0.85,-5), V.new(.18, .55, 2.1), "EFCE92", {CanCollide = false, Transparency = 1})
-	divider:SetAttribute("IndustryVisual", true)
-
-	local floor3 = industry.Floor3
-	local deepArt = new("Folder", "DepthVein", floor3)
-	local deep = mineArt(deepArt, 0, -23, {color = config.expeditionColor})
-	for _, child in deepArt:GetDescendants() do
-		if child:IsA("BasePart") then child.CFrame = child.CFrame + V.new(0,-68,0) end
-	end
-	deep.Name = "Station4"
-	sign(deep, config.expeditionName, "곡괭이 Lv.5 · 무한 탐험", config.expeditionColor)
-	prompt(deep, "Gather", "심층 채굴", config.expeditionName, 4)
+	part(industry,"Divider",V.new(11,.5,-4),V.new(.18,.55,2.1),"DFBF82",{
+		CanCollide=false,CanQuery=false,Transparency=1,Material=Enum.Material.Metal,
+	})
 end
 
 return build

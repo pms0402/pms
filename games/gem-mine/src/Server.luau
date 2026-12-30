@@ -6,6 +6,8 @@ local HttpService = game:GetService("HttpService")
 
 local Rules = require(script.Parent.Rules)
 local Money = require(script.Parent.Money)
+local Dig = require(script.Parent.DigLayout)
+local DigTerrain = require(script.Parent.DigTerrain)
 local Works = script.Parent.MineWorks and require(script.Parent.MineWorks)
 local Config = require(script.Parent.Config)
 local world = workspace:WaitForChild("GrindWorld")
@@ -24,6 +26,9 @@ if Config.rankBoard then
 	end
 end
 local workshopRemote, industry
+local digRemote = game:GetService("ReplicatedStorage"):WaitForChild("GemMineDig")
+local terrain = DigTerrain.new(world:WaitForChild("Excavation"):WaitForChild("Blocks"), 7)
+local idleMineSince
 if Config.industry then
 	workshopRemote = game:GetService("ReplicatedStorage"):WaitForChild("GemMineWorkshop")
 	industry = world:WaitForChild("MineIndustry")
@@ -113,6 +118,7 @@ end
 local function updateHud(player, profile)
 	player:SetAttribute("CoinsText", Money.format(profile.coins))
 	player:SetAttribute("Bag", profile.bag)
+	player:SetAttribute("DigRecord", profile.deepestMeters)
 	player:SetAttribute("Capacity", Rules.capacity(profile))
 	player:SetAttribute("Level", profile.level)
 	player:SetAttribute("Tuning", profile.tuning)
@@ -247,7 +253,6 @@ local function addPlayer(player)
 		token = HttpService:GenerateGUID(false),
 		key = "player_" .. player.UserId,
 		lastAction = 0,
-		progress = {damage = {}},
 	}
 	entries[player] = entry
 	message(player, "불러오는 중…")
@@ -292,7 +297,8 @@ local function addPlayer(player)
 	if Config.industry then
 		offline = Works.advance(entry.profile, Config, os.time(), true)
 		player:SetAttribute("MineFloor", 1)
-		player:SetAttribute("SurveyKey", 0)
+		player:SetAttribute("DigMeters", 0)
+		player:SetAttribute("SurveyKey", "")
 	end
 	updateHud(player, entry.profile)
 	if Config.playtime then
@@ -308,7 +314,8 @@ local function addPlayer(player)
 	player.CharacterAdded:Connect(function(character)
 		if Config.industry then
 			player:SetAttribute("MineFloor", 1)
-			player:SetAttribute("SurveyKey", 0)
+			player:SetAttribute("DigMeters", 0)
+			player:SetAttribute("SurveyKey", "")
 			entry.scanKey = nil
 		end
 		if player:GetAttribute("OwnsSupporter") then
@@ -376,33 +383,131 @@ local function removePlayer(player)
 	entries[player] = nil
 end
 
-local function notifyWhenReady(player, entry, pending, now)
-	task.delay(math.max(0, pending.ready - now), function()
-		if entries[player] ~= entry or entry.closing or entry.progress.pending ~= pending then
-			return
-		end
-		if Config.mode == "Fish" then
-			message(player, "입질! 지금 낚시 버튼을 다시 누르세요.")
-		else
-			message(player, "생산 완료! 같은 기계에서 제품을 받으세요.")
-		end
-	end)
-	if pending.expires then
-		task.delay(pending.expires - now, function()
-			if entries[player] == entry and not entry.closing and entry.progress.pending == pending then
-				entry.progress.pending = nil
-				message(player, "놓쳤어요. 다시 낚싯줄을 던져 보세요.")
-			end
-		end)
-	end
-end
-
 local function activeCharacter(player)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if root and humanoid and humanoid.Health > 0 then
 		return character, root
+	end
+end
+
+local function clearSurvey(player, entry)
+	entry.scanKey = nil
+	player:SetAttribute("SurveyKey", "")
+end
+
+local function recall(player, entry, character)
+	local spawn = workspace:WaitForChild("StartSpawn")
+	character:PivotTo(spawn.CFrame + Vector3.new(0, 3, 0))
+	player:SetAttribute("MineFloor", 1)
+	player:SetAttribute("DigMeters", 0)
+	clearSurvey(player, entry)
+	workshopRemote:FireClient(player, "Close")
+	message(player, "지상 작업장에 돌아왔어요.")
+end
+
+local function insideMine(position)
+	return Dig.inside(position.X, position.Z, 4)
+		or (position.Y < -130 and position.X > 25 and position.X <= 84 and math.abs(position.Z - Dig.centerZ) < 19)
+end
+
+local function readDepth(player, entry, character, root)
+	if not insideMine(root.Position) then
+		return false
+	end
+	local depth = math.max(0, 2.5 - root.Position.Y)
+	local tier = Dig.floorAtDepth(depth)
+	local profile = entry.profile
+	if tier > 1 then
+		local allowed, failure = Works.canEnter(profile, Config, tier)
+		if not allowed then
+			recall(player, entry, character)
+			message(player, failure)
+			return true
+		end
+	end
+	local previous = player:GetAttribute("MineFloor") or 1
+	if previous ~= tier then
+		clearSurvey(player, entry)
+		player:SetAttribute("MineFloor", tier)
+	end
+	local meters = Dig.meters(depth)
+	player:SetAttribute("DigMeters", meters)
+	if meters > profile.deepestMeters then
+		profile.deepestMeters = meters
+		player:SetAttribute("DigRecord", meters)
+	end
+	if tier > profile.deepestFloor then
+		profile.deepestFloor = tier
+		message(player, ("%dm 도달! %d층 작업장과 승강기가 열렸어요."):format((tier - 1) * 50, tier))
+	end
+	return true
+end
+
+local function useDig(player, command, target, point)
+	local entry = entries[player]
+	if not entry or not entry.profile or entry.closing then
+		return
+	end
+	local character, root = activeCharacter(player)
+	if not root then return end
+	local now = workspace:GetServerTimeNow()
+	if command == "Recall" then
+		if now - (entry.lastRecall or 0) >= 1.5 then
+			entry.lastRecall = now
+			recall(player, entry, character)
+		end
+		return
+	end
+	if command ~= "Hit" or typeof(target) ~= "Instance" or now - (entry.lastDig or 0) < .27 then
+		return
+	end
+	local block = terrain.byPart[target]
+	if not block or (target.Position - root.Position).Magnitude > 15.3 then
+		return
+	end
+	local eye = character:FindFirstChild("Head") or root
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	params.FilterDescendantsInstances = {character}
+	params.IgnoreWater = true
+	local aim = target.Position
+	if typeof(point) == "Vector3" then
+		local offset = point - aim
+		local edge = Dig.cell/2 + .11
+		if math.abs(offset.X) <= edge and math.abs(offset.Y) <= edge and math.abs(offset.Z) <= edge then
+			aim = point
+		end
+	end
+	local direction = aim - eye.Position
+	if direction.Magnitude < .03 then return end
+	local ray = workspace:Raycast(eye.Position, direction + direction.Unit * .15, params)
+	if not ray or ray.Instance ~= target then
+		return
+	end
+	entry.lastDig = now
+	local profile = entry.profile
+	local allowed, failure = Works.canEnter(profile, Config, block.layer)
+	if not allowed then
+		message(player, failure)
+		return
+	end
+	if block.tier == 4 and profile.level < Rules.EXPEDITION_LEVEL then
+		message(player, "이 단단한 심층 결정은 곡괭이 Lv.5로 깰 수 있어요.")
+		return
+	end
+	local amount = Rules.blockAmount(Config, profile, block)
+	local where, hue = target.Position, target.Color
+	local outcome = terrain:hit(target, Rules.miningPower(profile), profile.bag + amount <= Rules.capacity(profile))
+	if outcome == "Full" then
+		message(player, "가방이 가득 찼어요. T로 지상 판매대에 돌아가세요.")
+	elseif outcome == "Broken" then
+		local marked = block.key == entry.scanKey and now < entry.scanUntil
+		message(player, Rules.harvestBlock(Config, profile, block, marked))
+		if marked then clearSurvey(player, entry) end
+		updateHud(player, profile)
+		digRemote:FireAllClients("Break", where, hue, block.ore)
 	end
 end
 
@@ -432,13 +537,16 @@ local function useWorkshop(player, command, tier)
 		elseif now < (entry.nextScan or 0) then
 			message(player, ("스캐너 재충전까지 %d초"):format(math.ceil(entry.nextScan - now)))
 		else
-			local signal = random:NextInteger(1, 2)
-			entry.scanKey = floor * 10 + signal
-			entry.scanUntil = now + 55
-			entry.nextScan = now + 70
-			entry.scanProgress = {damage = {}}
-			player:SetAttribute("SurveyKey", entry.scanKey)
-			message(player, ("%d층 스캐너 신호 포착! 빛나는 광맥을 찾아가세요."):format(floor))
+			local target = terrain:scan(root.Position, floor)
+			if not target then
+				message(player, "이 층에 드러난 광맥이 없어요. 통로를 더 파고 스캔하세요.")
+			else
+				entry.scanKey = target.key
+				entry.scanUntil = now + 55
+				entry.nextScan = now + 70
+				player:SetAttribute("SurveyKey", entry.scanKey)
+				message(player, ("%d층 신호 포착 · 빛나는 광맥을 캐면 희귀 광물이 나와요."):format(floor))
+			end
 		end
 	elseif (root.Position - industry.Workshop.Position).Magnitude <= 14 then
 		if command == "Smelt" or command == "Route" then
@@ -494,52 +602,32 @@ local function handle(prompt, player)
 	elseif action == "Lift" then
 		local tier = prompt:GetAttribute("Tier")
 		local ok, failure = Works.canEnter(profile, Config, tier)
-		if ok then
+		if not ok then
+			message(player, failure)
+		elseif tier > profile.deepestFloor then
+			message(player, ("땅을 파서 %dm에 도달하면 이 승강기가 열려요."):format((tier - 1) * 50))
+		else
 			local destination = industry:FindFirstChild("Floor" .. tier).Arrival
 			character:PivotTo(CFrame.new(destination.Position + Vector3.new(0, 3, 0)))
 			player:SetAttribute("MineFloor", tier)
-			player:SetAttribute("SurveyKey", 0)
+			player:SetAttribute("DigMeters", (tier - 1) * 50)
+			player:SetAttribute("SurveyKey", "")
 			entry.scanKey = nil
 			workshopRemote:FireClient(player, "Close")
 			message(player, ("%d층 · %s"):format(tier, Config.industry.floors[tier].name))
-		else
-			message(player, failure)
 		end
 	elseif action == "Socket" then
 		local tier = prompt:GetAttribute("Tier")
 		local ok, failure = Works.canEnter(profile, Config, tier)
-		message(player, ok and Works.socket(profile, Config, tier, Rules.capacity(profile)) or failure)
-	elseif action == "Survey" then
-		local tier = prompt:GetAttribute("Tier")
-		local key = tier * 10 + prompt.Parent:GetAttribute("SurveyIndex")
-		if key ~= entry.scanKey or now >= entry.scanUntil then
+		if tier > profile.deepestFloor then
+			message(player, "갱도에서 이 층에 먼저 도달하세요.")
 			return
 		end
-		local before = profile.bag
-		message(player, Rules.interact(Config, profile, entry.scanProgress, tier, now, 0, 0))
-		if profile.bag > before then
-			entry.scanKey = nil
-			player:SetAttribute("SurveyKey", 0)
-		end
+		message(player, ok and Works.socket(profile, Config, tier, Rules.capacity(profile)) or failure)
 	elseif action == "Sell" then
 		message(player, Rules.sell(profile, Config.training))
 	elseif action == "Upgrade" then
 		message(player, Rules.upgrade(profile, Config.gear, Config))
-	elseif action == "Gather" then
-		local previous = entry.progress.pending
-		local tier = prompt:GetAttribute("Tier")
-		if Config.industry and tier >= 2 then
-			local allowed, failure = Works.canEnter(profile, Config, math.min(3, tier))
-			if not allowed then
-				message(player, failure)
-				return
-			end
-		end
-		message(player, Rules.interact(Config, profile, entry.progress, tier, now, random:NextNumber(), random:NextNumber()))
-		local pending = entry.progress.pending
-		if pending and pending ~= previous then
-			notifyWhenReady(player, entry, pending, now)
-		end
 	elseif action == "EarnAura" then
 		if player:GetAttribute("OwnsSupporter") then
 			message(player, "이미 골드 오라를 갖고 있어요.")
@@ -615,6 +703,30 @@ for _, player in Players:GetPlayers() do
 	task.spawn(addPlayer, player)
 end
 
+digRemote.OnServerEvent:Connect(useDig)
+task.spawn(function()
+	while true do
+		task.wait(.65)
+		local inMine = false
+		for player, entry in entries do
+			if entry.profile and not entry.closing then
+				local character, root = activeCharacter(player)
+				if root and readDepth(player, entry, character, root) then
+					inMine = true
+				end
+			end
+		end
+		if inMine or terrain.broken < 25 then
+			idleMineSince = nil
+		elseif not idleMineSince then
+			idleMineSince = os.time()
+		elseif os.time() - idleMineSince >= 120 then
+			terrain:reset(random:NextInteger(1, 100000))
+			idleMineSince = nil
+		end
+	end
+end)
+
 if workshopRemote then
 	workshopRemote.OnServerEvent:Connect(useWorkshop)
 	task.spawn(function()
@@ -630,7 +742,7 @@ if workshopRemote then
 					end
 					if entry.scanKey and now >= entry.scanUntil then
 						entry.scanKey = nil
-						player:SetAttribute("SurveyKey", 0)
+						player:SetAttribute("SurveyKey", "")
 					end
 					syncIndustry(player, entry.profile)
 				end

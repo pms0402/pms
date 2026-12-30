@@ -5,15 +5,16 @@ local Color3, Vector3, CFrame = roblox.Color3, roblox.Vector3, roblox.CFrame
 local UDim, UDim2, Enum = roblox.UDim, roblox.UDim2, roblox.Enum
 
 local source = "src/"
+local dig = require("./src/DigLayout")
 local function color(hex)
 	return Color3.fromHex(hex)
 end
 
 local config = {
 	id = "GemMine", mode = "Mine", title = "보석 광산", gear = "곡괭이",
-	instruction = "비취를 캐서 팔거나 제련하세요. 비취 코어로 설치 블록에 첫 드릴을 만드세요.",
-	action = "채굴", accent = "7CE8AE", floor = "26354B", rim = "172235", ink = "172235",
-	sky = "ABC9E8", pad = "33475F", clock = 15.5,
+	instruction = "갱도 입구에서 땅을 클릭해 파세요. 가방이 차면 T로 지상에 돌아오세요.",
+	action = "채굴", accent = "F1CA8D", ink = "2A2521",
+	sky = "DBD3C1", clock = 14.35,
 	orderGoal = 13, firstOrderGoal = 9, expeditionGoal = 11, tokenReward = 2,
 	training = true, rankBoard = true,
 	industry = {
@@ -102,7 +103,7 @@ end
 local function sign(base, headline, detail, accent)
 	local gui = new("BillboardGui", "Sign", base, {
 		Size = UDim2.fromOffset(198, 60), StudsOffsetWorldSpace = Vector3.new(0, 5.8, 0),
-		MaxDistance = 33, LightInfluence = 0, AlwaysOnTop = true,
+		MaxDistance = 33, LightInfluence = 0, AlwaysOnTop = false,
 	})
 	local box = new("Frame", "SignPanel", gui, {
 		Size = UDim2.fromScale(1, 1), BackgroundColor3 = color("18243A"),
@@ -134,104 +135,99 @@ local function addPrompt(base, action, actionText, objectText, tier)
 end
 
 local function booth(world, name, x, accent)
-	part(world, name .. "Crate", Vector3.new(x, 0.55, 7), Vector3.new(6.5, 1.1, 4.5), "394A69")
-	part(world, name .. "Trim", Vector3.new(x, 1.25, 7), Vector3.new(6.5, 0.35, 4.5), accent)
-	local terminal = part(world, name, Vector3.new(x, 1.9, 7.7), Vector3.new(4.9, 1.1, 1.4), "273751")
-	part(world, name .. "Light", Vector3.new(x, 2.05, 8.44), Vector3.new(3.8, 0.27, 0.09), accent, {
-		Material = Enum.Material.Neon, CanCollide = false,
+	part(world,name.."Counter",Vector3.new(x,1,7),Vector3.new(6.2,2,3.4),"685341",{Material=Enum.Material.WoodPlanks})
+	part(world,name.."OakTop",Vector3.new(x,2.1,7),Vector3.new(6.55,.27,3.7),"947454",{Material=Enum.Material.Wood})
+	for _, offset in {-2.65,2.65} do
+		part(world,name.."Upright",Vector3.new(x+offset,2.4,5.2),Vector3.new(.34,4.8,.34),"6B513D",{Material=Enum.Material.Wood})
+	end
+	part(world,name.."Awning",CFrame.new(x,4.9,6.2)*CFrame.Angles(math.rad(8),0,0),Vector3.new(6.9,.27,4.5),accent,{Material=Enum.Material.Fabric})
+	local terminal=part(world,name,Vector3.new(x,1.5,8.75),Vector3.new(3.3,2,1.1),"715943",{
+		CanCollide=false,CanQuery=false,Transparency=1,
 	})
 	return terminal
 end
 
-local function mineArt(world, x, z, item)
-	part(world, "Stone", Vector3.new(x, 0.65, z), Vector3.new(8.4, 1.35, 5.8), "32415C", {
-		Material = Enum.Material.Slate,
-	})
-	for index = -2, 2 do
-		local crystalHeight = 3.6 - math.abs(index) * 0.53
-		local offset = Vector3.new(x + index * 1.22, 0.95 + crystalHeight / 2, z + 0.31 * math.abs(index))
-		local tilt = CFrame.new(offset) * CFrame.Angles(0, math.rad(index * 26), math.rad(index * -12))
-		part(world, "Crystal", tilt, Vector3.new(1.32, crystalHeight, 1.32), item.color, {
-			Material = index == 0 and Enum.Material.Neon or Enum.Material.Glass,
-			Transparency = index == 0 and 0 or 0.12,
-		})
-	end
-	return part(world, "OreInteraction", Vector3.new(x, 1.5, z + 2.15), Vector3.new(3, 2, 1), item.color, {
-		Transparency = 1, CanCollide = false,
-	})
-end
-
 local function buildWorld(model, config)
 	local workspace = model:GetService("Workspace")
-	workspace.FallenPartsDestroyHeight = -100
+	workspace.FallenPartsDestroyHeight = -620
 	workspace:SetAttribute("SupporterPassId", 0)
 	local lighting = model:GetService("Lighting")
 	lighting.ClockTime = config.clock
-	lighting.Brightness = 2.5
-	lighting.Ambient = color("ADB7CC")
-	lighting.OutdoorAmbient = color("8994A9")
-	new("Atmosphere", "Air", lighting, {
-		Density = 0.23, Offset = 0.12, Color = color(config.sky), Haze = 0.5, Glare = 0.06,
+	lighting.Brightness = 2
+	lighting.Ambient = color("6B6260")
+	lighting.OutdoorAmbient = color("A59680")
+	lighting.GlobalShadows = true
+	new("Atmosphere", "Dust", lighting, {
+		Density = 0.19, Offset = 0.06, Color = color(config.sky), Haze = 0.61, Glare = 0.08,
 	})
 
 	local world = new("Folder", "GrindWorld", workspace)
-	part(world, "Foundation", Vector3.new(0, -2.25, -6), Vector3.new(70, 4.5, 66), config.floor)
-	part(world, "FoundationTrim", Vector3.new(0, -4.83, -6), Vector3.new(70.1, 0.65, 66.1), config.rim)
-	part(world, "CentralPath", Vector3.new(0, 0.025, -0.3), Vector3.new(4.25, 0.05, 27), config.pad)
+	part(world,"CampBedrock",Vector3.new(0,-5,0),Vector3.new(76,10,66),"675847",{Material=Enum.Material.Rock})
+	part(world,"CampGround",Vector3.new(0,-.29,0),Vector3.new(76,.55,66),"76644F",{Material=Enum.Material.Ground})
+	local outside = new("Folder","SurroundingQuarry",world)
+	for _, x in {-58,58} do
+		part(outside,"SlopingShoulder",CFrame.new(x,-3.7,-27)*CFrame.Angles(0,0,math.rad(x<0 and -7 or 7)),
+			Vector3.new(44,7,136),"6A5E4F",{Material=Enum.Material.Ground})
+	end
+	part(outside,"SouthBank",Vector3.new(0,-2.15,45),Vector3.new(121,5,29),"70604E",{Material=Enum.Material.Ground})
+	part(outside,"NorthBank",Vector3.new(0,-2.4,-102),Vector3.new(120,5,27),"61564A",{Material=Enum.Material.Rock})
+	for i=1,9 do
+		local x=(i-5)*11.7
+		part(outside,"WeatheredCrest",CFrame.new(x,2+i%4,-94-i%3*3)*CFrame.Angles(0,i*.36,.19),
+			Vector3.new(14,7+i%5,13),"60584E",{Material=Enum.Material.Slate})
+	end
+	part(world,"Trail",Vector3.new(0,.03,-4.2),Vector3.new(9,.07,55),"A18669",{Material=Enum.Material.Ground,CanCollide=false,CanQuery=false})
 	local spawn = new("SpawnLocation", "StartSpawn", workspace, {
 		Anchored = true, Neutral = true, Duration = 0, Material = Enum.Material.SmoothPlastic,
-		Size = Vector3.new(8, 0.4, 7), CFrame = CFrame.new(0, 0.22, 16), Color = color(config.accent),
+		Size = Vector3.new(7,.2,6), CFrame = CFrame.new(0,.12,17), Transparency = 1,
 	})
 	spawn.AllowTeamChangeOnTouch = false
-	part(world, "HomeTrim", Vector3.new(0, 0.09, 11.25), Vector3.new(8, 0.12, 0.36), config.accent, {
-		CanCollide = false, Material = Enum.Material.Neon,
+	for index = 1, 14 do
+		part(world,"TimberSleeper",Vector3.new(0,.09,-index*2.1+2),Vector3.new(4.2,.13,.46),"73543B",{
+			Material=Enum.Material.Wood,CanCollide=false,CanQuery=false,
+		})
+	end
+	for _, x in {-1.15,1.15} do
+		part(world,"MineRail",Vector3.new(x,.19,-14),Vector3.new(.12,.13,34),"8A867B",{
+			Material=Enum.Material.Metal,CanCollide=false,CanQuery=false,
+		})
+	end
+
+	for side = -1, 1, 2 do
+		for index = 1, 8 do
+			local height = 4+(index*7)%14
+			local cliff = part(world,"CutCliff",CFrame.new(side*(35+(index%2)*1.7),height/2-1,28-index*7.2)
+				*CFrame.Angles(math.rad(index%3*4),math.rad(side*(index*11)%45),math.rad(side*7)),
+				Vector3.new(5.7+(index%4),height,8.7),index%2==0 and "6E6052" or "7A6A58",{Material=Enum.Material.Rock})
+			cliff.CastShadow = true
+		end
+	end
+	for _, position in {{-20,16},{8,9},{25,17},{-16,-21},{31,-11},{-29,1}} do
+		part(world,"MineCrate",CFrame.new(position[1],.95,position[2])*CFrame.Angles(0,.22,0),Vector3.new(1.8,1.9,2.1),"806142",{Material=Enum.Material.WoodPlanks})
+	end
+
+	local seller = booth(world,"Market",-10,"63705D")
+	sign(seller,"광물 매입","가방 속 자원 판매","E6D4A8")
+	addPrompt(seller,"Sell","전부 판매","광물 매입")
+
+	local upgrades = booth(world,"Upgrades",10,"9A744D")
+	sign(upgrades,"장비점","곡괭이 · 가방 강화","F5D59F")
+	addPrompt(upgrades,"Upgrade","곡괭이 강화",config.gear)
+
+	local earnedAura = booth(world,"TokenShop",-24,"7C624E")
+	sign(earnedAura,"작업 토큰 상점","골드 오라 · 160토큰","F5D59F")
+	addPrompt(earnedAura,"EarnAura","토큰으로 구매","골드 오라")
+	local pass=part(world,"Supporter",Vector3.new(27,1.2,15),Vector3.new(3.2,2.4,2.8),"C19B65",{
+		CanCollide=false,CanQuery=false,Transparency=1,Material=Enum.Material.Wood,
 	})
+	sign(pass,"골드 오라","로벅스 게임 패스","F5D59F").Enabled=false
+	addPrompt(pass,"Supporter","로벅스로 구매","골드 오라").Enabled=false
 
-	for _, x in {-34.65, 34.65} do
-		part(world, "Edge", Vector3.new(x, 0.43, -6), Vector3.new(0.65, 0.86, 65), config.rim)
-	end
-	for _, z in {-38.65, 26.65} do
-		part(world, "Edge", Vector3.new(0, 0.43, z), Vector3.new(69, 0.86, 0.65), config.rim)
-	end
-
-	local seller = booth(world, "Market", -13, "A0EBC1")
-	sign(seller, "판매대", "가방 속 물건을 코인으로", "A0EBC1")
-	addPrompt(seller, "Sell", "전부 판매", "판매대")
-
-	local upgrades = booth(world, "Upgrades", 13, "FFD581")
-	sign(upgrades, "업그레이드", config.gear .. " · 가방 확장", "FFD581")
-	addPrompt(upgrades, "Upgrade", "업그레이드", config.gear)
-
-	local earnedAura = booth(world, "TokenShop", -25, "FFD581")
-	sign(earnedAura, "작업 토큰 상점", "골드 오라 · 작업 토큰 160개", "FFD581")
-	addPrompt(earnedAura, "EarnAura", "토큰으로 구매", "골드 오라")
-
-	local pass = part(world, "Supporter", Vector3.new(25, 1.2, 7), Vector3.new(5, 2.4, 4), "FFD581", {
-		CanCollide = false, Transparency = 1, Material = Enum.Material.Neon,
-	})
-	sign(pass, "골드 오라", "로벅스 게임 패스", "FFD581").Enabled = false
-	addPrompt(pass, "Supporter", "로벅스로 구매", "골드 오라").Enabled = false
-
-	local item = config.items[1]
-	part(world, "StationPad", Vector3.new(-19, 0.055, -17), Vector3.new(13.5, 0.1, 11.5), config.pad, {CanCollide = false})
-	local vein = mineArt(world, -19, -17, item)
-	vein.Name = "Station1"
-	sign(vein, item.name, "곡괭이 Lv.1 · 직접 채굴", item.color)
-	addPrompt(vein, "Gather", "채굴", item.name, 1)
-
-	local buildIndustry = require("./src/IndustryWorld")
-	buildIndustry({
-		new = new, part = part, sign = sign, prompt = addPrompt, mineArt = mineArt,
-		Vector3 = Vector3, CFrame = CFrame, Enum = Enum,
-	}, world, config)
-
-	for index = 1, 10 do
-		local x = (index - 5.5) * 7
-		local height = 3.5 + (index % 3) * 1.35
-		part(world, "CaveRock", CFrame.new(x, height / 2, -36) * CFrame.Angles(0, index * 0.5, 0.08),
-			Vector3.new(7.5, height, 6.5), "29384E", {Material = Enum.Material.Slate})
-	end
-
+	local ctx={
+		new=new,part=part,sign=sign,prompt=addPrompt,Vector3=Vector3,CFrame=CFrame,Enum=Enum,color=color,dig=dig,
+	}
+	require("./src/IndustryWorld")(ctx,world,config)
+	require("./src/ShaftWorld")(ctx,world)
 end
 
 local function buildHud(model, config)
@@ -243,15 +239,20 @@ local function buildHud(model, config)
 	local trainingHeight = config.training and 58 or 0
 	local height = 174 + playtimeHeight + trainingHeight
 	local panel = new("Frame", "Panel", hud, {
-		Position = UDim2.fromOffset(12, 12), Size = UDim2.new(1, -24, 0, height),
+		Position = UDim2.fromOffset(12, 12), Size = UDim2.new(1, -24, 0, 112),
 		BackgroundColor3 = color(config.ink), BackgroundTransparency = 0.08, BorderSizePixel = 0,
 	})
 	corner(panel, 15)
-	new("UISizeConstraint", "MaxWidth", panel, {MaxSize = roblox.Vector2.new(454, height)})
+	new("UISizeConstraint", "MaxWidth", panel, {MaxSize = roblox.Vector2.new(405, height)})
 	new("UIStroke", "Outline", panel, {Color = color(config.accent), Transparency = 0.66, Thickness = 1})
 	label(panel, "Title", config.title, config.accent, {
 		Position = UDim2.fromOffset(13, 7), Size = UDim2.new(1, -26, 0, 23), TextSize = 20,
 	})
+	local details = new("TextButton", "DetailsToggle", panel, {
+		Position=UDim2.new(1,-75,0,8),Size=UDim2.fromOffset(65,24),Text="광산 기록",
+		TextColor3=color("F5D398"),TextSize=11,BackgroundColor3=color("4B4034"),BorderSizePixel=0,
+	})
+	corner(details,6)
 	label(panel, "Stats", "", "FFFFFF", {
 		Position = UDim2.fromOffset(13, 34), Size = UDim2.new(1, -26, 0, 20), TextSize = 15,
 	})
@@ -280,8 +281,10 @@ local function buildHud(model, config)
 			})
 		end
 	end
+	panel:SetAttribute("ExpandedHeight",height)
+	panel:SetAttribute("ExpandedStatusY",119 + playtimeHeight + trainingHeight)
 	label(panel, "Status", config.instruction, "ECF2FA", {
-		Position = UDim2.fromOffset(13, 119 + playtimeHeight + trainingHeight), Size = UDim2.new(1, -26, 0, 46),
+		Position = UDim2.fromOffset(13, 65), Size = UDim2.new(1, -26, 0, 46),
 		TextSize = 14, TextWrapped = true, TextTruncate = Enum.TextTruncate.None,
 	})
 	if config.rankBoard then
@@ -314,6 +317,7 @@ local model = roblox.Instance.new("DataModel")
 local replicated = model:GetService("ReplicatedStorage")
 if config.industry then
 	new("RemoteEvent", "GemMineWorkshop", replicated)
+	new("RemoteEvent", "GemMineDig", replicated)
 	new("StringValue", "GemMineBlueprints", replicated, {Value = serde.encode("json", config.industry)})
 end
 if config.rankBoard then
@@ -326,10 +330,15 @@ new("ModuleScript", "Config", folder, {
 })
 new("ModuleScript", "Money", folder, {Source = fs.readFile(source .. "Money.luau")})
 new("ModuleScript", "MineWorks", folder, {Source = fs.readFile(source .. "MineWorks.luau")})
+new("ModuleScript", "DigLayout", folder, {Source = fs.readFile(source .. "DigLayout.luau")})
+new("ModuleScript", "DigTerrain", folder, {Source = fs.readFile(source .. "DigTerrain.luau")})
 new("ModuleScript", "Rules", folder, {Source = fs.readFile(source .. "Rules.luau")})
 new("Script", "Server", folder, {Source = fs.readFile(source .. "Server.luau")})
 buildWorld(model, config)
 buildHud(model, config)
+new("LocalScript", "DigHud", model:GetService("StarterGui").ProgressHud, {
+	Source = fs.readFile(source .. "DigHud.luau"),
+})
 if config.industry then
 	new("LocalScript", "MineIndustry", model:GetService("StarterGui").ProgressHud, {
 		Source = fs.readFile(source .. "IndustryHud.luau"),

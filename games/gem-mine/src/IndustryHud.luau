@@ -172,7 +172,6 @@ local function refresh()
 	local updated = HttpService:JSONDecode(raw)
 	local floorIndex = player:GetAttribute("MineFloor") or 1
 	local localFloor = updated.floors[floorIndex]
-	local key = player:GetAttribute("SurveyKey") or 0
 	floorStatus.Text = floorIndex .. "층 · " .. config.floors[floorIndex].name
 	local drill = config.blueprints["Drill" .. floorIndex]
 	local drillCost = tostring(drill.coins) .. "코인"
@@ -194,13 +193,6 @@ local function refresh()
 		for _, part in ipairs(floor.machine:GetChildren()) do
 			part.Transparency = data.drill and 0 or 1
 		end
-		for index = 1, 2 do
-			local vein = floor.floor["Survey"..index]
-			local visible = key == tier * 10 + index
-			vein.Transparency = visible and 0 or 1
-			vein.Sign.Enabled = visible
-			vein.Interact.Enabled = visible
-		end
 		if state and floorIndex == 1 and updated.owned.Cart then
 			local before = state.floors[tier]
 			if data.movedRegular > before.movedRegular then cargo(tier,false,data.route == "Forge") end
@@ -218,7 +210,7 @@ end
 remote.OnClientEvent:Connect(function(action)
 	view.Visible = action ~= "Close"
 end)
-for _, attr in {"MineWorks","MineFloor","SurveyKey"} do
+for _, attr in {"MineWorks","MineFloor"} do
 	player:GetAttributeChangedSignal(attr):Connect(refresh)
 end
 refresh()
@@ -239,16 +231,16 @@ RunService.RenderStepped:Connect(function()
 			ore.part:Destroy()
 			table.remove(activeCargo,index)
 		else
-			local start = Vector3.new(4, .85, -5)
-			local split = Vector3.new(11, .85, -5)
-			local sink = Vector3.new(15, .85, ore.rare and -2 or ore.forge and -8 or -5)
+			local start = Vector3.new(4, .47, -4)
+			local split = Vector3.new(11, .47, -4)
+			local sink = Vector3.new(15, .47, ore.rare and -.3 or ore.forge and -7.5 or -4)
 			ore.part.Position = progress < .55 and start:Lerp(split, progress/.55) or split:Lerp(sink,(progress-.55)/.45)
 			if ore.rare and progress > .48 and progress < .72 then
-				industry.Divider.CFrame = CFrame.new(11,.85,-5) * CFrame.Angles(0, .95, 0)
+				industry.Divider.CFrame = CFrame.new(11,.5,-4) * CFrame.Angles(0, .95, 0)
 			end
 		end
 	end
 	if #activeCargo == 0 and state.owned.Sorter then
-		industry.Divider.CFrame = CFrame.new(11,.85,-5)
+		industry.Divider.CFrame = CFrame.new(11,.5,-4)
 	end
 end)

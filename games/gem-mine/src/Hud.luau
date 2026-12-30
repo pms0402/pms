@@ -16,6 +16,23 @@ if rankToggle then
 	drawRank()
 end
 
+local details = panel.DetailsToggle
+local expanded = false
+local function arrange()
+	for _, name in {"Upgrade","Order","Expedition","Playtime","PlaytimeReward","Strength","Hauling","Appraisal"} do
+		local item = panel:FindFirstChild(name)
+		if item then item.Visible = expanded end
+	end
+	panel.Status.Position = UDim2.fromOffset(13, expanded and panel:GetAttribute("ExpandedStatusY") or 65)
+	panel.Size = UDim2.new(1,-24,0,expanded and panel:GetAttribute("ExpandedHeight") or 112)
+	details.Text = expanded and "기록 접기" or "광산 기록"
+end
+details.Activated:Connect(function()
+	expanded = not expanded
+	arrange()
+end)
+arrange()
+
 local function draw()
 	local coins = player:GetAttribute("CoinsText") or "0"
 	local bag = player:GetAttribute("Bag") or 0

@@ -21,6 +21,7 @@ local config = load(scripts.Config, {
 local gui = model:GetService("StarterGui").ProgressHud
 assert(luau.compile(gui.MineIndustry.Source))
 assert(luau.compile(gui.Hud.Source))
+assert(luau.compile(gui.DigHud.Source))
 assert(model:GetService("ReplicatedStorage").GemMineWorkshop:IsA("RemoteEvent"))
 local world = model:GetService("Workspace").GrindWorld
 local industry = world.MineIndustry
@@ -28,11 +29,8 @@ for tier = 1, 3 do
 	local floor = industry["Floor" .. tier]
 	assert(floor.Arrival.CFrame.Position.Y < 1)
 	assert(floor.Socket.Interact:GetAttribute("Tier") == tier)
-	assert(floor.Survey1.Interact:GetAttribute("Action") == "Survey")
-	assert(floor.Survey2.Interact:GetAttribute("Action") == "Survey")
 end
-assert(industry.Floor3.Arrival.CFrame.Position.Y < industry.Floor2.Arrival.CFrame.Position.Y)
-assert(industry.Floor3.DepthVein.Station4.Interact:GetAttribute("Tier") == 4)
+assert(math.abs(industry.Floor3.Arrival.CFrame.Position.Y - industry.Floor2.Arrival.CFrame.Position.Y + 180) < .1)
 assert(industry.Workshop.Interact:GetAttribute("Action") == "Workshop")
 
 local profile = rules.newProfile()

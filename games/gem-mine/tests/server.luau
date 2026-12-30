@@ -23,6 +23,17 @@ local money = load(scripts.Money)
 local works = load(scripts.MineWorks, {script = {Parent = {Money = money}}, require = passThrough})
 local rules = load(scripts.Rules, {script = {Parent = {Money = money, MineWorks = works}}, require = passThrough})
 local config = load(scripts.Config, {game = {GetService = function() return json end}})
+local dig = load(scripts.DigLayout)
+local terrainModule = load(scripts.DigTerrain, {
+	script={Parent={DigLayout=dig}},require=passThrough,
+	Enum=roblox.Enum,Vector3=roblox.Vector3,CFrame=roblox.CFrame,Color3=roblox.Color3,Instance=roblox.Instance,
+})
+local mineRemote = {OnServerEvent=signal()}
+local breaks = 0
+mineRemote.FireAllClients = function(_, command)
+	assert(command=="Break")
+	breaks += 1
+end
 local replicated = {}
 local remote = {
 	OnServerEvent = signal(),
@@ -46,7 +57,11 @@ local services = {
 	Players = players, MarketplaceService = {PromptGamePassPurchaseFinished = signal()}, HttpService = json,
 	DataStoreService = {GetDataStore = function() return store end, GetOrderedDataStore = function() return {} end},
 	RunService = {IsStudio = function() return false end},
-	ReplicatedStorage = {WaitForChild = function(_, name) return name == "GemMineWorkshop" and remote or {} end},
+	ReplicatedStorage = {WaitForChild = function(_, name)
+		if name=="GemMineWorkshop" then return remote end
+		if name=="GemMineDig" then return mineRemote end
+		return {}
+	end},
 }
 local cube = model:GetService("Workspace").GrindWorld.MineIndustry
 local function wrap(part)
@@ -68,27 +83,55 @@ end
 local workshop = wrap(cube.Workshop)
 local socket = wrap(cube.Floor1.Socket)
 local lift = wrap(cube.Floor1.Lift)
-local survey = wrap(cube.Floor1.Survey1)
+local blocks = model:GetService("Workspace").GrindWorld.Excavation.Blocks
+local excavation = {WaitForChild = function() return blocks end}
 local now = 2000
 local industrial = {
 	Workshop = workshop.Parent,
 	FindFirstChild = function(_, name) return {Arrival = {Position = cube[name].Arrival.CFrame.Position}} end,
 }
 local world = {
-	WaitForChild = function(_, name) assert(name == "MineIndustry") return industrial end,
-	GetDescendants = function() return {workshop,socket,lift,survey} end,
+	WaitForChild = function(_, name)
+		if name=="MineIndustry" then return industrial end
+		assert(name=="Excavation")
+		return excavation
+	end,
+	GetDescendants = function() return {workshop,socket,lift} end,
 }
+local selected
 local workspace = {
-	WaitForChild = function() return world end, GetAttribute = function() return 0 end,
+	WaitForChild = function(_, name)
+		if name=="StartSpawn" then return {CFrame=roblox.CFrame.new(0,0,17)} end
+		return world
+	end,
+	GetAttribute = function() return 0 end,
 	GetServerTimeNow = function() return now end,
+	Raycast = function() return selected and {Instance=selected} end,
 }
+local workers = {}
+local scheduler = {
+	spawn=function(callback,...)
+		local thread=coroutine.create(callback)
+		local ok, errorMessage=coroutine.resume(thread,...)
+		assert(ok,errorMessage)
+		if coroutine.status(thread)~="dead" then table.insert(workers,thread) end
+	end,
+	wait=function() coroutine.yield() end,
+}
+local function tick()
+	for _, worker in workers do
+		local ok, errorMessage=coroutine.resume(worker)
+		assert(ok,errorMessage)
+	end
+end
 load(scripts.Server, {
-	script = {Parent = {MineWorks = works, Money = money, Rules = rules, Config = config}},
+	script = {Parent = {MineWorks = works, Money = money, Rules = rules, Config = config, DigLayout=dig, DigTerrain=terrainModule}},
 	require = passThrough, workspace = workspace, os = {time = function() return math.floor(now) end, clock = os.clock},
 	game = {GetService = function(_, name) return services[name] end, BindToClose = function() end},
-	task = {spawn = function() end, wait = function() end},
+	task = scheduler,
 	Random = {new = function() return {NextNumber = function() return .9 end, NextInteger = function() return 1 end} end},
 	CFrame = roblox.CFrame, Vector3 = roblox.Vector3,
+	RaycastParams = {new = function() return {} end}, Enum = roblox.Enum,
 })
 local function player(id)
 	local attrs = {}
@@ -128,18 +171,41 @@ buy("Lantern")
 assert(json:JSONDecode(attrs.MineWorks).owned.Scanner)
 now += .4
 remote.OnServerEvent:Fire(miner,"Scan")
-assert(attrs.SurveyKey == 11)
-at(survey,function() survey.Triggered:Fire(miner) end)
-assert(attrs.Bag == 1 and attrs.SurveyKey == 0 and attrs.Status:find("희귀"))
+assert(type(attrs.SurveyKey)=="string" and attrs.SurveyKey~="")
+for _, part in blocks:GetChildren() do
+	if part:GetAttribute("DigKey")==attrs.SurveyKey then selected=part break end
+end
+assert(selected)
+local candidate=selected
+root.Position=candidate.Position+roblox.Vector3.new(0,5,0)
+now+=.4
+mineRemote.OnServerEvent:Fire(miner,"Hit",candidate)
+assert(attrs.Bag==0 and candidate:GetAttribute("Health")<candidate:GetAttribute("MaxHealth"))
+now+=.4
+mineRemote.OnServerEvent:Fire(miner,"Hit",candidate)
+assert(attrs.Bag==1 and attrs.SurveyKey=="" and attrs.Status:find("희귀") and breaks==1)
+now+=.4
+mineRemote.OnServerEvent:Fire(miner,"Hit",candidate)
+assert(attrs.Bag==1 and breaks==1)
+
 at(lift,function() lift.Triggered:Fire(miner) end)
-assert(attrs.MineFloor == 2 and root.Position.Y < 0)
+assert(attrs.MineFloor==1 and attrs.Status:find("50m"))
+root.Position=roblox.Vector3.new(0,-178,dig.centerZ)
+now+=1
+tick()
+assert(attrs.MineFloor==2 and attrs.DigMeters==50)
+now+=.4
+mineRemote.OnServerEvent:Fire(miner,"Recall")
+assert(root.Position.Z==17 and attrs.DigMeters==0)
+at(lift,function() lift.Triggered:Fire(miner) end)
+assert(attrs.MineFloor == 2 and root.Position.Y < -170)
 assert(replicated[miner] == "Close")
 at(socket,function() remote.OnServerEvent:Fire(miner,"Bin") end)
 assert(not json:JSONDecode(attrs.MineWorks).owned.Bin)
 players.PlayerRemoving:Fire(miner)
-assert(records.player_1.works.owned.Scanner and records.player_1.lock == nil)
+assert(records.player_1.works.owned.Scanner and records.player_1.lock == nil and records.player_1.deepestFloor==2)
 local idle, _, idleAttrs = player(2)
 assert(idleAttrs.Status:find("오프라인 생산"))
 assert(json:JSONDecode(idleAttrs.MineWorks).floors[1].chest == 24)
 players.PlayerRemoving:Fire(idle)
-print("Verified server prompt and remote routing, scanner reveals, elevator movement, and offline load/save.")
+print("Verified real dig remote and health, ore on final hit only, scanner, 50m depth gate, elevator, recall and save.")
