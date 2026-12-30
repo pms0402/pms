@@ -1,0 +1,687 @@
+local Players = game:GetService("Players")
+local DataStoreService = game:GetService("DataStoreService")
+local MarketplaceService = game:GetService("MarketplaceService")
+local RunService = game:GetService("RunService")
+local HttpService = game:GetService("HttpService")
+
+local Rules = require(script.Parent.Rules)
+local Money = require(script.Parent.Money)
+local Works = script.Parent.MineWorks and require(script.Parent.MineWorks)
+local Config = require(script.Parent.Config)
+local world = workspace:WaitForChild("GrindWorld")
+local entries = {}
+local random = Random.new()
+local passId = workspace:GetAttribute("SupporterPassId") or 0
+local saveStore
+if not RunService:IsStudio() then
+	saveStore = DataStoreService:GetDataStore("Grind_" .. Config.id .. "_v1")
+end
+local rankBoard, rankStore
+if Config.rankBoard then
+	rankBoard = game:GetService("ReplicatedStorage"):WaitForChild("GemMineRank")
+	if saveStore then
+		rankStore = DataStoreService:GetOrderedDataStore("GemMine_Expedition_Rank_v1")
+	end
+end
+local workshopRemote, industry
+if Config.industry then
+	workshopRemote = game:GetService("ReplicatedStorage"):WaitForChild("GemMineWorkshop")
+	industry = world:WaitForChild("MineIndustry")
+end
+local rankNames = {}
+
+local function updateRankBoard()
+	local rows = {}
+	if rankStore then
+		local ok, page = pcall(function()
+			return rankStore:GetSortedAsync(false, 10):GetCurrentPage()
+		end)
+		if ok then
+			table.insert(rows, "전체 서버 · 완료한 탐험 단계")
+			for index, record in page do
+				local userId = tonumber(record.key)
+				if userId and not rankNames[userId] then
+					local named, result = pcall(function()
+						return Players:GetNameFromUserIdAsync(userId)
+					end)
+					if named then
+						rankNames[userId] = result
+					end
+				end
+				local name = userId and rankNames[userId] or "광부"
+				table.insert(rows, ("%d.  %s  ·  %d단계"):format(index, name, record.value))
+			end
+			if #rows == 1 then
+				table.insert(rows, "등록된 기록이 없어요.")
+			end
+			rankBoard.Value = table.concat(rows, "\n")
+			return
+		end
+	end
+
+	local localPlayers = {}
+	for player, entry in entries do
+		if entry.profile and not entry.closing then
+			table.insert(localPlayers, {name = player.Name, stage = entry.profile.expedition - 1, userId = player.UserId})
+		end
+	end
+	table.sort(localPlayers, function(a, b)
+		if a.stage ~= b.stage then
+			return a.stage > b.stage
+		end
+		return a.userId < b.userId
+	end)
+	table.insert(rows, "현재 서버 · 완료한 탐험 단계")
+	for index = 1, math.min(10, #localPlayers) do
+		local row = localPlayers[index]
+		table.insert(rows, ("%d.  %s  ·  %d단계"):format(index, row.name, row.stage))
+	end
+	if #rows == 1 then
+		table.insert(rows, "기록이 없어요.")
+	end
+	rankBoard.Value = table.concat(rows, "\n")
+end
+
+local function publishRank(player, entry, score)
+	if not rankStore or score <= (entry.rankSynced or 0) then
+		return
+	end
+	local ok = pcall(function()
+		rankStore:UpdateAsync(tostring(player.UserId), function(old)
+			return math.max(old or 0, score)
+		end)
+	end)
+	if ok then
+		entry.rankSynced = score
+	end
+end
+
+local function message(player, text)
+	player:SetAttribute("Status", text)
+end
+
+local function syncIndustry(player, profile)
+	if not Config.industry then
+		return
+	end
+	local state = Works.snapshot(profile, Config)
+	state.coins = Money.format(profile.coins)
+	state.level = profile.level
+	player:SetAttribute("MineWorks", HttpService:JSONEncode(state))
+end
+
+local function updateHud(player, profile)
+	player:SetAttribute("CoinsText", Money.format(profile.coins))
+	player:SetAttribute("Bag", profile.bag)
+	player:SetAttribute("Capacity", Rules.capacity(profile))
+	player:SetAttribute("Level", profile.level)
+	player:SetAttribute("Tuning", profile.tuning)
+	player:SetAttribute("Tokens", profile.tokens)
+	player:SetAttribute("AuraCost", Rules.AURA_PRICE)
+	if Config.training then
+		local training = Rules.training(profile)
+		player:SetAttribute("StrengthLine", ("근력 Lv.%d · 타격 %d · 채굴 %d/%d"):format(
+			training.strength, Rules.miningPower(profile), profile.strengthXp, 24 * training.strength ^ 2
+		))
+		player:SetAttribute("HaulingLine", ("운반 Lv.%d · 가방 +%d칸 · 판매 %d/%d"):format(
+			training.hauling, (training.hauling - 1) * 2, profile.haulingXp, 32 * training.hauling ^ 2
+		))
+		player:SetAttribute("AppraisalLine", ("감정 Lv.%d · 비취 개당 +%d코인 · 희귀 %d/%d"):format(
+			training.appraisal, Rules.appraisedValue(profile, 9) - 9, profile.appraisalXp, 6 * training.appraisal ^ 2
+		))
+	end
+
+	local price = Rules.upgradePrice(profile.level, Config)
+	local costText
+	if price then
+		costText = ("업그레이드 %d 코인"):format(price)
+	elseif profile.tuning < profile.expedition - 1 then
+		costText = ("튜닝 %s 코인"):format(Money.format(Rules.tuningPrice(profile.tuning)))
+	else
+		costText = "탐험 완료 시 튜닝"
+	end
+	player:SetAttribute("UpgradeLine", costText)
+
+	local order = Rules.order(Config, profile)
+	player:SetAttribute("OrderLine", ("의뢰  %s  %d/%d  ·  %d 토큰"):format(order.itemName, profile.orderCount, order.goal, order.reward))
+	local expeditionText = "장비 Lv.5에서 무한 탐험 해금"
+	if profile.level >= Rules.EXPEDITION_LEVEL then
+		local expedition = Rules.expedition(Config, profile)
+		expeditionText = ("탐험 %d  %s · %s  %d/%d"):format(profile.expedition, expedition.name, expedition.modifier.name, profile.expeditionCount, expedition.goal)
+	end
+	player:SetAttribute("ExpeditionLine", expeditionText)
+	syncIndustry(player, profile)
+end
+
+local function clockText(seconds)
+	local minutes = math.floor(seconds / 60)
+	if minutes >= 60 then
+		return ("%d:%02d:%02d"):format(math.floor(minutes / 60), minutes % 60, seconds % 60)
+	end
+	return ("%02d:%02d"):format(minutes, seconds % 60)
+end
+
+local function updatePlaytime(player, entry, now, render)
+	if not Config.playtime or not entry.profile then
+		return
+	end
+	local profile = entry.profile
+	local elapsed = math.max(0, math.floor(now - entry.joinedAt))
+	local milestone = Config.playtime[entry.nextPlaytime]
+	local awarded = "0"
+	local lastMilestone
+	while milestone and elapsed >= milestone.minutes * 60 do
+		local grant = Rules.playtimeReward(Config, profile, milestone)
+		local newBalance = Money.add(profile.coins, grant)
+		awarded = Money.add(awarded, Money.subtract(newBalance, profile.coins))
+		profile.coins = newBalance
+		entry.nextPlaytime += 1
+		lastMilestone = milestone
+		milestone = Config.playtime[entry.nextPlaytime]
+	end
+
+	if not render then
+		return
+	end
+	if lastMilestone then
+		player:SetAttribute("CoinsText", Money.format(profile.coins))
+		player:SetAttribute("PlaytimeReward", ("접속 보상 지급  ·  +%s 코인"):format(Money.format(awarded)))
+	end
+	if milestone then
+		local nextReward = Rules.playtimeReward(Config, profile, milestone)
+		player:SetAttribute("PlaytimeLine", ("접속 %s / %s  ·  +%s 코인"):format(
+			clockText(elapsed), clockText(milestone.minutes * 60), Money.format(nextReward)
+		))
+	else
+		player:SetAttribute("PlaytimeLine", ("접속 %s  ·  이번 접속 보상 완료"):format(clockText(elapsed)))
+	end
+end
+
+local function addAura(character)
+	local oldAura = character:FindFirstChild("SupporterAura")
+	if oldAura then
+		return
+	end
+	local aura = Instance.new("Highlight")
+	aura.Name = "SupporterAura"
+	aura.FillColor = Color3.fromRGB(255, 190, 67)
+	aura.FillTransparency = 0.84
+	aura.OutlineColor = Color3.fromRGB(255, 231, 158)
+	aura.OutlineTransparency = 0
+	aura.DepthMode = Enum.HighlightDepthMode.Occluded
+	aura.Parent = character
+end
+
+local function setSupporter(player)
+	player:SetAttribute("OwnsSupporter", true)
+	if player.Character then
+		addAura(player.Character)
+	end
+end
+
+local function refreshPassOwnership(player, entry)
+	if passId <= 0 or entry.passChecking or entry.passChecked then
+		return
+	end
+	entry.passChecking = true
+	local ok, owned = pcall(function()
+		return MarketplaceService:UserOwnsGamePassAsync(player.UserId, passId)
+	end)
+	entry.passChecking = false
+	if entries[player] == entry and not entry.closing and ok then
+		entry.passChecked = true
+		if owned then
+			setSupporter(player)
+		end
+	end
+end
+
+local function addPlayer(player)
+	if entries[player] then
+		return
+	end
+	local entry = {
+		joinedAt = Config.playtime and workspace:GetServerTimeNow(),
+		nextPlaytime = 1,
+		loading = saveStore ~= nil,
+		token = HttpService:GenerateGUID(false),
+		key = "player_" .. player.UserId,
+		lastAction = 0,
+		progress = {damage = {}},
+	}
+	entries[player] = entry
+	message(player, "불러오는 중…")
+	if saveStore then
+		for attempt = 1, 4 do
+			if player.Parent ~= Players or entry.closing then
+				break
+			end
+			local ok, record = pcall(function()
+				return saveStore:UpdateAsync(entry.key, function(old)
+					local active = type(old) == "table" and old or {}
+					local lock = active.lock
+					local leaseExpired = type(lock) ~= "table" or type(lock.untilTime) ~= "number" or lock.untilTime <= os.time()
+					if not leaseExpired and lock.token ~= entry.token then
+						return nil
+					end
+					local profile = Rules.newProfile(active)
+					profile.lock = {token = entry.token, untilTime = os.time() + 180}
+					return profile
+				end)
+			end)
+			if ok and record then
+				entry.profile = Rules.newProfile(record)
+				break
+			end
+			if attempt < 4 then
+				task.wait(2)
+			end
+		end
+	else
+		entry.profile = Rules.newProfile()
+	end
+	entry.loading = false
+	if player.Parent ~= Players or entry.closing then
+		return
+	end
+	if not entry.profile then
+		player:Kick("저장 데이터를 불러오지 못했어요. 잠시 뒤 다시 접속해 주세요.")
+		return
+	end
+	local offline
+	if Config.industry then
+		offline = Works.advance(entry.profile, Config, os.time(), true)
+		player:SetAttribute("MineFloor", 1)
+		player:SetAttribute("SurveyKey", 0)
+	end
+	updateHud(player, entry.profile)
+	if Config.playtime then
+		updatePlaytime(player, entry, workspace:GetServerTimeNow(), true)
+	end
+	if offline and offline.raw + offline.parts + offline.coins > 0 then
+		message(player, ("오프라인 생산 · 광석 %d개 · 부품 %d개 · +%s 코인"):format(
+			offline.raw, offline.parts, Money.format(Money.read(offline.coins))
+		))
+	else
+		message(player, Config.instruction)
+	end
+	player.CharacterAdded:Connect(function(character)
+		if Config.industry then
+			player:SetAttribute("MineFloor", 1)
+			player:SetAttribute("SurveyKey", 0)
+			entry.scanKey = nil
+		end
+		if player:GetAttribute("OwnsSupporter") then
+			addAura(character)
+		end
+	end)
+	if entry.profile.earnedAura then
+		setSupporter(player)
+	else
+		refreshPassOwnership(player, entry)
+	end
+end
+
+local function save(player, entry, release)
+	if not saveStore or not entry.profile then
+		return
+	end
+	entry.saving = true
+	if Config.industry then
+		Works.advance(entry.profile, Config, os.time(), false)
+	end
+	local snapshot = Rules.newProfile(entry.profile)
+	for attempt = 1, release and 3 or 1 do
+		local ok, result = pcall(function()
+			return saveStore:UpdateAsync(entry.key, function(old)
+				if type(old) ~= "table" or type(old.lock) ~= "table" or old.lock.token ~= entry.token then
+					return nil
+				end
+				local nextRecord = table.clone(snapshot)
+				if not release then
+					nextRecord.lock = {token = entry.token, untilTime = os.time() + 180}
+				end
+				return nextRecord
+			end)
+		end)
+		if ok then
+			if result then
+				publishRank(player, entry, snapshot.expedition - 1)
+			elseif not release and player.Parent == Players then
+				player:Kick("저장 세션이 만료됐어요. 다시 접속해 주세요.")
+			end
+			break
+		end
+		warn("Save failed for", player.UserId, result)
+		if release and attempt < 3 then
+			task.wait(1)
+		end
+	end
+	entry.saving = false
+end
+
+local function removePlayer(player)
+	local entry = entries[player]
+	if not entry or entry.closing then
+		return
+	end
+	if Config.playtime then
+		updatePlaytime(player, entry, workspace:GetServerTimeNow(), false)
+	end
+	entry.closing = true
+	while entry.loading or entry.saving do
+		task.wait()
+	end
+	save(player, entry, true)
+	entries[player] = nil
+end
+
+local function notifyWhenReady(player, entry, pending, now)
+	task.delay(math.max(0, pending.ready - now), function()
+		if entries[player] ~= entry or entry.closing or entry.progress.pending ~= pending then
+			return
+		end
+		if Config.mode == "Fish" then
+			message(player, "입질! 지금 낚시 버튼을 다시 누르세요.")
+		else
+			message(player, "생산 완료! 같은 기계에서 제품을 받으세요.")
+		end
+	end)
+	if pending.expires then
+		task.delay(pending.expires - now, function()
+			if entries[player] == entry and not entry.closing and entry.progress.pending == pending then
+				entry.progress.pending = nil
+				message(player, "놓쳤어요. 다시 낚싯줄을 던져 보세요.")
+			end
+		end)
+	end
+end
+
+local function activeCharacter(player)
+	local character = player.Character
+	local root = character and character:FindFirstChild("HumanoidRootPart")
+	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+	if root and humanoid and humanoid.Health > 0 then
+		return character, root
+	end
+end
+
+local function useWorkshop(player, command, tier)
+	if type(command) ~= "string" then
+		return
+	end
+	local entry = entries[player]
+	if not entry or not entry.profile or entry.closing then
+		return
+	end
+	local _, root = activeCharacter(player)
+	if not root then
+		return
+	end
+	local now = workspace:GetServerTimeNow()
+	if now - (entry.lastWorkCommand or 0) < 0.22 then
+		return
+	end
+	entry.lastWorkCommand = now
+	local profile = entry.profile
+	Works.advance(profile, Config, os.time(), false)
+	if command == "Scan" then
+		local floor = player:GetAttribute("MineFloor") or 1
+		if not profile.works.owned.Scanner then
+			message(player, "작업대에서 광맥 스캐너를 먼저 만드세요.")
+		elseif now < (entry.nextScan or 0) then
+			message(player, ("스캐너 재충전까지 %d초"):format(math.ceil(entry.nextScan - now)))
+		else
+			local signal = random:NextInteger(1, 2)
+			entry.scanKey = floor * 10 + signal
+			entry.scanUntil = now + 55
+			entry.nextScan = now + 70
+			entry.scanProgress = {damage = {}}
+			player:SetAttribute("SurveyKey", entry.scanKey)
+			message(player, ("%d층 스캐너 신호 포착! 빛나는 광맥을 찾아가세요."):format(floor))
+		end
+	elseif (root.Position - industry.Workshop.Position).Magnitude <= 14 then
+		if command == "Smelt" or command == "Route" then
+			if type(tier) ~= "number" or tier % 1 ~= 0 or tier < 1 or tier > 3 then
+				return
+			end
+			if command == "Smelt" then
+				message(player, Works.smelt(profile, Config, tier))
+			else
+				message(player, Works.route(profile, Config, tier))
+			end
+		elseif command == "PowerMode" then
+			message(player, Works.changePower(profile))
+		else
+			local blueprint = Config.industry.blueprints[command]
+			if not blueprint or blueprint.floor then
+				return
+			end
+			message(player, Works.buy(profile, Config, command))
+		end
+	else
+		message(player, "1층 제련소의 작업대에서 설비를 조작하세요.")
+	end
+	updateHud(player, profile)
+end
+
+local function handle(prompt, player)
+	local entry = entries[player]
+	if not entry or not entry.profile or entry.closing then
+		return
+	end
+	local character, root = activeCharacter(player)
+	if not root then
+		return
+	end
+	if (root.Position - prompt.Parent.Position).Magnitude > prompt.MaxActivationDistance + 3 then
+		return
+	end
+	local now = workspace:GetServerTimeNow()
+	if now - entry.lastAction < 0.28 then
+		return
+	end
+	entry.lastAction = now
+	updatePlaytime(player, entry, now, true)
+	local action = prompt:GetAttribute("Action")
+	local profile = entry.profile
+	if Config.industry then
+		Works.advance(profile, Config, os.time(), false)
+	end
+	if action == "Workshop" then
+		syncIndustry(player, profile)
+		workshopRemote:FireClient(player)
+	elseif action == "Lift" then
+		local tier = prompt:GetAttribute("Tier")
+		local ok, failure = Works.canEnter(profile, Config, tier)
+		if ok then
+			local destination = industry:FindFirstChild("Floor" .. tier).Arrival
+			character:PivotTo(CFrame.new(destination.Position + Vector3.new(0, 3, 0)))
+			player:SetAttribute("MineFloor", tier)
+			player:SetAttribute("SurveyKey", 0)
+			entry.scanKey = nil
+			workshopRemote:FireClient(player, "Close")
+			message(player, ("%d층 · %s"):format(tier, Config.industry.floors[tier].name))
+		else
+			message(player, failure)
+		end
+	elseif action == "Socket" then
+		local tier = prompt:GetAttribute("Tier")
+		local ok, failure = Works.canEnter(profile, Config, tier)
+		message(player, ok and Works.socket(profile, Config, tier, Rules.capacity(profile)) or failure)
+	elseif action == "Survey" then
+		local tier = prompt:GetAttribute("Tier")
+		local key = tier * 10 + prompt.Parent:GetAttribute("SurveyIndex")
+		if key ~= entry.scanKey or now >= entry.scanUntil then
+			return
+		end
+		local before = profile.bag
+		message(player, Rules.interact(Config, profile, entry.scanProgress, tier, now, 0, 0))
+		if profile.bag > before then
+			entry.scanKey = nil
+			player:SetAttribute("SurveyKey", 0)
+		end
+	elseif action == "Sell" then
+		message(player, Rules.sell(profile, Config.training))
+	elseif action == "Upgrade" then
+		message(player, Rules.upgrade(profile, Config.gear, Config))
+	elseif action == "Gather" then
+		local previous = entry.progress.pending
+		local tier = prompt:GetAttribute("Tier")
+		if Config.industry and tier >= 2 then
+			local allowed, failure = Works.canEnter(profile, Config, math.min(3, tier))
+			if not allowed then
+				message(player, failure)
+				return
+			end
+		end
+		message(player, Rules.interact(Config, profile, entry.progress, tier, now, random:NextNumber(), random:NextNumber()))
+		local pending = entry.progress.pending
+		if pending and pending ~= previous then
+			notifyWhenReady(player, entry, pending, now)
+		end
+	elseif action == "EarnAura" then
+		if player:GetAttribute("OwnsSupporter") then
+			message(player, "이미 골드 오라를 갖고 있어요.")
+		elseif entry.purchaseOpen then
+			message(player, "로벅스 구매 창을 먼저 닫아 주세요.")
+		else
+			refreshPassOwnership(player, entry)
+			if entries[player] ~= entry or entry.closing then
+				return
+			end
+			if player:GetAttribute("OwnsSupporter") then
+				message(player, "이미 골드 오라를 갖고 있어요.")
+			elseif passId > 0 and (not entry.passChecked or entry.purchaseOpen) then
+				message(player, "구매 내역을 확인하고 있어요. 잠시 뒤 다시 시도해 주세요.")
+			else
+				local earned, result = Rules.redeemAura(profile)
+				if earned then
+					setSupporter(player)
+				end
+				message(player, result)
+			end
+		end
+	elseif action == "Supporter" and passId > 0 then
+		if player:GetAttribute("OwnsSupporter") then
+			message(player, "이미 골드 오라를 갖고 있어요.")
+		elseif not entry.purchaseOpen then
+			entry.purchaseOpen = true
+			local ok = pcall(function()
+				MarketplaceService:PromptGamePassPurchase(player, passId)
+			end)
+			if not ok then
+				entry.purchaseOpen = false
+				message(player, "구매 창을 열지 못했어요. 잠시 뒤 다시 시도해 주세요.")
+			end
+		end
+	end
+	updateHud(player, profile)
+	if Config.playtime then
+		updatePlaytime(player, entry, workspace:GetServerTimeNow(), true)
+	end
+end
+
+for _, instance in world:GetDescendants() do
+	if instance:IsA("ProximityPrompt") then
+		local prompt = instance
+		if prompt:GetAttribute("Action") == "Supporter" then
+			prompt.Parent.Transparency = passId > 0 and 0 or 1
+			prompt.Enabled = passId > 0
+			prompt.Parent.Sign.Enabled = passId > 0
+		end
+		prompt.Triggered:Connect(function(player)
+			handle(prompt, player)
+		end)
+	end
+end
+
+MarketplaceService.PromptGamePassPurchaseFinished:Connect(function(player, purchasedId, wasPurchased)
+	local entry = entries[player]
+	if passId <= 0 or purchasedId ~= passId or not entry or entry.closing then
+		return
+	end
+	entry.purchaseOpen = false
+	if wasPurchased and player.Parent == Players then
+		entry.passChecked = true
+		setSupporter(player)
+		message(player, "골드 오라를 받았어요!")
+	end
+end)
+
+Players.PlayerAdded:Connect(addPlayer)
+Players.PlayerRemoving:Connect(removePlayer)
+for _, player in Players:GetPlayers() do
+	task.spawn(addPlayer, player)
+end
+
+if workshopRemote then
+	workshopRemote.OnServerEvent:Connect(useWorkshop)
+	task.spawn(function()
+		while true do
+			task.wait(1)
+			local now = workspace:GetServerTimeNow()
+			local stamp = os.time()
+			for player, entry in entries do
+				if entry.profile and not entry.closing then
+					local totals = Works.advance(entry.profile, Config, stamp, false)
+					if totals and totals.coins > 0 then
+						player:SetAttribute("CoinsText", Money.format(entry.profile.coins))
+					end
+					if entry.scanKey and now >= entry.scanUntil then
+						entry.scanKey = nil
+						player:SetAttribute("SurveyKey", 0)
+					end
+					syncIndustry(player, entry.profile)
+				end
+			end
+		end
+	end)
+end
+
+if rankBoard then
+	task.spawn(function()
+		while true do
+			updateRankBoard()
+			task.wait(rankStore and 60 or 3)
+		end
+	end)
+end
+
+if Config.playtime then
+	task.spawn(function()
+		while true do
+			task.wait(1)
+			local now = workspace:GetServerTimeNow()
+			for player, entry in entries do
+				if not entry.closing then
+					updatePlaytime(player, entry, now, true)
+				end
+			end
+		end
+	end)
+end
+
+if saveStore then
+	task.spawn(function()
+		while true do
+			task.wait(45)
+			for player, entry in entries do
+				if entry.profile and not entry.closing and not entry.saving then
+					task.spawn(save, player, entry, false)
+				end
+			end
+		end
+	end)
+	game:BindToClose(function()
+		for player, entry in entries do
+			if not entry.closing then
+				task.spawn(removePlayer, player)
+			end
+		end
+		local deadline = os.clock() + 24
+		while next(entries) and os.clock() < deadline do
+			task.wait()
+		end
+	end)
+end

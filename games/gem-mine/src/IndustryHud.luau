@@ -1,0 +1,254 @@
+local Players = game:GetService("Players")
+local Replicated = game:GetService("ReplicatedStorage")
+local HttpService = game:GetService("HttpService")
+local RunService = game:GetService("RunService")
+local UserInput = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local industry = workspace:WaitForChild("GrindWorld"):WaitForChild("MineIndustry")
+local remote = Replicated:WaitForChild("GemMineWorkshop")
+local config = HttpService:JSONDecode(Replicated:WaitForChild("GemMineBlueprints").Value)
+local gui = script.Parent
+
+local ink = Color3.fromRGB(19, 30, 47)
+local panelColor = Color3.fromRGB(32, 47, 66)
+local white = Color3.fromRGB(220, 236, 246)
+local muted = Color3.fromRGB(164, 185, 204)
+local mint = Color3.fromRGB(157, 233, 190)
+local gold = Color3.fromRGB(247, 194, 118)
+
+local function create(class, name, parent, props)
+	local instance = Instance.new(class)
+	instance.Name = name
+	for key, value in pairs(props or {}) do instance[key] = value end
+	instance.Parent = parent
+	return instance
+end
+
+local function round(parent, radius)
+	create("UICorner", "Radius", parent, {CornerRadius = UDim.new(0, radius)})
+end
+
+local function label(parent, name, size, position, text, color)
+	return create("TextLabel", name, parent, {
+		Size = size, Position = position, Text = text, BackgroundTransparency = 1,
+		TextColor3 = color or white, TextSize = 14, Font = Enum.Font.GothamMedium,
+		TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
+	})
+end
+
+local function button(parent, name, size, position, text)
+	local control = create("TextButton", name, parent, {
+		Size = size, Position = position, Text = text, BackgroundColor3 = panelColor,
+		TextColor3 = white, TextSize = 13, Font = Enum.Font.GothamBold, BorderSizePixel = 0,
+	})
+	round(control, 7)
+	return control
+end
+
+local view = create("Frame", "Workbench", gui, {
+	AnchorPoint = Vector2.new(.5, .5), Position = UDim2.fromScale(.5, .5),
+	Size = UDim2.new(1, -20, 1, -20), BackgroundColor3 = ink, BorderSizePixel = 0, Visible = false, ZIndex = 10,
+})
+round(view, 14)
+create("UISizeConstraint", "Bounds", view, {MaxSize = Vector2.new(590, 560)})
+local heading = label(view, "Heading", UDim2.new(1,-68,0,28), UDim2.fromOffset(16,9), "광산 작업대", mint)
+heading.TextSize = 20
+local close = button(view, "Close", UDim2.fromOffset(43,32), UDim2.new(1,-55,0,8), "닫기")
+close.Activated:Connect(function() view.Visible = false end)
+local wallet = label(view, "Wallet", UDim2.new(1,-30,0,22), UDim2.fromOffset(16,40), "불러오는 중…", gold)
+local report = label(view, "Report", UDim2.new(1,-30,0,22), UDim2.fromOffset(16,65), "", mint)
+local list = create("ScrollingFrame", "RecipesAndEquipment", view, {
+	Position = UDim2.fromOffset(14,93), Size = UDim2.new(1,-28,1,-106),
+	BackgroundTransparency = 1, AutomaticCanvasSize = Enum.AutomaticSize.Y,
+	CanvasSize = UDim2.fromOffset(0,0), ScrollBarThickness = 5, BorderSizePixel = 0,
+})
+create("UIListLayout", "Layout", list, {Padding = UDim.new(0, 6), SortOrder = Enum.SortOrder.LayoutOrder})
+local order = 0
+local function row(height)
+	order += 1
+	local frame = create("Frame", "Row", list, {
+		LayoutOrder = order, Size = UDim2.new(1,-8,0,height), BackgroundColor3 = panelColor, BorderSizePixel = 0,
+	})
+	round(frame, 8)
+	return frame
+end
+
+local ovens = {}
+for tier, recipe in ipairs(config.floors) do
+	local frame = row(64)
+	local title = label(frame,"Recipe",UDim2.new(1,-103,0,22),UDim2.fromOffset(10,4),recipe.part.." 제련",white)
+	title.TextSize = 14
+	local details = label(frame,"Details",UDim2.new(1,-103,0,26),UDim2.fromOffset(10,29),"",muted)
+	details.TextSize = 12
+	local act = button(frame,"Smelt",UDim2.fromOffset(86,40),UDim2.new(1,-94,0,12),"제련 시작")
+	act.BackgroundColor3 = Color3.fromRGB(100,72,53)
+	act.Activated:Connect(function() remote:FireServer("Smelt", tier) end)
+	ovens[tier] = details
+end
+
+local buyButtons = {}
+for _, key in {"Cart","Bin","Lantern","Sorter","Scanner","AutoForge","Power","Hoist"} do
+	local plan = config.blueprints[key]
+	local frame = row(69)
+	label(frame,"Title",UDim2.new(1,-111,0,20),UDim2.fromOffset(10,4),plan.name,white)
+	local text = label(frame,"Effect",UDim2.new(1,-111,0,18),UDim2.fromOffset(10,24),plan.effect,muted)
+	text.TextSize = 11
+	local costs = {tostring(plan.coins) .. "코인"}
+	for tier, count in ipairs(plan.parts) do
+		if count > 0 then table.insert(costs, config.floors[tier].part .. " " .. count) end
+	end
+	local requirement = plan.requires and (" · " .. config.blueprints[plan.requires].name .. " 필요") or ""
+	local price = label(frame,"Cost",UDim2.new(1,-111,0,18),UDim2.fromOffset(10,44),table.concat(costs," · ") .. requirement,gold)
+	price.TextSize = 11
+	local buy = button(frame,"Install",UDim2.fromOffset(86,40),UDim2.new(1,-94,0,14),"설치")
+	buy.BackgroundColor3 = Color3.fromRGB(50,81,70)
+	buy.Activated:Connect(function() remote:FireServer(key) end)
+	buyButtons[key] = buy
+end
+
+local routeButtons = {}
+for tier, recipe in ipairs(config.floors) do
+	local frame = row(48)
+	label(frame,"Floor",UDim2.new(1,-145,1,0),UDim2.fromOffset(10,0),tier.."층 · "..recipe.name,white)
+	local route = button(frame,"Route",UDim2.fromOffset(126,34),UDim2.new(1,-134,0,7),"판매 경로")
+	route.BackgroundColor3 = Color3.fromRGB(48,71,101)
+	route.Activated:Connect(function() remote:FireServer("Route",tier) end)
+	routeButtons[tier] = route
+end
+local powerFrame = row(45)
+label(powerFrame,"Title",UDim2.new(1,-148,1,0),UDim2.fromOffset(10,0),"전력 배분",white)
+local power = button(powerFrame,"Power",UDim2.fromOffset(126,32),UDim2.new(1,-134,0,7),"균형")
+power.BackgroundColor3 = Color3.fromRGB(48,71,101)
+power.Activated:Connect(function() remote:FireServer("PowerMode") end)
+
+local dock = create("Frame", "IndustryState", gui, {
+	AnchorPoint = Vector2.new(.5,1), Position = UDim2.new(.5,0,1,-60),
+	Size = UDim2.new(0.62,0,0,62), BackgroundColor3 = ink, BorderSizePixel = 0,
+})
+create("UISizeConstraint","Bounds",dock,{MaxSize=Vector2.new(245,62)})
+round(dock, 8)
+local floorStatus = label(dock,"Floor",UDim2.new(1,-12,0,19),UDim2.fromOffset(6,3),"1층 · 비취 광산",mint)
+local chest = label(dock,"Chest",UDim2.new(1,-12,0,17),UDim2.fromOffset(6,23),"설치 블록에서 첫 드릴 만들기",muted)
+chest.TextSize = 11
+local scan = button(dock,"Scanner",UDim2.new(1,-12,0,18),UDim2.fromOffset(6,41),"Q · 광맥 스캔")
+scan.TextSize = 11
+scan.Visible = false
+local function scanNow() remote:FireServer("Scan") end
+scan.Activated:Connect(scanNow)
+UserInput.InputBegan:Connect(function(input, processed)
+	if not processed and scan.Visible and input.KeyCode == Enum.KeyCode.Q then scanNow() end
+end)
+
+local state
+local floors = {}
+local colors = {Color3.fromRGB(125,235,175), Color3.fromRGB(181,147,255), Color3.fromRGB(247,170,89)}
+local visuals = create("Folder", "LocalCargo", industry)
+local activeCargo = {}
+
+for tier = 1, 3 do
+	local floor = industry:WaitForChild("Floor" .. tier)
+	local machine = floor:WaitForChild("DrillVisual")
+	floors[tier] = {floor = floor, machine = machine, bit = machine.Bit, origin = machine.Bit.CFrame}
+end
+
+local function cargo(tier, rare, sentToForge)
+	if #activeCargo >= 22 then return end
+	local chunk = create("Part", "OreInTransit", visuals, {
+		Size = Vector3.new(.55,.55,.55), Anchored = true, CanCollide = false, CanTouch = false, CanQuery = false,
+		Color = rare and gold or colors[tier], Material = Enum.Material.Neon,
+	})
+	table.insert(activeCargo, {part = chunk, started = os.clock(), rare = rare, forge = sentToForge})
+end
+
+local function showStatus()
+	report.Text = player:GetAttribute("Status") or ""
+end
+player:GetAttributeChangedSignal("Status"):Connect(showStatus)
+
+local function refresh()
+	local raw = player:GetAttribute("MineWorks")
+	if not raw then return end
+	local updated = HttpService:JSONDecode(raw)
+	local floorIndex = player:GetAttribute("MineFloor") or 1
+	local localFloor = updated.floors[floorIndex]
+	local key = player:GetAttribute("SurveyKey") or 0
+	floorStatus.Text = floorIndex .. "층 · " .. config.floors[floorIndex].name
+	local drill = config.blueprints["Drill" .. floorIndex]
+	local drillCost = tostring(drill.coins) .. "코인"
+	for tier, cost in ipairs(drill.parts) do
+		if cost > 0 then drillCost ..= " · " .. config.floors[tier].part .. " " .. updated.parts[tier] .. "/" .. cost end
+	end
+	chest.Text = localFloor.drill and ("드릴 상자 %d/%d · 희귀 보관 %d"):format(localFloor.chest, localFloor.cap, localFloor.reserve) or drillCost
+	scan.Visible = updated.owned.Scanner
+	wallet.Text = ("%s코인  ·  코어 %d  ·  렌즈 %d  ·  합금 %d"):format(updated.coins, table.unpack(updated.parts))
+	industry.Divider.Transparency = updated.owned.Sorter and 0 or 1
+	for tier, recipe in ipairs(config.floors) do
+		local data = updated.floors[tier]
+		ovens[tier].Text = ("원광 %d/%d · %d개 · %d초"):format(data.available, recipe.input, recipe.output, recipe.seconds)
+		if updated.job then
+			ovens[tier].Text ..= " · 제련로 " .. updated.job .. "초"
+		end
+		routeButtons[tier].Text = data.route == "Forge" and "일반 → 제련소" or "일반 → 판매대"
+		local floor = floors[tier]
+		for _, part in ipairs(floor.machine:GetChildren()) do
+			part.Transparency = data.drill and 0 or 1
+		end
+		for index = 1, 2 do
+			local vein = floor.floor["Survey"..index]
+			local visible = key == tier * 10 + index
+			vein.Transparency = visible and 0 or 1
+			vein.Sign.Enabled = visible
+			vein.Interact.Enabled = visible
+		end
+		if state and floorIndex == 1 and updated.owned.Cart then
+			local before = state.floors[tier]
+			if data.movedRegular > before.movedRegular then cargo(tier,false,data.route == "Forge") end
+			if data.movedRare > before.movedRare then cargo(tier,updated.owned.Sorter,false) end
+		end
+	end
+	for key, button in pairs(buyButtons) do
+		button.Text = updated.owned[key] and "설치됨" or "설치"
+	end
+	power.Text = ({"균형","채굴 우선","제련 우선"})[updated.power+1]
+	state = updated
+	showStatus()
+end
+
+remote.OnClientEvent:Connect(function(action)
+	view.Visible = action ~= "Close"
+end)
+for _, attr in {"MineWorks","MineFloor","SurveyKey"} do
+	player:GetAttributeChangedSignal(attr):Connect(refresh)
+end
+refresh()
+
+RunService.RenderStepped:Connect(function()
+	if not state then return end
+	local now = os.clock()
+	local tier = player:GetAttribute("MineFloor") or 1
+	local floor = floors[tier]
+	local data = state.floors[tier]
+	if data.drill and data.chest < data.cap then
+		floor.bit.CFrame = floor.origin * CFrame.Angles(0, now * 4, 0) + Vector3.new(0, math.sin(now * 9) * .28, 0)
+	end
+	for index = #activeCargo, 1, -1 do
+		local ore = activeCargo[index]
+		local progress = (now - ore.started) / 2.0
+		if progress >= 1 then
+			ore.part:Destroy()
+			table.remove(activeCargo,index)
+		else
+			local start = Vector3.new(4, .85, -5)
+			local split = Vector3.new(11, .85, -5)
+			local sink = Vector3.new(15, .85, ore.rare and -2 or ore.forge and -8 or -5)
+			ore.part.Position = progress < .55 and start:Lerp(split, progress/.55) or split:Lerp(sink,(progress-.55)/.45)
+			if ore.rare and progress > .48 and progress < .72 then
+				industry.Divider.CFrame = CFrame.new(11,.85,-5) * CFrame.Angles(0, .95, 0)
+			end
+		end
+	end
+	if #activeCargo == 0 and state.owned.Sorter then
+		industry.Divider.CFrame = CFrame.new(11,.85,-5)
+	end
+end)
