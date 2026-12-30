@@ -22,6 +22,7 @@ end}})
 
 local gui=model:GetService("StarterGui").ProgressHud
 assert(luau.compile(gui.RebirthHud.Source))
+assert(luau.compile(gui.TrainingPose.Source))
 assert(#world.TownNPCs:GetChildren()==4)
 assert(world.MiningCommons.RingArt.CommonsLift.Interact:GetAttribute("Action")=="PublicMine")
 -- The two nearest plots flank the northbound causeway.
@@ -73,9 +74,9 @@ local function nextStep(state)
 end
 local miner=rules.newProfile()
 assert(nextStep(miner)=="첫 곡괭이 강화")
-miner.bag,miner.value=5,"45"
+miner.bag,miner.value,miner.coins=5,"45","45"
 assert(nextStep(miner):find("준비 완료"))
-miner.coins="45"
+miner.coins="90"
 assert(nextStep(miner):find("라온"))
 rules.upgrade(miner,config.gear,config)
 miner.works.floors[1].feed=8
@@ -83,7 +84,7 @@ assert(nextStep(miner):find("비취 제련"))
 works.smelt(miner,config,1)
 assert(nextStep(miner):find("제련 중"))
 miner.works.parts[1]=2
-miner.coins="80"
+miner.coins="160"
 assert(nextStep(miner):find("지금 설치"))
 works.buy(miner,config,"Drill1")
 assert(nextStep(miner):find("운반 카트"))
@@ -91,6 +92,7 @@ assert(nextStep(miner):find("운반 카트"))
 local profile=rules.newProfile({
 	level=5,coins=16000,deepestMeters=150,deepestFloor=3,tokens=24,
 	strengthXp=31,haulingXp=23,appraisalXp=12,bag=2,value="30",earnedAura=true,
+	fitnessXp=112,treadmillLevel=8,rackLevel=3,
 	works={parts={2,4,9},floors={{drill=true}},owned={Cart=true,Lantern=true}},
 })
 assert(rebirth.check(profile) and profile.runDepth==150)
@@ -99,6 +101,7 @@ assert(profile.rebirths==1 and profile.level==1 and profile.coins=="0" and profi
 assert(profile.runDepth==0 and profile.deepestMeters==150 and profile.deepestFloor==3)
 assert(profile.works.owned.Cart and profile.works.parts[3]==9 and profile.earnedAura and profile.tokens==24)
 assert(profile.strengthXp==31 and rules.miningPower(profile)==3)
+assert(profile.fitnessXp==112 and profile.haulingXp==23 and profile.treadmillLevel==8 and profile.rackLevel==3)
 assert(not rebirth.apply(profile))
 local ore={ore=true,tier=1,layer=1}
 assert(rules.blockAmount(config,profile,ore)==2)
@@ -121,4 +124,12 @@ assert(money.percent("100000000000000000000000",135)=="135000000000000000000000"
 assert(money.percent("1",1)=="0")
 local saved=rules.newProfile(profile)
 assert(saved.rebirths==1 and saved.runDepth==0 and saved.coins=="27")
+local trainer=rules.newProfile({treadmillLevel=120, haulingXp=128})
+local upgrade=rules.equipmentPrice(trainer,"Treadmill")
+assert(#upgrade>20 and trainer.rackLevel==0 and rules.capacity(trainer)==13)
+trainer.coins=upgrade
+rules.buyEquipment(trainer,"Treadmill")
+assert(trainer.treadmillLevel==121 and trainer.coins=="0")
+assert(money.compare(rules.equipmentPrice(trainer,"Treadmill"),upgrade)>0)
+assert(rules.equipmentXp(trainer.treadmillLevel)>rules.equipmentXp(120))
 print("Verified five spaced radial plots, full capacity and reuse, four interactive NPCs, saved rebirth reset, yield, mining power and manual/offline sale bonuses.")

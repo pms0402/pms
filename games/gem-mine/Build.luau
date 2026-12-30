@@ -19,24 +19,24 @@ local config = {
 	orderGoal = 13, firstOrderGoal = 9, expeditionGoal = 11, tokenReward = 2,
 	training = true, rankBoard = true,
 	industry = {
-		upgrades = {40, 190, 670, 2100},
+		upgrades = {90, 420, 1550, 5200},
 		floors = {
 			{name = "비취 광산", level = 1, part = "비취 코어", input = 8, output = 2, seconds = 24, interval = 9, storage = 24},
 			{name = "자수정 갱도", level = 2, part = "자수정 렌즈", input = 9, output = 2, seconds = 34, interval = 14, storage = 20},
 			{name = "태양석 심층", level = 4, part = "태양석 합금", input = 10, output = 2, seconds = 45, interval = 20, storage = 18},
 		},
 		blueprints = {
-			Drill1 = {name = "비취 드릴", floor = 1, coins = 80, parts = {2, 0, 0}, effect = "비취를 계속 캐서 내 상자로 보내요."},
-			Drill2 = {name = "자수정 드릴", floor = 2, coins = 260, parts = {3, 1, 0}, effect = "2층에서도 자수정이 자동으로 쌓여요."},
-			Drill3 = {name = "심층 드릴", floor = 3, coins = 840, parts = {4, 0, 1}, effect = "태양석을 자동으로 캘 수 있어요."},
-			Cart = {name = "운반 카트", requires = "Drill1", coins = 155, parts = {3, 0, 0}, effect = "드릴 상자에서 판매대까지 자동으로 운반해요."},
-			Bin = {name = "대형 상자", requires = "Drill1", coins = 115, parts = {2, 0, 0}, effect = "드릴 저장량과 오프라인 생산 한도가 3배가 돼요."},
-			Sorter = {name = "광석 분류기", requires = "Cart", coins = 410, parts = {4, 1, 0}, effect = "희귀 광석을 보관하고 일반 광석의 경로를 바꿀 수 있어요."},
-			Scanner = {name = "광맥 스캐너", level = 2, coins = 235, parts = {2, 1, 0}, effect = "현재 층에 숨은 희귀 광맥이 보여요."},
-			Lantern = {name = "심층 랜턴", level = 2, coins = 145, parts = {0, 2, 0}, effect = "곡괭이 Lv.4에서 어두운 3층에 들어갈 수 있어요."},
-			AutoForge = {name = "자동 제련로", requires = "Sorter", coins = 610, parts = {4, 2, 0}, effect = "제련소로 보낸 원광이 자동으로 가공돼요."},
-			Power = {name = "전력 배분 장치", requires = "AutoForge", coins = 1220, parts = {0, 0, 2}, effect = "채굴 우선과 제련 우선을 바꿀 수 있어요."},
-			Hoist = {name = "화물 승강기", requires = "Drill3", coins = 2400, parts = {2, 1, 3}, effect = "세 층의 광석을 빠르게 실어 나르기 시작해요."},
+			Drill1 = {name = "비취 드릴", floor = 1, coins = 160, parts = {2, 0, 0}, effect = "비취를 계속 캐서 내 상자로 보내요."},
+			Drill2 = {name = "자수정 드릴", floor = 2, coins = 580, parts = {3, 1, 0}, effect = "2층에서도 자수정이 자동으로 쌓여요."},
+			Drill3 = {name = "심층 드릴", floor = 3, coins = 2200, parts = {4, 0, 1}, effect = "태양석을 자동으로 캘 수 있어요."},
+			Cart = {name = "운반 카트", requires = "Drill1", coins = 340, parts = {3, 0, 0}, effect = "드릴 상자에서 판매대까지 자동으로 운반해요."},
+			Bin = {name = "대형 상자", requires = "Drill1", coins = 250, parts = {2, 0, 0}, effect = "드릴 저장량과 오프라인 생산 한도가 3배가 돼요."},
+			Sorter = {name = "광석 분류기", requires = "Cart", coins = 900, parts = {4, 1, 0}, effect = "희귀 광석을 보관하고 일반 광석의 경로를 바꿀 수 있어요."},
+			Scanner = {name = "광맥 스캐너", level = 2, coins = 520, parts = {2, 1, 0}, effect = "현재 층에 숨은 희귀 광맥이 보여요."},
+			Lantern = {name = "심층 랜턴", level = 2, coins = 320, parts = {0, 2, 0}, effect = "곡괭이 Lv.4에서 어두운 3층에 들어갈 수 있어요."},
+			AutoForge = {name = "자동 제련로", requires = "Sorter", coins = 1450, parts = {4, 2, 0}, effect = "제련소로 보낸 원광이 자동으로 가공돼요."},
+			Power = {name = "전력 배분 장치", requires = "AutoForge", coins = 3100, parts = {0, 0, 2}, effect = "채굴 우선과 제련 우선을 바꿀 수 있어요."},
+			Hoist = {name = "화물 승강기", requires = "Drill3", coins = 6200, parts = {2, 1, 3}, effect = "세 층의 광석을 빠르게 실어 나르기 시작해요."},
 		},
 	},
 	playtime = {
@@ -57,9 +57,9 @@ local config = {
 		{name = "균열", strength = 5, amount = 1, valueScale = 0.82},
 	},
 	items = {
-		{name = "비취", level = 1, strength = 3, value = 9, color = "7CE8AE"},
-		{name = "자수정", level = 2, strength = 6, value = 19, color = "B68BFC"},
-		{name = "태양석", level = 4, strength = 10, value = 37, color = "FFAA60"},
+		{name = "비취", level = 1, strength = 8, value = 9, color = "7CE8AE"},
+		{name = "자수정", level = 2, strength = 24, value = 19, color = "B68BFC"},
+		{name = "태양석", level = 4, strength = 46, value = 37, color = "FFAA60"},
 	},
 }
 
@@ -280,7 +280,7 @@ local function buildHud(model, config)
 		})
 	end
 	if config.training then
-		for index, name in {"Strength", "Hauling", "Appraisal"} do
+		for index, name in {"Fitness", "Hauling", "Strength"} do
 			label(panel, name, "", "B8DBED", {
 				Position = UDim2.fromOffset(13, 119 + playtimeHeight + (index - 1) * 18),
 				Size = UDim2.new(1, -26, 0, 16), TextSize = 12,
@@ -352,6 +352,9 @@ new("LocalScript", "RebirthHud", model:GetService("StarterGui").ProgressHud, {
 })
 new("LocalScript", "DigHud", model:GetService("StarterGui").ProgressHud, {
 	Source = fs.readFile(source .. "DigHud.luau"),
+})
+new("LocalScript", "TrainingPose", model:GetService("StarterGui").ProgressHud, {
+	Source = fs.readFile(source .. "TrainingPose.luau"),
 })
 if config.industry then
 	new("LocalScript", "MineIndustry", model:GetService("StarterGui").ProgressHud, {

@@ -42,16 +42,22 @@ local function haul(playerProfile, tier, hits, rare)
 	for _ = 1, hits do rules.interact(config, playerProfile, swing, tier, 0, 0, rare and 0 or 1) end
 end
 
-for _ = 1, 5 do haul(profile, 1, 3, false) end
+for _ = 1, 5 do haul(profile, 1, 8, false) end
 assert(profile.value == "45")
 rules.sell(profile, true)
 assert(#profile.works.lots == 0 and profile.coins == "45")
+assert(profile.haulingXp == 0 and profile.fitnessXp == 0)
+assert(rules.upgrade(profile, config.gear, config):find("45개"))
+for _ = 1, 5 do haul(profile, 1, 8, false) end
+rules.sell(profile)
 assert(rules.upgrade(profile, config.gear, config):find("레벨 2"))
-assert(profile.coins == "5" and rules.miningPower(profile) == 2)
-for _ = 1, 9 do haul(profile, 1, 2, false) end
-rules.sell(profile, true)
-assert(profile.coins == "86")
-for _ = 1, 8 do haul(profile, 1, 2, false) end
+assert(profile.coins == "0" and rules.miningPower(profile) == 3)
+for _ = 1, 2 do
+	for _ = 1, 9 do haul(profile, 1, 3, false) end
+	rules.sell(profile)
+end
+assert(profile.coins == "162")
+for _ = 1, 8 do haul(profile, 1, 3, false) end
 assert(profile.bag == 8)
 assert(works.smelt(profile, config, 1):find("제련 시작"))
 assert(profile.bag == 0 and profile.value == "0")
@@ -62,7 +68,7 @@ assert(profile.works.parts[1] == 0)
 works.advance(profile, config, 124, false)
 assert(profile.works.parts[1] == 2)
 assert(works.socket(profile, config, 1, rules.capacity(profile)):find("설치!"))
-assert(profile.coins == "6" and profile.works.floors[1].drill and profile.works.parts[1] == 0)
+assert(profile.coins == "2" and profile.works.floors[1].drill and profile.works.parts[1] == 0)
 assert(not works.canEnter(profile, config, 3))
 works.advance(profile, config, 133, false)
 assert(profile.works.floors[1].regular == 1)
@@ -80,7 +86,7 @@ assert(payout.raw <= works.chestCapacity(offline, config, 1))
 assert(works.advance(offline, config, 9*3600, true) == nil)
 assert(offline.works.floors[1].regular + offline.works.floors[1].rare == 24)
 
-local factory = rules.newProfile({level = 5, coins = 9000})
+local factory = rules.newProfile({level = 5, coins = 25000})
 factory.works.parts = {60,40,20}
 assert(works.socket(factory, config, 1, rules.capacity(factory)):find("설치"))
 assert(works.buy(factory, config, "Cart"):find("설치"))
@@ -117,7 +123,7 @@ local precise = rules.newProfile({bag = 7, value = "63"})
 assert(works.smelt(precise, config, 1):find("0/8"))
 assert(precise.bag == 7 and precise.value == "63")
 local mixture = rules.newProfile()
-for i = 1, 8 do haul(mixture,1,3,i==8) end
+for i = 1, 8 do haul(mixture,1,8,i==8) end
 assert(mixture.bag == 8 and mixture.value == "90")
 works.smelt(mixture,config,1)
 assert(mixture.bag == 0 and mixture.value == "0")

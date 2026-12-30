@@ -16,6 +16,9 @@ local TONES = {
 local ORE_HEX = {"4A926A", "7865AC", "B1854F", "A687BF"}
 local ORE_NAMES = {"비취 광맥", "자수정 광맥", "태양석 광맥", "심층 결정"}
 local STONE_NAMES = {"갈색 흙", "청회암", "고열 암석"}
+local ROCK_DURABILITY = {4, 14, 28}
+local ORE_DURABILITY = {4, 10, 18}
+local RARE_DURABILITY = {5, 10, 18}
 
 local function hash(x, row, z, seed)
 	return (x * 92821 + z * 68917 + row * 26107 + x * z * 1877 + x * row * 571 + z * row * 1231 + seed * 12973) % 104729
@@ -60,8 +63,9 @@ function Dig.describe(x, row, z, seed)
 	end
 	local tier = ore and row > 81 and roll % 3 == 0 and 4 or layer
 	local rare = ore and row > 2 and math.floor(roll / 100) % 16 == 0
-	local hardness = ({3, 8, 14})[layer] + math.floor(within / 8) + (ore and 2 or 0) + (rare and 2 or 0)
-	if tier == 4 then hardness += 5 end
+	local hardness = ROCK_DURABILITY[layer] + math.floor(within / 8) * layer
+	hardness += (ore and ORE_DURABILITY[layer] or 0) + (rare and RARE_DURABILITY[layer] or 0)
+	if tier == 4 then hardness += 18 end
 	local color = ore and ORE_HEX[tier] or TONES[layer][roll % #TONES[layer] + 1]
 	return {
 		layer = layer, tier = tier, ore = ore, rare = rare, hardness = hardness, color = color,

@@ -108,15 +108,19 @@ local function wrap(part)
 	local attrs = part:GetAttributes()
 	local values = prompt:GetAttributes()
 	return {
-		Triggered = signal(), MaxActivationDistance = prompt.MaxActivationDistance,
+		Triggered = signal(), MaxActivationDistance = prompt.MaxActivationDistance, HoldDuration = prompt.HoldDuration,
+		PromptButtonHoldBegan = signal(), PromptButtonHoldEnded = signal(),
 		IsA = function(_, class) return class == "ProximityPrompt" end,
 		GetAttribute = function(_, key) return values[key] end,
-		Parent = {Position = part.CFrame.Position, GetAttribute = function(_, key) return attrs[key] end},
+		Parent = {Position = part.CFrame.Position, CFrame = part.CFrame, GetAttribute = function(_, key) return attrs[key] end},
 	}
 end
 local workshop = wrap(cube.Workshop)
 local socket=wrap(commons.Plots.Plot1.PlotSocket)
 local socketTwo=wrap(commons.Plots.Plot2.PlotSocket)
+local plotFour=commons.Plots.Plot4
+local treadmill, buyTreadmill = wrap(plotFour.Treadmill.Stand), wrap(plotFour.Treadmill.Terminal)
+local squat, buySquat = wrap(plotFour.SquatRack.Stand), wrap(plotFour.SquatRack.Terminal)
 local guard=wrap(warden)
 local gateway=wrap(commons.Plots.Plot1.MineGate)
 local lift = wrap(cube.Floor1.Lift)
@@ -137,7 +141,7 @@ local world = {
 		assert(name=="Excavation")
 		return excavation
 	end,
-	GetDescendants = function() return {workshop,socket,socketTwo,lift,guard,gateway} end,
+	GetDescendants = function() return {workshop,socket,socketTwo,lift,guard,gateway,treadmill,buyTreadmill,squat,buySquat} end,
 }
 local selected
 local workspace = {
@@ -177,6 +181,7 @@ load(scripts.Server, {
 local function player(id)
 	local attrs = {}
 	local root = {Position = workshop.Parent.Position,Size=roblox.Vector3.new(2,2,1)}
+	local humanoid = {Health=100,HipHeight=1.5}
 	local miner = {
 		Parent = players, Name = "Miner" .. id, DisplayName="Miner" .. id, UserId = id, CharacterAdded = signal(),
 		SetAttribute = function(_, key, value) attrs[key] = value end,
@@ -185,12 +190,12 @@ local function player(id)
 		Character = {
 			Parent=true,
 			FindFirstChild = function() return root end,
-			FindFirstChildOfClass = function() return {Health=100,HipHeight=1.5} end,
+			FindFirstChildOfClass = function() return humanoid end,
 			PivotTo = function(_, at) root.Position = at.Position end,
 		},
 	}
 	players.PlayerAdded:Fire(miner)
-	return miner,root,attrs
+	return miner,root,attrs,humanoid
 end
 local miner, root, attrs = player(1)
 local idle, idleRoot, idleAttrs = player(2)
@@ -206,12 +211,57 @@ local rejected, _, rejectedAttrs = player(7)
 assert(rejectedAttrs.Kicked:find("작업장") and rejectedAttrs.PlotSlot==nil and records.player_7==nil)
 players.PlayerRemoving:Fire(rejected)
 players.PlayerRemoving:Fire(fourth)
-local replacement, _, replacementAttrs = player(7)
+records.player_7 = {coins=500}
+local replacement, trainingRoot, replacementAttrs, trainingHumanoid = player(7)
 assert(replacementAttrs.Kicked==nil and replacementAttrs.PlotSlot==4)
 assert(#commons.Plots:GetChildren()==5 and commons.Plots.Plot4:GetAttribute("OwnerUserId")==7)
+local function exerciseAt(target)
+	now += .5
+	trainingRoot.Position = target.Parent.Position
+end
+exerciseAt(buyTreadmill)
+buyTreadmill.Triggered:Fire(replacement)
+assert(replacementAttrs.CoinsText=="440" and plotFour.Treadmill.Stand.Interact.Enabled)
+exerciseAt(buyTreadmill)
+buyTreadmill.Triggered:Fire(replacement)
+assert(replacementAttrs.CoinsText=="290" and plotFour.Treadmill:GetAttribute("EquipmentLevel")==2)
+exerciseAt(buySquat)
+buySquat.Triggered:Fire(replacement)
+assert(replacementAttrs.CoinsText=="215" and plotFour.SquatRack.Stand.Interact.Enabled)
+exerciseAt(treadmill)
+treadmill.PromptButtonHoldBegan:Fire(replacement)
+now += .4
+treadmill.PromptButtonHoldEnded:Fire(replacement)
+now += treadmill.HoldDuration
+treadmill.Triggered:Fire(replacement)
+assert(replacementAttrs.FitnessLine:find("0/28") and trainingHumanoid.WalkSpeed==16)
+local function repetition(prompt)
+	exerciseAt(prompt)
+	prompt.PromptButtonHoldBegan:Fire(replacement)
+	now += prompt.HoldDuration
+	prompt.Triggered:Fire(replacement)
+	prompt.PromptButtonHoldEnded:Fire(replacement)
+end
+for _=1,3 do repetition(treadmill) end
+for _=1,5 do repetition(squat) end
+assert(trainingHumanoid.WalkSpeed>16 and replacementAttrs.FitnessLine:find("30/112"))
+assert(replacementAttrs.Capacity==11 and replacementAttrs.HaulingLine:find("35/128"))
+exerciseAt(treadmill)
+idleRoot.Position = treadmill.Parent.Position
+treadmill.PromptButtonHoldBegan:Fire(idle)
+now += treadmill.HoldDuration
+treadmill.Triggered:Fire(idle)
+assert(idleAttrs.FitnessLine:find("0/28") and idleAttrs.Status:find("내 작업장"))
 players.PlayerRemoving:Fire(third)
 players.PlayerRemoving:Fire(fifth)
 players.PlayerRemoving:Fire(replacement)
+assert(records.player_7.fitnessXp==30 and records.player_7.haulingXp==35)
+assert(records.player_7.treadmillLevel==2 and records.player_7.rackLevel==1)
+assert(not plotFour.Treadmill.Stand.Interact.Enabled)
+local returning, _, returningAttrs, returningHumanoid = player(7)
+assert(returningAttrs.PlotSlot==3 and returningAttrs.Capacity==11 and returningHumanoid.WalkSpeed>16)
+assert(commons.Plots.Plot3.Treadmill:GetAttribute("EquipmentLevel")==2)
+players.PlayerRemoving:Fire(returning)
 local function at(target, action)
 	root.Position = target.Parent.Position
 	now += 0.4
@@ -246,12 +296,13 @@ end
 assert(selected)
 local candidate=selected
 root.Position=candidate.Position+roblox.Vector3.new(0,5,0)
-now+=.4
-mineRemote.OnServerEvent:Fire(miner,"Hit",candidate)
-assert(attrs.Bag==0 and strikes==1 and candidate:GetAttribute("Health")<candidate:GetAttribute("MaxHealth"))
-now+=.4
-mineRemote.OnServerEvent:Fire(miner,"Hit",candidate)
-assert(attrs.Bag==1 and attrs.SurveyKey=="" and attrs.Status:find("희귀") and breaks==1 and pickups==1)
+local hits = math.ceil(candidate:GetAttribute("MaxHealth")/rules.miningPower(rules.newProfile(records.player_1)))
+for index=1,hits do
+	now+=.4
+	mineRemote.OnServerEvent:Fire(miner,"Hit",candidate)
+	if index<hits then assert(attrs.Bag==0 and candidate:GetAttribute("Health")<candidate:GetAttribute("MaxHealth")) end
+end
+assert(strikes==hits-1 and attrs.Bag==1 and attrs.SurveyKey=="" and attrs.Status:find("희귀") and breaks==1 and pickups==1)
 now+=.4
 mineRemote.OnServerEvent:Fire(miner,"Hit",candidate)
 assert(attrs.Bag==1 and breaks==1)
@@ -307,4 +358,4 @@ mineRemote.OnServerEvent:Fire(veteran,"Beacon")
 assert(veteranRoot.Position.Z==17 and not veteranAttrs.HasBeacon)
 players.PlayerRemoving:Fire(veteran)
 players.PlayerRemoving:Fire(idle)
-print("Verified shared digging, five-player admission, owner-only storage, plot reuse, NPC rebirth checks, and saved bonuses.")
+print("Verified shared digging, five-player admission, owner-only plots and training, timed workouts, equipment upgrades, saved stats and rebirth.")

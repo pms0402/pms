@@ -137,15 +137,23 @@ local function updateHud(player, profile)
 	player:SetAttribute("Tokens", profile.tokens)
 	player:SetAttribute("AuraCost", Rules.AURA_PRICE)
 	if Config.training then
-		local training = Rules.training(profile)
-		player:SetAttribute("StrengthLine", ("근력 Lv.%d · 타격 %d · 채굴 %d/%d"):format(
-			training.strength, Rules.miningPower(profile), profile.strengthXp, 24 * training.strength ^ 2
-		))
-		player:SetAttribute("HaulingLine", ("운반 Lv.%d · 가방 +%d칸 · 판매 %d/%d"):format(
-			training.hauling, (training.hauling - 1) * 2, profile.haulingXp, 32 * training.hauling ^ 2
-		))
-		player:SetAttribute("AppraisalLine", ("감정 Lv.%d · 비취 개당 +%d코인 · 희귀 %d/%d"):format(
-			training.appraisal, Rules.appraisedValue(profile, 9) - 9, profile.appraisalXp, 6 * training.appraisal ^ 2
+		local speed = Rules.walkSpeed(profile)
+		local character = player.Character
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		if humanoid then humanoid.WalkSpeed = speed end
+		for key, exercise in Rules.exercises do
+			local level = profile[exercise.levelKey]
+			local xp = profile[exercise.xpKey]
+			local stat = Rules.trainingLevel(xp, exercise.goal)
+			local benefit = key == "Treadmill" and ("이속 %.1f"):format(speed) or ("가방 +%d칸"):format((stat-1)*2)
+			player:SetAttribute(key == "Treadmill" and "FitnessLine" or "HaulingLine", ("%s Lv.%d · %s · %d/%d XP"):format(
+				exercise.stat, stat, benefit, xp, exercise.goal * stat ^ 2
+			))
+			local price = Rules.equipmentPrice(profile, key)
+			plots:updateEquipment(player, key, level, Rules.equipmentXp(level), price and Money.format(price))
+		end
+		player:SetAttribute("StrengthLine", ("곡괭이 타격 %d · 비취 개당 %d코인"):format(
+			Rules.miningPower(profile), Rules.appraisedValue(profile, Config.items[1].value)
 		))
 	end
 
@@ -340,6 +348,9 @@ local function addPlayer(player)
 				return
 			end
 			character:PivotTo(site.Arrival.CFrame + Vector3.new(0, 3, 0))
+			local humanoid = character:FindFirstChildOfClass("Humanoid")
+			if humanoid then humanoid.WalkSpeed = Rules.walkSpeed(entry.profile) end
+			entry.workout = nil
 			player:SetAttribute("MineFloor", 1)
 			player:SetAttribute("DigMeters", 0)
 			player:SetAttribute("SurveyKey", "")
@@ -420,7 +431,32 @@ local function activeCharacter(player)
 	local root = character and character:FindFirstChild("HumanoidRootPart")
 	local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 	if root and humanoid and humanoid.Health > 0 then
-		return character, root
+		return character, root, humanoid
+	end
+end
+
+local function beginWorkout(prompt, player)
+	local entry = entries[player]
+	local character, root, humanoid = activeCharacter(player)
+	local key = prompt:GetAttribute("Exercise")
+	local exercise = Rules.exercises[key]
+	if not entry or not entry.profile or entry.closing or not root or not exercise
+		or entry.profile[exercise.levelKey] == 0 or not plots:owns(player, prompt.Parent:GetAttribute("PlotSlot"))
+		or (root.Position - prompt.Parent.Position).Magnitude > prompt.MaxActivationDistance + 1 then
+		return
+	end
+	local now = workspace:GetServerTimeNow()
+	if now < (entry.nextWorkout or 0) then return end
+	entry.workout = {prompt = prompt, character = character, started = now}
+	local height = math.max(3, humanoid.HipHeight + root.Size.Y * .5)
+	character:PivotTo(prompt.Parent.CFrame + Vector3.new(0, height, 0))
+end
+
+local function cancelWorkout(prompt, player)
+	local entry = entries[player]
+	local workout = entry and entry.workout
+	if workout and workout.prompt == prompt and workspace:GetServerTimeNow() - workout.started < prompt.HoldDuration - .1 then
+		entry.workout = nil
 	end
 end
 
@@ -733,7 +769,31 @@ local function handle(prompt, player)
 	if Config.industry then
 		Works.advance(profile, Config, os.time(), false)
 	end
-	if action == "PlotSocket" or action == "PlotMine" then
+	if action == "Train" or action == "BuyExercise" then
+		if not plots:owns(player, prompt.Parent:GetAttribute("PlotSlot")) then
+			message(player, "B로 돌아가 내 작업장의 운동기구를 사용하세요.")
+			return
+		end
+		local key = prompt:GetAttribute("Exercise")
+		local exercise = Rules.exercises[key]
+		if not exercise then return end
+		if action == "BuyExercise" then
+			entry.workout = nil
+			message(player, Rules.buyEquipment(profile, key))
+		else
+			local workout = entry.workout
+			entry.workout = nil
+			if not workout or workout.prompt ~= prompt or workout.character ~= character then return end
+			local elapsed = now - workout.started
+			local offset = root.Position - prompt.Parent.Position
+			if elapsed < prompt.HoldDuration - .1 or elapsed > prompt.HoldDuration + 1.5
+				or Vector3.new(offset.X, 0, offset.Z).Magnitude > 2 or math.abs(offset.Y - 3) > 2 then
+				return
+			end
+			entry.nextWorkout = now + .35
+			message(player, Rules.train(profile, key))
+		end
+	elseif action == "PlotSocket" or action == "PlotMine" then
 		if not plots:owns(player,prompt.Parent:GetAttribute("PlotSlot")) then
 			message(player,"다른 광부의 작업장이에요. B로 내 작업장에 갈 수 있어요.")
 			return
@@ -779,7 +839,7 @@ local function handle(prompt, player)
 		end
 		message(player, ok and Works.socket(profile, Config, tier, Rules.capacity(profile)) or failure)
 	elseif action == "Sell" then
-		message(player, Rules.sell(profile, Config.training))
+		message(player, Rules.sell(profile))
 	elseif action == "Upgrade" then
 		message(player, Rules.upgrade(profile, Config.gear, Config))
 	elseif action == "EarnAura" then
@@ -827,6 +887,10 @@ end
 local function bindPrompt(instance)
 	if instance:IsA("ProximityPrompt") then
 		local prompt = instance
+		if prompt:GetAttribute("Action") == "Train" then
+			prompt.PromptButtonHoldBegan:Connect(function(player) beginWorkout(prompt, player) end)
+			prompt.PromptButtonHoldEnded:Connect(function(player) cancelWorkout(prompt, player) end)
+		end
 		if prompt:GetAttribute("Action") == "Supporter" then
 			prompt.Parent.Transparency = passId > 0 and 0 or 1
 			prompt.Enabled = passId > 0

@@ -1,7 +1,7 @@
 local player = game:GetService("Players").LocalPlayer
 local panel = script.Parent.Panel
 local playtime = panel:FindFirstChild("Playtime")
-local strength = panel:FindFirstChild("Strength")
+local fitness = panel:FindFirstChild("Fitness")
 local rankToggle = script.Parent:FindFirstChild("RankToggle")
 if rankToggle then
 	local rank = script.Parent.RankBoard
@@ -19,7 +19,7 @@ end
 local details = panel.DetailsToggle
 local expanded = false
 local function arrange()
-	for _, name in {"Upgrade","Order","Expedition","Playtime","PlaytimeReward","Strength","Hauling","Appraisal"} do
+	for _, name in {"Upgrade","Order","Expedition","Playtime","PlaytimeReward","Fitness","Hauling","Strength"} do
 		local item = panel:FindFirstChild(name)
 		if item then item.Visible = expanded end
 	end
@@ -62,10 +62,10 @@ local function draw()
 		player:GetAttribute("DigRecord") or 0, player:GetAttribute("ExpeditionLine") or ""
 	)
 	panel.Status.Text = player:GetAttribute("Status") or "불러오는 중…"
-	if strength then
-		strength.Text = player:GetAttribute("StrengthLine") or ""
+	if fitness then
+		fitness.Text = player:GetAttribute("FitnessLine") or ""
 		panel.Hauling.Text = player:GetAttribute("HaulingLine") or ""
-		panel.Appraisal.Text = player:GetAttribute("AppraisalLine") or ""
+		panel.Strength.Text = player:GetAttribute("StrengthLine") or ""
 	end
 	if playtime then
 		playtime.Text = player:GetAttribute("PlaytimeLine") or ""
@@ -75,7 +75,7 @@ end
 
 for _, attribute in {
 	"CoinsText", "Bag", "Capacity", "Level", "DigMeters", "DigRecord", "MineObjective", "MineObjectiveDetail", "Tuning", "Tokens", "AuraCost",
-	"UpgradeLine", "OwnsSupporter", "OrderLine", "ExpeditionLine", "Status", "PlaytimeLine", "PlaytimeReward", "Rebirths", "StrengthLine", "HaulingLine", "AppraisalLine",
+	"UpgradeLine", "OwnsSupporter", "OrderLine", "ExpeditionLine", "Status", "PlaytimeLine", "PlaytimeReward", "Rebirths", "StrengthLine", "HaulingLine", "FitnessLine",
 } do
 	player:GetAttributeChangedSignal(attribute):Connect(draw)
 end

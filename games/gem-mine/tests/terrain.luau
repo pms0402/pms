@@ -25,6 +25,15 @@ assert(exposed.Size.Y==6 and exposed.CanCollide)
 local below=dig.key(5,2,9)
 assert(terrain.byKey[below]==nil)
 local hp=exposed:GetAttribute("MaxHealth")
+assert(hp==8)
+local deepestOre = 0
+for row = 31, dig.rowCount do
+	for x = 1, dig.width do
+		local block = dig.describe(x,row,5,7)
+		if block.ore then deepestOre = math.max(deepestOre, block.hardness) end
+	end
+end
+assert(deepestOre>=70)
 assert(terrain:hit(exposed,1,true)=="Hit")
 assert(exposed:GetAttribute("Health")==hp-1 and terrain.byKey[below]==nil)
 assert(terrain:hit(exposed,99,false)=="Full")

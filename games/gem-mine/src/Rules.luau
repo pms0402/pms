@@ -4,11 +4,18 @@ local Works = script.Parent.MineWorks and require(script.Parent.MineWorks)
 local Rules = {}
 
 local upgradePrices = {40, 105, 240, 480}
+local pickaxePower = {1, 3, 6, 10, 15}
 local MAX_BALANCE = 1000000000000
 local MAX_COUNTER = 9007199254740990
+local MAX_EQUIPMENT = 1000
+local equipmentPriceSteps = {150, 240, 350, 500, 700}
 
 Rules.AURA_PRICE = 160
 Rules.EXPEDITION_LEVEL = #upgradePrices + 1
+Rules.exercises = {
+	Treadmill = {name = "러닝머신", stat = "달리기", levelKey = "treadmillLevel", xpKey = "fitnessXp", goal = 28, price = 60},
+	SquatRack = {name = "스쿼트 랙", stat = "운반", levelKey = "rackLevel", xpKey = "haulingXp", goal = 32, price = 75},
+}
 
 local function whole(value, minimum, maximum)
 	if type(value) ~= "number" or value ~= value then
@@ -37,21 +44,70 @@ function Rules.trainingLevel(xp, base)
 	return 1 + math.floor(math.sqrt(xp / base))
 end
 
-function Rules.training(profile)
-	return {
-		strength = Rules.trainingLevel(profile.strengthXp, 24),
-		hauling = Rules.trainingLevel(profile.haulingXp, 32),
-		appraisal = Rules.trainingLevel(profile.appraisalXp, 6),
-	}
+function Rules.equipmentXp(level)
+	return 6 + level ^ 2
+end
+
+function Rules.equipmentPrice(profile, key)
+	local exercise = Rules.exercises[key]
+	local level = profile[exercise.levelKey]
+	if level == 0 then
+		return Money.read(exercise.price)
+	elseif level < MAX_EQUIPMENT then
+		local step = (level - 1) % #equipmentPriceSteps + 1
+		local price = equipmentPriceSteps[step] * exercise.price / 60
+		return Money.shift(price, math.floor((level - 1) / #equipmentPriceSteps))
+	end
+end
+
+function Rules.buyEquipment(profile, key)
+	local exercise = Rules.exercises[key]
+	local price = Rules.equipmentPrice(profile, key)
+	if not price then
+		return exercise.name .. "의 최고 단계예요."
+	end
+	if Money.compare(profile.coins, price) < 0 then
+		return ("%s까지 %s코인 더 필요해요."):format(exercise.name, Money.format(Money.subtract(price, profile.coins)))
+	end
+	profile.coins = Money.subtract(profile.coins, price)
+	profile[exercise.levelKey] += 1
+	local level = profile[exercise.levelKey]
+	return ("%s Lv.%d · 운동 1회당 %d XP"):format(exercise.name, level, Rules.equipmentXp(level))
+end
+
+function Rules.train(profile, key)
+	local exercise = Rules.exercises[key]
+	local level = profile[exercise.levelKey]
+	if level == 0 then
+		return "R을 길게 눌러 운동기구부터 구입하세요."
+	end
+	local xp = Rules.equipmentXp(level)
+	local oldLevel = Rules.trainingLevel(profile[exercise.xpKey], exercise.goal)
+	profile[exercise.xpKey] = math.min(MAX_BALANCE, profile[exercise.xpKey] + xp)
+	local newLevel = Rules.trainingLevel(profile[exercise.xpKey], exercise.goal)
+	if newLevel > oldLevel then
+		if key == "Treadmill" then
+			return ("달리기 Lv.%d · 이동속도 %.1f"):format(newLevel, Rules.walkSpeed(profile))
+		end
+		return ("운반 Lv.%d · 가방 %d칸"):format(newLevel, Rules.capacity(profile))
+	end
+	return ("%s +%d XP · 다음 레벨까지 %d XP"):format(
+		exercise.stat, xp, exercise.goal * newLevel ^ 2 - profile[exercise.xpKey]
+	)
+end
+
+function Rules.walkSpeed(profile)
+	local levels = Rules.trainingLevel(profile.fitnessXp, Rules.exercises.Treadmill.goal) - 1
+	return 16 + 12 * levels / (levels + 12)
 end
 
 function Rules.capacity(profile)
-	local hauling = Rules.trainingLevel(profile.haulingXp or 0, 32)
+	local hauling = Rules.trainingLevel(profile.haulingXp or 0, Rules.exercises.SquatRack.goal)
 	return 9 + (profile.level - 1) * 5 + (hauling - 1) * 2
 end
 
 function Rules.miningPower(profile)
-	return profile.level + Rules.trainingLevel(profile.strengthXp or 0, 24) - 1 + (profile.rebirths or 0)
+	return pickaxePower[profile.level] + Rules.trainingLevel(profile.strengthXp or 0, 24) - 1 + (profile.rebirths or 0)
 end
 
 function Rules.appraisedValue(profile, base)
@@ -77,6 +133,9 @@ function Rules.newProfile(saved)
 		tuning = 0,
 		strengthXp = whole(saved.strengthXp, 0, MAX_BALANCE),
 		haulingXp = whole(saved.haulingXp, 0, MAX_BALANCE),
+		fitnessXp = whole(saved.fitnessXp, 0, MAX_BALANCE),
+		treadmillLevel = whole(saved.treadmillLevel, 0, MAX_EQUIPMENT),
+		rackLevel = whole(saved.rackLevel, 0, MAX_EQUIPMENT),
 		appraisalXp = whole(saved.appraisalXp, 0, MAX_BALANCE),
 	}
 	local oldDepth = profile.rebirths == 0 and profile.deepestMeters or 0
@@ -177,7 +236,6 @@ local function collect(config, profile, tier, item, amount, rare)
 		Works.track(profile, tier, amount, unit, rare)
 	end
 	if config.training then
-		profile.strengthXp = math.min(MAX_BALANCE, profile.strengthXp + 1)
 		if rare then
 			profile.appraisalXp = math.min(MAX_BALANCE, profile.appraisalXp + tier)
 		end
@@ -226,18 +284,14 @@ function Rules.harvestBlock(config, profile, block, scanned)
 	local payout = Money.read(block.layer * 2 - 1)
 	profile.bag += 1
 	profile.value = Money.add(profile.value, payout)
-	profile.strengthXp = math.min(MAX_BALANCE, profile.strengthXp + 1)
 	return ("%s +1 · 판매가 %s 코인"):format(block.name, Money.format(payout))
 end
 
-function Rules.sell(profile, training)
+function Rules.sell(profile)
 	if profile.bag == 0 then
 		return "가방에 팔 물건이 없어요."
 	end
 	local earned = Rebirth.sales(profile, profile.value)
-	if training then
-		profile.haulingXp = math.min(MAX_BALANCE, profile.haulingXp + profile.bag)
-	end
 	profile.bag = 0
 	profile.value = "0"
 	if profile.works then

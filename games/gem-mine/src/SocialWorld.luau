@@ -135,6 +135,7 @@ local function build(ctx, world)
 	} do
 		trim(drill,pieces[1],C.new(pieces[2],pieces[3],-1.12),V.new(pieces[4],pieces[5],.78),pieces[6],Enum.Material.Metal,false).Transparency=1
 	end
+	require("./TrainingWorld")(ctx,template)
 
 	for index=1,layout.capacity do
 		local x,z=layout.slot(index)
@@ -144,6 +145,10 @@ local function build(ctx, world)
 		site:SetAttribute("OwnerUserId",0)
 		site.PlotSocket:SetAttribute("PlotSlot",index)
 		site.MineGate:SetAttribute("PlotSlot",index)
+		for _, key in {"Treadmill","SquatRack"} do
+			site[key].Stand:SetAttribute("PlotSlot",index)
+			site[key].Terminal:SetAttribute("PlotSlot",index)
+		end
 		local location=V.new(x,.19,z)
 		local placement=C.lookAt(location,V.new(0,.19,center))
 		for _, piece in ipairs(site:GetDescendants()) do

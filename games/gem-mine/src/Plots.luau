@@ -54,12 +54,35 @@ function Plots:update(player, hasDrill)
 	end
 end
 
+function Plots:updateEquipment(player, key, level, xp, price)
+	local site = self:site(player)
+	if not site then return end
+	local machine = site[key]
+	if machine:GetAttribute("EquipmentLevel") == level then return end
+	machine:SetAttribute("EquipmentLevel", level)
+	for _, piece in machine.Equipment:GetChildren() do
+		piece.Transparency = level >= (piece:GetAttribute("MinEquipmentLevel") or 1) and 0 or 1
+	end
+	local lightColors = {"9ABF9C", "79D5C7", "7AC6F1", "C1A4F1", "F6C777"}
+	machine.Equipment.LevelLight.Color = Color3.fromHex(lightColors[math.clamp(level, 1, #lightColors)])
+	machine.Stand.Interact.Enabled = level > 0
+	local terminal = machine.Terminal
+	local benefit = key == "Treadmill" and "이동속도 훈련" or "가방 용량 훈련"
+	terminal.Sign.SignPanel.Details.Text = level > 0 and ("Lv.%d · 회당 %d XP"):format(level, xp) or benefit
+	terminal.Interact.Enabled = price ~= nil
+	if price then
+		terminal.Interact.ActionText = ("%s · %s코인"):format(level > 0 and "강화" or "구입", price)
+	end
+end
+
 function Plots:release(player)
 	local plot = self.byUser[player]
 	if not plot then
 		return
 	end
 	self:update(player, false)
+	self:updateEquipment(player, "Treadmill", 0, 0, "60")
+	self:updateEquipment(player, "SquatRack", 0, 0, "75")
 	self.occupied[plot.index] = nil
 	self.byUser[player] = nil
 	plot.site:SetAttribute("OwnerUserId", 0)
