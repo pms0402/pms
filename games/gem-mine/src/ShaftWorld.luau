@@ -22,8 +22,38 @@ local function build(ctx, world)
 		rock("EastMiddle",edge+1,top-(span-gap)/2,center,2,span-gap,16,palette[2],Enum.Material.Rock)
 		if gap > 0 then
 			rock("AdjoiningLanding",edge+2.1,top-span-1,center,4.4,2,16,palette[2])
-			local marker = rock("DepthMarker",edge+2.2,top-span+1.2,center-7.3,1.1,2.2,.5,"DAB275",Enum.Material.Wood)
-			sign(marker,("%dm · %d층"):format(tier*50,tier+1),"갱도 시설은 오른쪽으로","FFD09D")
+			local gate = new("Model","DepthGate"..tier,shaft)
+			local baseY = top-span
+			local accent = ctx.crystal.palettes[tier+1]
+			local function fixture(name, x, y, z, size, hex, material)
+				return part(gate,name,V.new(edge+x,baseY+y,center+z),size,hex,{
+					Material=material or Enum.Material.Metal,CanCollide=false,CanQuery=false,CanTouch=false,
+				})
+			end
+			for _, side in {-1,1} do
+				local z = side*7.36
+				fixture("Sill",2.35,.21,z,V.new(3.45,.42,1.18),"303E42",Enum.Material.DiamondPlate)
+				fixture("Jamb",1.05,4.35,z,V.new(1.4,8.55,.92),"34454D")
+				fixture("ColorInlay",.32,4.52,z,V.new(.14,5.54,.24),accent.body)
+				local beacon = fixture("PortalSconce",.42,6.81,z,V.new(.44,.49,.62),accent.light,Enum.Material.Neon)
+				new("PointLight","GateLight",beacon,{Range=15,Brightness=.92,Color=ctx.color(accent.light)})
+				for step = 1,4 do
+					fixture("GuidePip",step*.9,.032,side*5.83,V.new(.6,.06,.27),accent.light,Enum.Material.Neon)
+				end
+			end
+			fixture("PortalCrossbar",1.05,8.98,0,V.new(1.68,.95,15.61),"30434B")
+			local plaque = fixture("DepthPlate",.12,8.72,0,V.new(10.48,1.42,.29),"242F35")
+			plaque.CFrame *= C.Angles(0,math.pi*.5,0)
+			local face = new("SurfaceGui","DepthSign",plaque,{
+				Face=Enum.NormalId.Front,SizingMode=Enum.SurfaceGuiSizingMode.FixedSize,
+				CanvasSize=ctx.Vector2.new(560,76),LightInfluence=0,MaxDistance=54,
+			})
+			local name = tier == 1 and "자수정 갱도" or "태양석 심층"
+			new("TextLabel","Level",face,{
+				Size=ctx.UDim2.fromScale(1,1),BackgroundTransparency=1,
+				Text=("%dm   /   %s"):format(tier*50,name),TextColor3=ctx.color(accent.tip),
+				TextSize=49,FontFace=ctx.Font.new("rbxasset://fonts/families/BuilderSans.json",Enum.FontWeight.Bold,Enum.FontStyle.Normal),
+			})
 		end
 	end
 	rock("BottomBedrock",0,-span*3-2,center,width+4,4,width+4,"372D2B",Enum.Material.Basalt)

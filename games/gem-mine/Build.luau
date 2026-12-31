@@ -186,7 +186,7 @@ local function buildWorld(model, config)
 	part(world,"CampGround",Vector3.new(0,-.29,0),Vector3.new(76,.55,66),"766957",{Material=Enum.Material.Ground})
 	local context={
 		new=new,part=part,sign=sign,prompt=addPrompt,Vector3=Vector3,CFrame=CFrame,Enum=Enum,color=color,dig=dig,layout=layout,
-		Instance=roblox.Instance,Color3=Color3,crystal=crystal,
+		Instance=roblox.Instance,Color3=Color3,Font=roblox.Font,Vector2=roblox.Vector2,UDim2=UDim2,crystal=crystal,
 	}
 	require("./src/QuarryArt")(context,world)
 	part(world,"Trail",Vector3.new(0,.03,-4.2),Vector3.new(10.8,.07,55),"A2937C",{Material=Enum.Material.Cobblestone,CanCollide=false,CanQuery=false})
@@ -353,6 +353,12 @@ new("LocalScript", "RebirthHud", model:GetService("StarterGui").ProgressHud, {
 })
 new("LocalScript", "DigHud", model:GetService("StarterGui").ProgressHud, {
 	Source = fs.readFile(source .. "DigHud.luau"),
+})
+new("ModuleScript", "PickaxeArt", model:GetService("StarterGui").ProgressHud, {
+	Source = fs.readFile(source .. "PickaxeArt.luau"),
+})
+new("LocalScript", "MineLighting", model:GetService("StarterGui").ProgressHud, {
+	Source = fs.readFile(source .. "MineLighting.luau"),
 })
 new("LocalScript", "TrainingPose", model:GetService("StarterGui").ProgressHud, {
 	Source = fs.readFile(source .. "TrainingPose.luau"),

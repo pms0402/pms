@@ -668,10 +668,12 @@ local function useDig(player, command, target, point)
 		return
 	end
 	local amount = Rules.blockAmount(Config, profile, block)
-	local where, hue = target.Position, target.Color
+	local where = ray.Position or aim
+	local hue = target:GetAttribute("OreTint") or target.Color
+	local normal = ray.Normal or Vector3.yAxis
 	local outcome = terrain:hit(target, Rules.miningPower(profile), profile.bag + amount <= Rules.capacity(profile))
 	if outcome == "Hit" then
-		digRemote:FireClient(player,"Strike",ray.Position or aim,hue)
+		digRemote:FireClient(player,"Strike",where,hue,block.ore,normal)
 	elseif outcome == "Full" then
 		message(player, "가방이 가득 찼어요. T로 지상 판매대에 돌아가세요.")
 	elseif outcome == "Broken" then
@@ -680,8 +682,8 @@ local function useDig(player, command, target, point)
 		message(player, Rules.harvestBlock(Config, profile, block, marked))
 		if marked then clearSurvey(player, entry) end
 		updateHud(player, profile)
-		digRemote:FireAllClients("Break", where, hue, block.ore)
-		digRemote:FireClient(player,"Loot",name,amount,block.ore)
+		digRemote:FireAllClients("Break",where,hue,block.ore,normal,block.rare or marked)
+		digRemote:FireClient(player,"Loot",name,amount,block.ore,hue,block.rare or marked)
 	end
 end
 

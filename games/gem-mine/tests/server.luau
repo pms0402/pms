@@ -51,6 +51,7 @@ local rebirthRemote = {
 	end,
 }
 local breaks, strikes, pickups = 0, 0, 0
+local fracture
 mineRemote.FireClient = function(_,_,event)
 	if event=="Strike" then
 		strikes+=1
@@ -58,9 +59,10 @@ mineRemote.FireClient = function(_,_,event)
 		pickups+=1
 	end
 end
-mineRemote.FireAllClients = function(_, command)
+mineRemote.FireAllClients = function(_, command, point, tint, ore, normal, rare)
 	assert(command=="Break")
 	breaks += 1
+	fracture = {point=point,tint=tint,ore=ore,normal=normal,rare=rare}
 end
 local replicated = {}
 local remote = {
@@ -313,6 +315,7 @@ local candidate=selected
 root.Position=candidate.Position+roblox.Vector3.new(0,5,0)
 selected=candidate.Above.MineralFacet
 local impact=selected.CFrame.Position
+local tint=candidate:GetAttribute("OreTint")
 assert(impact.Y > candidate.Position.Y + dig.cell*.5 + .11)
 local hits = math.ceil(candidate:GetAttribute("MaxHealth")/rules.miningPower(rules.newProfile(records.player_1)))
 for index=1,hits do
@@ -322,6 +325,8 @@ for index=1,hits do
 	if index<hits then assert(attrs.Bag==0 and candidate:GetAttribute("Health")<candidate:GetAttribute("MaxHealth")) end
 end
 assert(strikes==hits-1 and attrs.Bag==1 and attrs.SurveyKey=="" and attrs.Status:find("희귀") and breaks==1 and pickups==1)
+assert(fracture.point==impact and fracture.tint==tint and fracture.normal==roblox.Vector3.yAxis)
+assert(fracture.ore and fracture.rare)
 now+=.4
 mineRemote.OnServerEvent:Fire(miner,"Hit",candidate)
 assert(attrs.Bag==1 and breaks==1)

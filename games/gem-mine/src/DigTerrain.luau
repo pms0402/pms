@@ -71,6 +71,10 @@ function Terrain:spawn(x, row, z)
 	part:SetAttribute("Health", block.hardness)
 	part:SetAttribute("BlockFloor", block.layer)
 	part:SetAttribute("IsOre", block.ore)
+	if block.ore then
+		local palette = Crystal.palettes[block.tier]
+		part:SetAttribute("OreTint", Color3.fromHex(block.rare and palette.tip or palette.body))
+	end
 	block.x, block.row, block.z = x,row,z
 	block.key, block.health = key,block.hardness
 

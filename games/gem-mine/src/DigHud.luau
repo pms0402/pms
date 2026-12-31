@@ -9,6 +9,7 @@ local player = Players.LocalPlayer
 local remote = Replicated:WaitForChild("GemMineDig")
 local mine = workspace:WaitForChild("GrindWorld"):WaitForChild("Excavation"):WaitForChild("Blocks")
 local screen = script.Parent
+local Pickaxe = require(screen:WaitForChild("PickaxeArt"))
 local linen = Color3.fromRGB(245, 232, 204)
 local gold = Color3.fromRGB(238, 183, 108)
 local ash = Color3.fromRGB(37, 32, 27)
@@ -33,12 +34,21 @@ local function round(owner, radius)
 end
 local targetBox = create("Frame","FocusedBlock",screen,{
 	AnchorPoint=Vector2.new(.5,0),Position=UDim2.new(.5,0,.5,42),
-	Size=UDim2.fromOffset(198,48),BackgroundColor3=ash,BackgroundTransparency=.13,BorderSizePixel=0,Visible=false,
+	Size=UDim2.fromOffset(234,49),BackgroundColor3=Color3.fromRGB(24,34,39),
+	BackgroundTransparency=.11,BorderSizePixel=0,Visible=false,
 })
-round(targetBox,8)
-local targetLabel = text(targetBox,"Material",UDim2.new(1,-8,0,25),UDim2.fromOffset(4,3),"",14)
+round(targetBox,7)
+local rim = create("UIStroke","MetalRim",targetBox,{Thickness=1,Transparency=.45,Color=gold})
+local accent = create("Frame","OreSwatch",targetBox,{
+	Size=UDim2.fromOffset(6,6),Position=UDim2.fromOffset(13,14),
+	Rotation=45,BackgroundColor3=gold,BorderSizePixel=0,
+})
+local targetLabel = text(targetBox,"Material",UDim2.new(1,-94,0,24),UDim2.fromOffset(26,5),"",14)
+targetLabel.TextXAlignment = Enum.TextXAlignment.Left
+local targetHealth = text(targetBox,"Durability",UDim2.fromOffset(62,24),UDim2.new(1,-73,0,5),"",12)
+targetHealth.TextXAlignment = Enum.TextXAlignment.Right
 local gauge = create("Frame","IntegrityTrack",targetBox,{
-	Size=UDim2.new(1,-20,0,5),Position=UDim2.fromOffset(10,34),BackgroundColor3=Color3.fromRGB(97,80,63),
+	Size=UDim2.new(1,-24,0,6),Position=UDim2.fromOffset(12,33),BackgroundColor3=Color3.fromRGB(58,69,72),
 	BorderSizePixel=0,ClipsDescendants=true,
 })
 round(gauge,3)
@@ -46,6 +56,12 @@ local fill=create("Frame","Integrity",gauge,{
 	Size=UDim2.fromScale(1,1),BackgroundColor3=gold,BorderSizePixel=0,
 })
 round(fill,3)
+for section = 1,3 do
+	create("Frame","GaugeTick",gauge,{
+		Position=UDim2.fromScale(section*.25,0),Size=UDim2.new(0,1,1,0),
+		BackgroundColor3=targetBox.BackgroundColor3,BackgroundTransparency=.25,BorderSizePixel=0,ZIndex=2,
+	})
+end
 
 local pickup=text(screen,"PickupPopup",UDim2.fromOffset(210,28),UDim2.new(.5,0,.5,-38),"",17)
 pickup.AnchorPoint=Vector2.new(.5,.5)
@@ -93,54 +109,23 @@ local holding=false
 local pickaxeMotor
 local swingTween
 local tool
-local toolColors={
-	Color3.fromRGB(111,104,91),Color3.fromRGB(164,178,172),Color3.fromRGB(122,187,189),
-	Color3.fromRGB(211,164,93),Color3.fromRGB(212,153,204),
-}
+local rest=CFrame.new(.13,-.16,-.14)*CFrame.Angles(math.rad(65),0,math.rad(-12))
 local function stylePickaxe()
-	if not tool or not tool.Parent then return end
-	local level=math.clamp(player:GetAttribute("Level") or 1,1,#toolColors)
-	for _, part in ipairs(tool:GetChildren()) do
-		if part.Name=="ForgedHead" or part.Name=="PickTip" then
-			part.Color=toolColors[level]
-			part.Material=level==1 and Enum.Material.Slate or Enum.Material.Metal
-		end
-	end
+	if tool and tool.Parent then Pickaxe.style(tool,player:GetAttribute("Level") or 1) end
 end
 player:GetAttributeChangedSignal("Level"):Connect(stylePickaxe)
 
 local function attachPickaxe(character)
 	pickaxeMotor=nil
-	local hand=character:FindFirstChild("RightHand") or character:WaitForChild("RightHand",2) or character:FindFirstChild("Right Arm")
+	local hand=character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm")
+		or character:WaitForChild("RightHand",2)
 	if not hand or player.Character~=character then return end
-	local item=create("Model","LocalPickaxe",character,{})
-	tool=item
-	local handle=create("Part","HickoryHandle",item,{
-		Size=Vector3.new(.17,1.84,.19),Color=Color3.fromRGB(151,100,62),Material=Enum.Material.Wood,
-		Massless=true,CanCollide=false,CanQuery=false,CanTouch=false,CFrame=hand.CFrame,
-	})
-	local head=create("Part","ForgedHead",item,{
-		Size=Vector3.new(1.24,.2,.28),Color=Color3.fromRGB(153,164,163),Material=Enum.Material.Metal,
-		Massless=true,CanCollide=false,CanQuery=false,CanTouch=false,CFrame=handle.CFrame*CFrame.new(.14,.85,0),
-	})
-	create("WeldConstraint","HeadJoint",head,{Part0=handle,Part1=head})
-	for _, dir in {-1,1} do
-		local tip=create("WedgePart","PickTip",item,{
-			Size=Vector3.new(.29,.24,.3),Color=head.Color,Material=Enum.Material.Metal,
-			Massless=true,CanCollide=false,CanQuery=false,CanTouch=false,
-			CFrame=head.CFrame*CFrame.new(dir*.62,.025,0)*CFrame.Angles(0,dir*math.pi*.5,0),
-		})
-		create("WeldConstraint","TipJoint",tip,{Part0=head,Part1=tip})
-	end
-	pickaxeMotor=create("Motor6D","PickGrip",hand,{
-		Part0=hand,Part1=handle,C0=CFrame.new(.13,-.16,-.14)*CFrame.Angles(math.rad(65),0,math.rad(-12)),
-	})
+	tool,pickaxeMotor=Pickaxe.attach(character,hand,rest)
 	stylePickaxe()
 end
 player.CharacterAdded:Connect(function(character) task.spawn(attachPickaxe,character) end)
 if player.Character then task.spawn(attachPickaxe,player.Character) end
 
-local rest=CFrame.new(.13,-.16,-.14)*CFrame.Angles(math.rad(65),0,math.rad(-12))
 local function swing()
 	local now=os.clock()
 	if not focused or focused.Parent~=mine or now-lastSwing<.29 then return end
@@ -149,9 +134,17 @@ local function swing()
 	local handle=pickaxeMotor
 	if not handle then return end
 	if swingTween then swingTween:Cancel() end
-	handle.C0=rest*CFrame.Angles(math.rad(-70),0,.34)
-	swingTween=TweenService:Create(handle,TweenInfo.new(.21,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{C0=rest})
-	swingTween:Play()
+	handle.C0=rest*CFrame.Angles(math.rad(-62),0,.28)
+	local strike = TweenService:Create(handle,TweenInfo.new(.095,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{
+		C0=rest*CFrame.Angles(math.rad(29),0,-.18),
+	})
+	swingTween=strike
+	strike.Completed:Once(function(playback)
+		if playback~=Enum.PlaybackState.Completed or pickaxeMotor~=handle or swingTween~=strike then return end
+		swingTween=TweenService:Create(handle,TweenInfo.new(.14,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{C0=rest})
+		swingTween:Play()
+	end)
+	strike:Play()
 end
 
 local function recall()
@@ -206,7 +199,7 @@ refreshSignal()
 
 local FX=create("Folder","LocalMiningEffects",workspace,{})
 local hitUntil=0
-remote.OnClientEvent:Connect(function(action, value, auxiliary, ore)
+remote.OnClientEvent:Connect(function(action, value, auxiliary, ore, detail, rare)
 	if action=="Loot" then
 		popupVersion+=1
 		local id=popupVersion
@@ -214,7 +207,7 @@ remote.OnClientEvent:Connect(function(action, value, auxiliary, ore)
 		pickup.Visible=true
 		pickup.Position=UDim2.new(.5,0,.5,-39)
 		pickup.Text=("%s  +%d"):format(value,auxiliary)
-		pickup.TextColor3=ore and Color3.fromRGB(180,242,185) or linen
+		pickup.TextColor3=rare and gold or (ore and detail:Lerp(linen,.28) or linen)
 		pickup.TextTransparency=0
 		pickup.TextStrokeTransparency=.46
 		task.delay(.55,function()
@@ -229,26 +222,43 @@ remote.OnClientEvent:Connect(function(action, value, auxiliary, ore)
 	if action~="Break" and action~="Strike" then return end
 	local camera=workspace.CurrentCamera
 	if not camera or (camera.CFrame.Position-value).Magnitude>85 then return end
+	if #FX:GetChildren() >= 115 then return end
 	local final=action=="Break"
 	if not final then hitUntil=os.clock()+.14 end
-	for _=1,final and (ore and 8 or 5) or 4 do
+	local normal = detail or Vector3.yAxis
+	local origin = value + normal*.095
+	for index=1,final and (rare and 13 or ore and 9 or 6) or 4 do
 		local random=math.random()
-		local spread=final and 2.2 or .55
-		local size=final and (.27+random*.24) or (.11+random*.16)
-		local initial=value+Vector3.new((math.random()-.5)*spread,(math.random()-.5)*spread,(math.random()-.5)*spread)
-		local chip=create("Part","Chip",FX,{
-			CFrame=CFrame.new(initial)*CFrame.Angles(random*3,random*4,random*2),
-			Size=Vector3.new(size,size*.7,size),Color=auxiliary,Material=ore and Enum.Material.Neon or Enum.Material.Rock,
+		local spark = index <= (rare and 5 or ore and 2 or 0)
+		local spread=final and 1.85 or .6
+		local size=final and (.26+random*.24) or (.11+random*.13)
+		local aim=CFrame.Angles(random*3,random*4,random*2)
+		local chip=create(spark and "Part" or "WedgePart","Chip",FX,{
+			CFrame=CFrame.new(origin)*aim,
+			Size=spark and Vector3.new(.06,size*1.8,.06) or Vector3.new(size,size*.7,size),
+			Color=spark and auxiliary:Lerp(linen,.63) or auxiliary,
+			Material=spark and Enum.Material.Neon or ore and Enum.Material.Slate or Enum.Material.Rock,
 			Anchored=true,CanCollide=false,CanQuery=false,CanTouch=false,CastShadow=false,
 		})
-		local rise=final and 1.7 or .74
-		local endPoint=initial+Vector3.new((math.random()-.5)*spread*2,rise+random*1.32,(math.random()-.5)*spread*2)
-		local duration=final and .36 or .22
+		local toss=Vector3.new(math.random()-.5,math.random()*.78,math.random()-.5)*spread*2
+		local endPoint=origin+normal*(spread+random*.5)+toss
+		local duration=final and (.29+random*.12) or .21
 		TweenService:Create(chip,TweenInfo.new(duration,Enum.EasingStyle.Quad,Enum.EasingDirection.Out),{
 			CFrame=CFrame.new(endPoint)*CFrame.Angles(random*5,random*4,random*6),
 			Transparency=1,Size=Vector3.new(.04,.04,.04),
 		}):Play()
 		Debris:AddItem(chip,duration+.03)
+	end
+	if final and ore then
+		local flare=create("Part","CrystalFlash",FX,{
+			CFrame=CFrame.new(origin),Size=Vector3.new(.1,.1,.1),Transparency=1,
+			Anchored=true,CanCollide=false,CanQuery=false,CanTouch=false,
+		})
+		local light=create("PointLight","MineralFlash",flare,{
+			Color=auxiliary,Range=rare and 13 or 8,Brightness=rare and 2.4 or 1.2,
+		})
+		TweenService:Create(light,TweenInfo.new(.27),{Brightness=0}):Play()
+		Debris:AddItem(flare,.3)
 	end
 end)
 
@@ -283,9 +293,15 @@ RunService.RenderStepped:Connect(function()
 	if focused then
 		local hp, max=focused:GetAttribute("Health"),focused:GetAttribute("MaxHealth")
 		if hp and max then
-			targetLabel.Text=("%s  ·  %d/%d"):format(focused:GetAttribute("BlockName") or "지층",hp,max)
+			local tint=focused:GetAttribute("OreTint") or gold
+			targetLabel.Text=focused:GetAttribute("BlockName") or "지층"
+			targetHealth.Text=("%d / %d"):format(hp,max)
+			accent.BackgroundColor3=tint
+			rim.Color=tint
+			selection.FillColor=tint
+			selection.OutlineColor=tint:Lerp(linen,.35)
 			fill.Size=UDim2.fromScale(hp/max,1)
-			fill.BackgroundColor3=gold:Lerp(Color3.fromRGB(207,96,69),1-hp/max)
+			fill.BackgroundColor3=tint
 		end
 		if holding then swing() end
 	end
