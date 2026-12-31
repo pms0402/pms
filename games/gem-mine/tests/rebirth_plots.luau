@@ -31,6 +31,14 @@ assert(layout.capacity==5 and #plazaPlots:GetChildren()==5)
 local left=plazaPlots.Plot4.Pivot.CFrame.Position
 local right=plazaPlots.Plot3.Pivot.CFrame.Position
 assert(left.X < -25 and right.X > 25 and math.abs(left.Z-right.Z)<.01)
+local causewayWidth = world.MiningCommons.QuarryCauseway.Size.X
+for _, part in world.MiningCommons.RingArt:GetChildren() do
+	if part.Name == "OuterCurb" and part.CFrame.Position.Z < layout.startZ then
+		local cf = part.CFrame
+		local halfWidth = (math.abs(cf.RightVector.X)*part.Size.X + math.abs(cf.LookVector.X)*part.Size.Z)*.5
+		assert(math.abs(cf.Position.X) - halfWidth >= causewayWidth*.5)
+	end
+end
 for _, npc in world.TownNPCs:GetChildren() do
 	assert(npc.Head and npc.Torso.Interact:GetAttribute("Action"))
 end

@@ -27,7 +27,7 @@ local function build(ctx, world)
 	for index=1,24 do
 		local angle=(index-.5)*math.pi*2/24
 		local x,z=math.sin(angle)*ledge,center+math.cos(angle)*ledge
-		if math.abs(x)>7 then
+		if z > center or math.abs(x) > 12 then
 			local cf=C.lookAt(V.new(x,.42,z),V.new(0,.42,center))
 			trim(ring,"OuterCurb",cf,V.new(11.7,.56,1.3),"758477",Enum.Material.Slate,true)
 		end
