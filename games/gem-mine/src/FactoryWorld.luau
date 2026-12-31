@@ -47,10 +47,12 @@ local function build(ctx, industry, workshop)
 	end
 
 	housing(intake,ramp,brass)
-	housing(ramp,junction,brass)
+	local incoming=(junction-ramp).Unit
+	housing(ramp,junction-incoming*1.39,brass)
 	for _, branch in ipairs(destinations) do
 		local finish=waypoint(branch.key,branch.at)
-		housing(junction,finish,colors[branch.key])
+		local outgoing=(finish-junction).Unit
+		housing(junction+outgoing*1.39,finish,colors[branch.key])
 		if branch.name then
 			local tray=metal(line,branch.key.."Tray",finish-V.new(0,.52,0),V.new(2.9,.4,2.65),iron,Enum.Material.DiamondPlate)
 			for _, side in {-1,1} do
@@ -65,11 +67,11 @@ local function build(ctx, industry, workshop)
 	end
 
 	metal(line,"JunctionDeck",junction-V.new(0,.45,0),V.new(3.16,.27,3.16),iron,Enum.Material.DiamondPlate)
-	local turntable=C.new(junction-V.new(0,.254,0))*C.Angles(0,0,math.pi*.5)
+	local turntable=C.new(junction-V.new(0,.3,0))*C.Angles(0,0,math.pi*.5)
 	metal(line,"GuideWheel",turntable,V.new(.16,2.55,2.55),charcoal,Enum.Material.Metal,Enum.PartType.Cylinder)
-	local guide=C.new(junction-V.new(0,.025,0))
-	metal(line,"GateArm",guide,V.new(1.76,.23,.19),brass)
-	metal(line,"GatePin",turntable*C.new(.13,0,0),V.new(.18,.47,.47),"D5AE75",Enum.Material.Metal,Enum.PartType.Cylinder)
+	local guide=C.new(junction-V.new(0,.213,0))
+	metal(line,"GateArm",guide,V.new(1.76,.029,.19),brass)
+	metal(line,"GatePin",turntable*C.new(.085,0,0),V.new(.035,.47,.47),"D5AE75",Enum.Material.Metal,Enum.PartType.Cylinder)
 
 	local hopper=metal(line,"HopperBase",intake-V.new(0,.73,0),V.new(3.4,.74,3.65),iron,Enum.Material.DiamondPlate)
 	for _, x in {-1.48,1.48} do
