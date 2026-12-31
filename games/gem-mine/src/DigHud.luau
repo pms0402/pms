@@ -107,9 +107,9 @@ local focused, impact
 local lastSwing=-1
 local holding=false
 local pickaxeMotor
+local pickaxeRest
 local swingTween
 local tool
-local rest=CFrame.new(.13,-.16,-.14)*CFrame.Angles(math.rad(65),0,math.rad(-12))
 local function stylePickaxe()
 	if tool and tool.Parent then Pickaxe.style(tool,player:GetAttribute("Level") or 1) end
 end
@@ -120,7 +120,8 @@ local function attachPickaxe(character)
 	local hand=character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm")
 		or character:WaitForChild("RightHand",2)
 	if not hand or player.Character~=character then return end
-	tool,pickaxeMotor=Pickaxe.attach(character,hand,rest)
+	pickaxeRest=Pickaxe.restPose(character,hand)
+	tool,pickaxeMotor=Pickaxe.attach(character,hand,pickaxeRest)
 	stylePickaxe()
 end
 player.CharacterAdded:Connect(function(character) task.spawn(attachPickaxe,character) end)
@@ -133,10 +134,11 @@ local function swing()
 	remote:FireServer("Hit",focused,impact)
 	local handle=pickaxeMotor
 	if not handle then return end
+	local rest=pickaxeRest
 	if swingTween then swingTween:Cancel() end
-	handle.C0=rest*CFrame.Angles(math.rad(-62),0,.28)
+	handle.C0=rest*CFrame.Angles(0,0,math.rad(47))
 	local strike = TweenService:Create(handle,TweenInfo.new(.095,Enum.EasingStyle.Quad,Enum.EasingDirection.In),{
-		C0=rest*CFrame.Angles(math.rad(29),0,-.18),
+		C0=rest*CFrame.Angles(0,0,math.rad(-67)),
 	})
 	swingTween=strike
 	strike.Completed:Once(function(playback)

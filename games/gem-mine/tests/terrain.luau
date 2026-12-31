@@ -12,17 +12,45 @@ assert(luau.compile(gui.MineLighting.Source))
 local pickaxe = luau.load(gui.PickaxeArt.Source,{environment={
 	Instance=roblox.Instance,Enum=roblox.Enum,Color3=roblox.Color3,Vector3=roblox.Vector3,CFrame=roblox.CFrame,
 }})()
-local character = roblox.Instance.new("Model")
-local hand = roblox.Instance.new("Part")
-hand.CFrame = roblox.CFrame.identity
-hand.Parent = character
-local item, grip = pickaxe.attach(character,hand,roblox.CFrame.identity)
-pickaxe.style(item,1)
-assert(grip.Part1==item.HickoryShaft and item.CrystalCrest.Transparency==1)
-assert(item.HeadRivet.Transparency==1 and not item.ForgedHead.CanCollide)
-pickaxe.style(item,5)
-assert(item.HeadRivet.Transparency==0 and item.CrystalCrest.Transparency==0)
-assert(item.CrystalCrest.Material==roblox.Enum.Material.Neon)
+local C,V = roblox.CFrame,roblox.Vector3
+for _, rig in {"R6","R15"} do
+	local character = roblox.Instance.new("Model")
+	local root = roblox.Instance.new("Part")
+	root.Name = "HumanoidRootPart"
+	root.CFrame = C.identity
+	root.Parent = character
+	local hand = roblox.Instance.new("Part")
+	hand.Name = rig=="R6" and "Right Arm" or "RightHand"
+	hand.Size = V.new(.8,rig=="R6" and 2 or .7,.8)
+	local neutral = C.new(1.5,0,0)*C.Angles(.48,.11,-.23)
+	hand.CFrame = neutral*C.Angles(1.2,0,0)
+	hand.Parent = character
+	local joint = roblox.Instance.new("Motor6D")
+	joint.C0,joint.C1,joint.Part0,joint.Part1 = neutral,C.identity,root,hand
+	joint.Parent = hand
+	local expectedPalm = V.new(0,-.88,0)
+	if rig=="R15" then
+		expectedPalm = V.new(.04,-.19,.03)
+		local attachment = roblox.Instance.new("Attachment")
+		attachment.Name,attachment.Position,attachment.Parent = "RightGripAttachment",expectedPalm,hand
+	end
+	local rest = pickaxe.restPose(character,hand)
+	assert((rest.Position-expectedPalm).Magnitude<.001)
+	local neutralGrip=neutral*rest
+	assert(neutralGrip.UpVector.Y>.8 and neutralGrip.RightVector:Dot(-V.zAxis)>.8)
+	local strike=neutralGrip*C.Angles(0,0,math.rad(-67))
+	assert(strike.RightVector.Y<-.8)
+
+	local item, grip = pickaxe.attach(character,hand,rest)
+	pickaxe.style(item,1)
+	assert(grip.Part1==item.GripPivot and item.GripPivot.Transparency==1)
+	assert((item.LeatherGrip.CFrame.Position-(hand.CFrame*rest).Position).Magnitude<.001)
+	assert(item.HeadRivet.Transparency==1 and not item.ForgedHead.CanCollide)
+	assert(item.ForgedHead.WeldConstraint.Part0==item.GripPivot)
+	pickaxe.style(item,5)
+	assert(item.HeadRivet.Transparency==0 and item.InsetGem.Transparency==0)
+	assert(item.InsetGem.Material==roblox.Enum.Material.Neon)
+end
 local quarry = model:GetService("Workspace").GrindWorld.Excavation
 for tier = 1,2 do
 	local gate = quarry["DepthGate"..tier]
