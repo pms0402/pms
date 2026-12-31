@@ -144,7 +144,7 @@ local world = {
 	end,
 	GetDescendants = function() return {workshop,socket,socketTwo,lift,guard,gateway,treadmill,buyTreadmill,squat,buySquat} end,
 }
-local selected
+local selected, rayDirection
 local workspace = {
 	WaitForChild = function(_, name)
 		if name=="StartSpawn" then return {CFrame=roblox.CFrame.new(0,0,17)} end
@@ -152,7 +152,10 @@ local workspace = {
 	end,
 	GetAttribute = function() return 0 end,
 	GetServerTimeNow = function() return now end,
-	Raycast = function() return selected and {Instance=selected} end,
+	Raycast = function(_, _, direction)
+		rayDirection = direction
+		return selected and {Instance=selected}
+	end,
 }
 local workers = {}
 local scheduler = {
@@ -308,10 +311,14 @@ end
 assert(selected)
 local candidate=selected
 root.Position=candidate.Position+roblox.Vector3.new(0,5,0)
+selected=candidate.Above.MineralFacet
+local impact=selected.CFrame.Position
+assert(impact.Y > candidate.Position.Y + dig.cell*.5 + .11)
 local hits = math.ceil(candidate:GetAttribute("MaxHealth")/rules.miningPower(rules.newProfile(records.player_1)))
 for index=1,hits do
 	now+=.4
-	mineRemote.OnServerEvent:Fire(miner,"Hit",candidate)
+	mineRemote.OnServerEvent:Fire(miner,"Hit",candidate,impact)
+	assert((rayDirection.Unit-(impact-root.Position).Unit).Magnitude<.001)
 	if index<hits then assert(attrs.Bag==0 and candidate:GetAttribute("Health")<candidate:GetAttribute("MaxHealth")) end
 end
 assert(strikes==hits-1 and attrs.Bag==1 and attrs.SurveyKey=="" and attrs.Status:find("희귀") and breaks==1 and pickups==1)

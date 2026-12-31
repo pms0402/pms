@@ -535,6 +535,7 @@ local function rememberBeacon(player, entry, character, root)
 	local filter = RaycastParams.new()
 	filter.FilterDescendantsInstances = {character}
 	filter.FilterType = Enum.RaycastFilterType.Exclude
+	filter.RespectCanCollide = true
 	local heel = workspace:Raycast(root.Position, Vector3.new(0,-7,0), filter)
 	if not heel or not terrain.byPart[heel.Instance] then
 		return false
@@ -644,7 +645,7 @@ local function useDig(player, command, target, point)
 	local aim = target.Position
 	if typeof(point) == "Vector3" then
 		local offset = point - aim
-		local edge = Dig.cell/2 + .11
+		local edge = Dig.cell/2 + (block.ore and Dig.oreRelief or 0) + .11
 		if math.abs(offset.X) <= edge and math.abs(offset.Y) <= edge and math.abs(offset.Z) <= edge then
 			aim = point
 		end
@@ -652,7 +653,7 @@ local function useDig(player, command, target, point)
 	local direction = aim - eye.Position
 	if direction.Magnitude < .03 then return end
 	local ray = workspace:Raycast(eye.Position, direction + direction.Unit * .15, params)
-	if not ray or ray.Instance ~= target then
+	if not ray or terrain:surfaceBlock(ray.Instance) ~= target then
 		return
 	end
 	entry.lastDig = now

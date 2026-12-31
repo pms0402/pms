@@ -1,6 +1,7 @@
 local Dig = {}
 
 Dig.cell = 6
+Dig.oreRelief = 1.6
 Dig.width = 9
 Dig.rowCount = 90
 Dig.rowsPerLayer = 30

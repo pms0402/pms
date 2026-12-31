@@ -24,9 +24,16 @@ function Terrain:revealVeins(part, block)
 			local tangent = dx == 0 and Vector3.xAxis or Vector3.zAxis
 			local origin = CFrame.fromMatrix(part.Position + normal * (Dig.cell*.5-.04), tangent, normal)
 			local turn = (block.x * 9 + block.row * 5 + block.z * 2) % 16
-			Crystal.cluster(artApi, part, name, origin * CFrame.Angles(0, turn * math.pi/8, 0), block.tier,
-				block.rare and 1.45 or 1.12, block.rare)
+			Crystal.veinFace(artApi, part, name, origin, block.tier, turn, block.rare)
 		end
+	end
+end
+
+function Terrain:surfaceBlock(hit)
+	if self.byPart[hit] then return hit end
+	local surface = hit.Parent
+	if surface and surface:GetAttribute("OreSurface") and self.byPart[surface.Parent] then
+		return surface.Parent
 	end
 end
 

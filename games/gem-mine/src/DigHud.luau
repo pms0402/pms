@@ -267,8 +267,13 @@ RunService.RenderStepped:Connect(function()
 		cast.FilterDescendantsInstances={character,FX}
 		local ray=camera:ViewportPointToRay(pointer.X,pointer.Y)
 		local hit=workspace:Raycast(ray.Origin,ray.Direction*105,cast)
-		if hit and hit.Instance.Parent==mine and (hit.Instance.Position-root.Position).Magnitude<=15.3 then
-			focused, impact=hit.Instance, hit.Position
+		if hit then
+			local part = hit.Instance
+			local surface = part.Parent
+			if surface and surface:GetAttribute("OreSurface") then part = surface.Parent end
+			if part and part.Parent==mine and (part.Position-root.Position).Magnitude<=15.3 then
+				focused, impact=part, hit.Position
+			end
 		end
 	end
 	targetBox.Visible=focused~=nil

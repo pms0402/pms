@@ -99,8 +99,8 @@ local function build(ctx, world)
 				Material=b.ore and Enum.Material.Rock or Enum.Material.Ground,
 			})
 			if b.ore then
-				local turn = (x*9 + 5 + z*2)%16 * math.pi/8
-				ctx.crystal.cluster(ctx, block, "Above", C.new(xx,yy+dig.cell*.5-.04,zz)*C.Angles(0,turn,0), b.tier, 1.12, b.rare)
+				local turn = (x*9 + 5 + z*2)%16
+				ctx.crystal.veinFace(ctx, block, "Above", C.new(xx,yy+dig.cell*.5-.04,zz), b.tier, turn, b.rare)
 			end
 		end
 	end
