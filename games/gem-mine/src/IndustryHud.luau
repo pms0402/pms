@@ -75,6 +75,7 @@ local function row(height)
 end
 
 local ovens = {}
+local drillRows = {}
 for tier, recipe in ipairs(config.floors) do
 	local frame = row(64)
 	local title = label(frame,"Recipe",UDim2.new(1,-103,0,22),UDim2.fromOffset(10,4),recipe.part.." 제련",white)
@@ -85,6 +86,17 @@ for tier, recipe in ipairs(config.floors) do
 	act.BackgroundColor3 = Color3.fromRGB(100,72,53)
 	act.Activated:Connect(function() remote:FireServer("Smelt", tier) end)
 	ovens[tier] = details
+
+	local plan = config.blueprints["Drill" .. tier]
+	local craftRow = row(62)
+	label(craftRow,"Drill",UDim2.new(1,-104,0,22),UDim2.fromOffset(10,5),plan.name,mint)
+	local materials = label(craftRow,"Materials",UDim2.new(1,-104,0,25),UDim2.fromOffset(10,29),"",gold)
+	materials.TextSize = 12
+	materials.TextWrapped = true
+	local craft = button(craftRow,"Craft",UDim2.fromOffset(86,40),UDim2.new(1,-94,0,11),"제작")
+	craft.BackgroundColor3 = Color3.fromRGB(50,81,70)
+	craft.Activated:Connect(function() remote:FireServer("CraftDrill", tier) end)
+	drillRows[tier] = {plan = plan, materials = materials, button = craft}
 end
 
 local buyButtons = {}
@@ -129,7 +141,7 @@ local dock = create("Frame", "IndustryState", gui, {
 create("UISizeConstraint","Bounds",dock,{MaxSize=Vector2.new(245,62)})
 round(dock, 8)
 local floorStatus = label(dock,"Floor",UDim2.new(1,-12,0,19),UDim2.fromOffset(6,3),"1층 · 비취 광산",mint)
-local chest = label(dock,"Chest",UDim2.new(1,-12,0,17),UDim2.fromOffset(6,23),"설치 블록에서 첫 드릴 만들기",muted)
+local chest = label(dock,"Chest",UDim2.new(1,-12,0,17),UDim2.fromOffset(6,23),"하린의 작업대에서 드릴 제작",muted)
 chest.TextSize = 11
 local scan = button(dock,"Scanner",UDim2.new(1,-12,0,18),UDim2.fromOffset(6,41),"Q · 광맥 스캔")
 scan.TextSize = 11
@@ -185,12 +197,13 @@ local function refresh()
 	local localFloor = updated.floors[floorIndex]
 	local plotNumber = player:GetAttribute("PlotSlot") or 1
 	floorStatus.Text = ("%d층 · 내 작업장 %d번"):format(floorIndex,plotNumber)
-	local drill = config.blueprints["Drill" .. floorIndex]
-	local drillCost = tostring(drill.coins) .. "코인"
-	for tier, cost in ipairs(drill.parts) do
-		if cost > 0 then drillCost ..= " · " .. config.floors[tier].part .. " " .. updated.parts[tier] .. "/" .. cost end
+	if localFloor.drill then
+		chest.Text = ("드릴 상자 %d/%d · 희귀 보관 %d"):format(localFloor.chest, localFloor.cap, localFloor.reserve)
+	elseif localFloor.crafted then
+		chest.Text = "제작 완료 · 받침대에서 설치"
+	else
+		chest.Text = "하린의 작업대에서 드릴 제작"
 	end
-	chest.Text = localFloor.drill and ("드릴 상자 %d/%d · 희귀 보관 %d"):format(localFloor.chest, localFloor.cap, localFloor.reserve) or drillCost
 	scan.Visible = updated.owned.Scanner
 	wallet.Text = ("%s코인  ·  코어 %d  ·  렌즈 %d  ·  합금 %d"):format(updated.coins, table.unpack(updated.parts))
 	industry.Divider.Transparency = updated.owned.Sorter and 0 or 1
@@ -199,6 +212,24 @@ local function refresh()
 		ovens[tier].Text = ("원광 %d/%d · %d개 · %d초"):format(data.available, recipe.input, recipe.output, recipe.seconds)
 		if updated.job then
 			ovens[tier].Text ..= " · 제련로 " .. updated.job .. "초"
+		end
+		local drill = drillRows[tier]
+		drill.button.Interactable = not data.drill and not data.crafted
+		if data.drill then
+			drill.button.Text = "설치됨"
+			drill.materials.Text = drill.plan.effect
+		elseif data.crafted then
+			drill.button.Text = "제작 완료"
+			drill.materials.Text = tier == 1 and "내 작업장 받침대에서 설치" or ("%d층 받침대에서 설치"):format(tier)
+		else
+			drill.button.Text = "제작"
+			local parts = {}
+			for materialTier, needed in ipairs(drill.plan.parts) do
+				if needed > 0 then
+					table.insert(parts, ("%s %d/%d"):format(config.floors[materialTier].part, updated.parts[materialTier], needed))
+				end
+			end
+			drill.materials.Text = table.concat(parts, " · ")
 		end
 		routeButtons[tier].Text = data.route == "Forge" and "일반 → 제련소" or "일반 → 판매대"
 		local floor = floors[tier]

@@ -55,7 +55,7 @@ local function build(ctx, world, config)
 		local socketX, socketZ = tier == 1 and 14 or -2, tier == 1 and -18 or -11
 		local socket = place("Socket", socketX, .49, socketZ, 6.8, .98, 6.3, metal, {Material = Enum.Material.DiamondPlate})
 		if tier > 1 then
-			sign(socket, ("%d층 드릴 받침대"):format(tier), "드릴 설치 · 상자 수거", "DCC28D")
+			sign(socket, ("%d층 드릴 받침대"):format(tier), "제작한 드릴 설치 · 상자 수거", "DCC28D")
 			prompt(socket, "Socket", "설치 / 수거", item.name, tier)
 		else
 			sign(socket, "지상 드릴 견본", "1층 드릴은 내 작업장에 설치하세요", "DCC28D")
@@ -76,7 +76,7 @@ local function build(ctx, world, config)
 	end
 
 	local workshop = part(industry, "Workshop", V.new(-11,1.7,-13), V.new(6.5,3.4,4.7), "665149", {Material = Enum.Material.Brick})
-	sign(workshop,"제련소","제련 · 설비 작업대","FAC68C")
+	sign(workshop,"제련소","광석 제련 · 드릴 제작","FAC68C")
 	prompt(workshop,"Workshop","작업대 열기","제련소")
 	part(industry,"ForgeGlow",V.new(-11,1.52,-10.6),V.new(3,.86,.18),"F09442",{Material=Enum.Material.Neon,CanCollide=false,CanQuery=false})
 	part(industry,"Chimney",V.new(-12.9,3.7,-14.2),V.new(.85,4.7,.85),"5E4539",{Material=Enum.Material.Brick,CanCollide=false})

@@ -53,6 +53,7 @@ function Works.load(saved, bag, bagValue)
 		local floor = record(record(saved.floors)[index])
 		state.floors[index] = {
 			drill = floor.drill == true,
+			crafted = floor.drill ~= true and floor.crafted == true,
 			regular = count(floor.regular),
 			rare = count(floor.rare),
 			feed = count(floor.feed),
@@ -185,10 +186,33 @@ local function owned(state, code)
 end
 Works.owns = owned
 
+local function spendMaterials(profile, config, parts, coinCost)
+	local inventory = profile.works.parts
+	for tier, required in ipairs(parts) do
+		if inventory[tier] < required then
+			return ("%s %d/%d · %d개 더 필요해요."):format(
+				config.industry.floors[tier].part, inventory[tier], required, required - inventory[tier]
+			)
+		end
+	end
+	if coinCost and Money.compare(profile.coins, coinCost) < 0 then
+		return ("코인 %s개가 더 필요해요."):format(Money.format(Money.subtract(coinCost, profile.coins)))
+	end
+	for tier, required in ipairs(parts) do
+		inventory[tier] -= required
+	end
+	if coinCost then
+		profile.coins = Money.subtract(profile.coins, coinCost)
+	end
+end
+
 function Works.buy(profile, config, code)
 	local blueprint = config.industry.blueprints[code]
 	if not blueprint then
 		return "작업대에서 설비를 골라 주세요."
+	end
+	if blueprint.floor then
+		return "작업대의 드릴 제작 버튼을 사용하세요."
 	end
 	local state = profile.works
 	if owned(state, code) then
@@ -197,40 +221,41 @@ function Works.buy(profile, config, code)
 	if blueprint.requires and not owned(state, blueprint.requires) then
 		return config.industry.blueprints[blueprint.requires].name .. "부터 설치하세요."
 	end
-	if blueprint.floor then
-		local allowed, failure = Works.canEnter(profile, config, blueprint.floor)
-		if not allowed then
-			return failure
-		end
-	end
 	if blueprint.level and profile.level < blueprint.level then
 		return ("곡괭이 Lv.%d부터 만들 수 있어요."):format(blueprint.level)
 	end
-	for index, price in ipairs(blueprint.parts) do
-		if state.parts[index] < price then
-			return ("%s %d/%d · %d개 더 필요해요."):format(config.industry.floors[index].part, state.parts[index], price, price - state.parts[index])
-		end
-	end
-	local price = Money.read(blueprint.coins)
-	if Money.compare(profile.coins, price) < 0 then
-		return ("코인 %s개가 더 필요해요."):format(Money.format(Money.subtract(price, profile.coins)))
-	end
-	for index, amount in ipairs(blueprint.parts) do
-		state.parts[index] -= amount
-	end
-	profile.coins = Money.subtract(profile.coins, price)
-	if blueprint.floor then
-		state.floors[blueprint.floor].drill = true
-	else
-		state.owned[code] = true
-	end
+	local failure = spendMaterials(profile, config, blueprint.parts, Money.read(blueprint.coins))
+	if failure then return failure end
+	state.owned[code] = true
 	return blueprint.name .. " 설치! " .. blueprint.effect
+end
+
+function Works.craftDrill(profile, config, tier)
+	local floor = profile.works.floors[tier]
+	local blueprint = config.industry.blueprints["Drill" .. tier]
+	if floor.drill then return "이미 설치한 드릴이에요." end
+	if floor.crafted then return "이미 제작했어요. 드릴 받침대에서 설치하세요." end
+	local allowed, failure = Works.canEnter(profile, config, tier)
+	if not allowed then return failure end
+	failure = spendMaterials(profile, config, blueprint.parts)
+	if failure then return failure end
+	floor.crafted = true
+	local destination = tier == 1 and "내 작업장의 받침대" or ("%d층 받침대"):format(tier)
+	return ("%s 제작 완료! %s에서 설치하세요."):format(blueprint.name, destination)
 end
 
 function Works.socket(profile, config, tier, capacity)
 	local floor = profile.works.floors[tier]
 	if not floor.drill then
-		return Works.buy(profile, config, "Drill" .. tier)
+		if not floor.crafted then
+			return "하린의 작업대에서 제련 부품으로 드릴부터 제작하세요."
+		end
+		local allowed, failure = Works.canEnter(profile, config, tier)
+		if not allowed then return failure end
+		floor.crafted = false
+		floor.drill = true
+		local blueprint = config.industry.blueprints["Drill" .. tier]
+		return blueprint.name .. " 설치! " .. blueprint.effect
 	end
 	local limit = capacity - profile.bag
 	local regular = math.min(limit, floor.regular)
@@ -387,7 +412,7 @@ function Works.snapshot(profile, config)
 	end
 	for tier, floor in ipairs(state.floors) do
 		data.floors[tier] = {
-			drill = floor.drill, chest = floor.regular + floor.rare, cap = Works.chestCapacity(profile, config, tier),
+			drill = floor.drill, crafted = floor.crafted, chest = floor.regular + floor.rare, cap = Works.chestCapacity(profile, config, tier),
 			reserve = floor.reserve, feed = floor.feed, route = floor.route, available = quantity(profile, tier),
 			movedRegular = floor.movedRegular, movedRare = floor.movedRare,
 		}

@@ -84,22 +84,24 @@ assert(nextStep(miner):find("비취 제련"))
 works.smelt(miner,config,1)
 assert(nextStep(miner):find("제련 중"))
 miner.works.parts[1]=2
-miner.coins="160"
+assert(nextStep(miner):find("비취 드릴 제작"))
+works.craftDrill(miner,config,1)
 assert(nextStep(miner):find("지금 설치"))
-works.buy(miner,config,"Drill1")
+works.socket(miner,config,1,rules.capacity(miner))
 assert(nextStep(miner):find("운반 카트"))
 
 local profile=rules.newProfile({
 	level=5,coins=16000,deepestMeters=150,deepestFloor=3,tokens=24,
 	strengthXp=31,haulingXp=23,appraisalXp=12,bag=2,value="30",earnedAura=true,
 	fitnessXp=112,treadmillLevel=8,rackLevel=3,
-	works={parts={2,4,9},floors={{drill=true}},owned={Cart=true,Lantern=true}},
+	works={parts={2,4,9},floors={{drill=true},{crafted=true}},owned={Cart=true,Lantern=true}},
 })
 assert(rebirth.check(profile) and profile.runDepth==150)
 assert(rebirth.apply(profile))
 assert(profile.rebirths==1 and profile.level==1 and profile.coins=="0" and profile.bag==0)
 assert(profile.runDepth==0 and profile.deepestMeters==150 and profile.deepestFloor==3)
 assert(profile.works.owned.Cart and profile.works.parts[3]==9 and profile.earnedAura and profile.tokens==24)
+assert(profile.works.floors[1].drill and profile.works.floors[2].crafted)
 assert(profile.strengthXp==31 and rules.miningPower(profile)==3)
 assert(profile.fitnessXp==112 and profile.haulingXp==23 and profile.treadmillLevel==8 and profile.rackLevel==3)
 assert(not rebirth.apply(profile))

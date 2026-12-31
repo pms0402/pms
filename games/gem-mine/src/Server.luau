@@ -722,12 +722,14 @@ local function useWorkshop(player, command, tier)
 			end
 		end
 	elseif (root.Position - industry.Workshop.Position).Magnitude <= 14 then
-		if command == "Smelt" or command == "Route" then
+		if command == "Smelt" or command == "CraftDrill" or command == "Route" then
 			if type(tier) ~= "number" or tier % 1 ~= 0 or tier < 1 or tier > 3 then
 				return
 			end
 			if command == "Smelt" then
 				message(player, Works.smelt(profile, Config, tier))
+			elseif command == "CraftDrill" then
+				message(player, Works.craftDrill(profile, Config, tier))
 			else
 				message(player, Works.route(profile, Config, tier))
 			end

@@ -7,8 +7,10 @@ function Guide.next(config,profile,work)
 	local jade = work.floors[1]
 	local drill = config.industry.blueprints.Drill1
 	local cart = config.industry.blueprints.Cart
+	local smeltInput = config.industry.floors[1].input
+	local drillReady = not jade.drill and (jade.crafted or parts[1] >= drill.parts[1] or jade.available >= smeltInput or work.job)
 
-	if profile.level == 1 then
+	if profile.level == 1 and not drillReady then
 		local price = Money.read(config.industry.upgrades[1])
 		if Money.compare(profile.coins,price) >= 0 then
 			return "첫 강화 · 라온에게 가기", "장비 정비공 앞에서 E · 비취를 캐는 타격 수가 줄어요."
@@ -19,18 +21,18 @@ function Guide.next(config,profile,work)
 	end
 
 	if not jade.drill then
+		if jade.crafted then
+			return "첫 드릴 · 지금 설치 가능", "B로 내 작업장 복귀 · 드릴 받침대에서 E"
+		end
 		if parts[1] < drill.parts[1] then
 			if work.job then
 				return "첫 드릴 · 제련 중", ("제련이 끝나면 부품 보관함에 들어가요 · 약 %d초"):format(work.job)
-			elseif jade.available >= config.industry.floors[1].input then
+			elseif jade.available >= smeltInput then
 				return "첫 드릴 · 비취 제련", "T로 지상 복귀 · 하린의 작업대에서 비취 코어 제련"
 			end
-			return "첫 드릴 · 제련할 비취 모으기", ("제련용 비취 %d/%d · 초록 광맥을 깨서 모으세요."):format(jade.available,config.industry.floors[1].input)
+			return "첫 드릴 · 제련할 비취 모으기", ("제련용 비취 %d/%d · 초록 광맥을 깨서 모으세요."):format(jade.available,smeltInput)
 		end
-		if Money.compare(profile.coins,Money.read(drill.coins)) < 0 then
-			return "첫 드릴 · 설치비 모으기", ("비취 코어 준비 완료 · 코인 %s/%d"):format(work.coins,drill.coins)
-		end
-		return "첫 드릴 · 지금 설치 가능", "B로 내 작업장 복귀 · 드릴 받침대에서 E"
+		return "첫 드릴 · 비취 드릴 제작", "하린의 작업대에서 비취 코어 2개로 제작하세요."
 	end
 
 	if not work.owned.Cart then

@@ -26,9 +26,9 @@ local config = {
 			{name = "태양석 심층", level = 4, part = "태양석 합금", input = 10, output = 2, seconds = 45, interval = 20, storage = 18},
 		},
 		blueprints = {
-			Drill1 = {name = "비취 드릴", floor = 1, coins = 160, parts = {2, 0, 0}, effect = "비취를 계속 캐서 내 상자로 보내요."},
-			Drill2 = {name = "자수정 드릴", floor = 2, coins = 580, parts = {3, 1, 0}, effect = "2층에서도 자수정이 자동으로 쌓여요."},
-			Drill3 = {name = "심층 드릴", floor = 3, coins = 2200, parts = {4, 0, 1}, effect = "태양석을 자동으로 캘 수 있어요."},
+			Drill1 = {name = "비취 드릴", floor = 1, parts = {2, 0, 0}, effect = "비취를 계속 캐서 내 상자로 보내요."},
+			Drill2 = {name = "자수정 드릴", floor = 2, parts = {3, 1, 0}, effect = "2층에서도 자수정이 자동으로 쌓여요."},
+			Drill3 = {name = "심층 드릴", floor = 3, parts = {4, 0, 1}, effect = "태양석을 자동으로 캘 수 있어요."},
 			Cart = {name = "운반 카트", requires = "Drill1", coins = 340, parts = {3, 0, 0}, effect = "드릴 상자에서 판매대까지 자동으로 운반해요."},
 			Bin = {name = "대형 상자", requires = "Drill1", coins = 250, parts = {2, 0, 0}, effect = "드릴 저장량과 오프라인 생산 한도가 3배가 돼요."},
 			Sorter = {name = "광석 분류기", requires = "Cart", coins = 900, parts = {4, 1, 0}, effect = "희귀 광석을 보관하고 일반 광석의 경로를 바꿀 수 있어요."},
