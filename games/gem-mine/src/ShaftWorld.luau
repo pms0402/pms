@@ -9,7 +9,7 @@ local function build(ctx, world)
 	local function rock(name, x, y, z, sx, sy, sz, color, material)
 		return part(shaft,name,V.new(x,y,z),V.new(sx,sy,sz),color,{Material=material or Enum.Material.Slate})
 	end
-	for tier, palette in {{"664F3B","544A43"},{"495963","3E4649"},{"634B42","4C3D39"}} do
+	for tier, palette in {{"5D4D42","463B38"},{"463D59","332D43"},{"654338","462F2B"}} do
 		local top = -(tier - 1) * span
 		local middle = top - span/2
 		rock("WestBedrock", -edge-1, middle, center,2,span,width+4,palette[1],Enum.Material.Rock)
@@ -31,21 +31,62 @@ local function build(ctx, world)
 	for _, x in {-edge-1,edge+1} do
 		rock("PitRim",x,.36,center,2,.72,width+2,"706453",Enum.Material.Rock)
 	end
-	for _, x in {-12.2,12.2} do
-		rock("HeadframeUpright",x,5,center+edge+2,1.45,10,1.75,"755239",Enum.Material.Wood)
-		local lamp = rock("HangingLantern",x,7.2,center+edge+.98,.68,1.11,.68,"FFC477",Enum.Material.Neon)
-		new("PointLight","WarmEntranceLight",lamp,{Range=27,Brightness=1.25,Color=ctx.color("FFD2A0")})
+	local frame = new("Model", "QuarryHeadframe", shaft)
+	local portalZ = center + edge + 2.7
+	local iron, beamColor, brass = "284951", "83573E", "C38F54"
+	local function detail(name, pose, size, hex, material, shape)
+		return part(frame, name, pose, size, hex, {
+			Material = material or Enum.Material.Metal, Shape = shape or Enum.PartType.Block,
+			CanCollide = false, CanQuery = false, CanTouch = false,
+		})
 	end
-	local entrance = rock("HeadframeHeader",0,10,center+edge+2,26,1.45,1.75,"694835",Enum.Material.Wood)
-	sign(entrance,"보석 광산 입구","블록을 조준하고 클릭해서 땅을 파세요","F0C997")
+	local function brace(from, to, girth, hex, material)
+		detail("Brace", C.lookAt((from+to)*.5,to), V.new(girth,girth,(to-from).Magnitude), hex, material)
+	end
+
+	for _, side in {-1,1} do
+		local x = side*10
+		detail("Footing", V.new(x,.46,portalZ), V.new(3.15,.95,4.8), "4B544F", Enum.Material.Slate)
+		detail("MainColumn", V.new(x,6.65,portalZ), V.new(1.37,12.7,1.58), iron)
+		detail("ColumnInset", V.new(x,6.4,portalZ+.81), V.new(.72,11.5,.22), beamColor, Enum.Material.Wood)
+		for _, y in {2.25,5.35,9.03,11.9} do
+			detail("SteelBand", V.new(x,y,portalZ), V.new(1.66,.32,1.95), brass)
+		end
+		brace(V.new(x,10.65,portalZ),V.new(side*6.65,12.4,portalZ),.57,iron)
+		brace(V.new(x,1.8,portalZ+1.5),V.new(side*12.9,.52,portalZ+4),.58,beamColor,Enum.Material.Wood)
+		brace(V.new(x,12.98,portalZ),V.new(side*3.9,16.3,portalZ),.89,iron)
+		detail("LampHousing", V.new(x,8.3,portalZ+1.03), V.new(1.6,.88,1.02), iron)
+		local lamp = detail("AmberLamp", V.new(x,8.01,portalZ+1.18), V.new(1.24,.28,.84), "FFD490", Enum.Material.Neon)
+		new("PointLight","WarmEntranceLight",lamp,{Range=24,Brightness=1.4,Color=ctx.color("FFC581")})
+		local plinth = detail("VeinOutcrop", C.new(side*16.8,.34,portalZ+3)*C.Angles(0,side*.22,0),
+			V.new(5.5,.75,4.5), "405753", Enum.Material.Slate)
+		ctx.crystal.cluster(ctx, frame, "EntranceJade", plinth.CFrame * C.new(0,.36,0), 1, 2.8, false)
+	end
+	detail("MainBeam", V.new(0,12.42,portalZ), V.new(22.6,1.33,1.74), iron)
+	detail("CableCrosshead", V.new(0,16.4,portalZ), V.new(8.9,.7,1.3), iron)
+	for _, x in {-2.3,2.3} do
+		local axis = C.new(x,14.7,portalZ+.32)*C.Angles(0,math.pi/2,0)
+		detail("Sheave", axis, V.new(.61,2.7,2.7), "27444C", Enum.Material.Metal, Enum.PartType.Cylinder)
+		detail("SheaveRim", axis * C.new(-.37,0,0), V.new(.17,2.3,2.3), brass, Enum.Material.Metal, Enum.PartType.Cylinder)
+		detail("SheaveHub", axis * C.new(-.52,0,0), V.new(.27,.81,.81), iron, Enum.Material.Metal, Enum.PartType.Cylinder)
+	end
+	local entrance = detail("EntranceSign", V.new(0,10.98,portalZ+.48), V.new(9.4,1.6,.75), "31444A", Enum.Material.Metal)
+	local entranceSign = sign(entrance,"보석 광산","블록을 조준하고 클릭해서 땅을 파세요","A2F1CB")
+	entranceSign.StudsOffsetWorldSpace = V.new(0,.25,.5)
+	entranceSign.MaxDistance = 52
+	for strip = -4,4 do
+		local pose = C.new(strip*.58, .28, portalZ+1.9)*C.Angles(0,math.rad(32),0)
+		detail("EntryStripe", pose, V.new(.27,.06,1.01), brass)
+	end
 	-- Decorative ledge lamps light newly opened stone faces.
 	for tier = 1, 3 do
 		for segment = 1, 5 do
 			local y = -(tier-1)*span - segment*30 + 8
 			for _, x in {-26.75,26.75} do
-				local lamp = rock("WallLantern",x,y,center + (segment % 2 == 0 and -14 or 14),.24,.72,.45,tier==1 and "FFCB92" or tier==2 and "CEE3E8" or "E4AE82",Enum.Material.Neon)
+				local palette = ctx.crystal.palettes[tier]
+				local lamp = rock("WallLantern",x,y,center + (segment % 2 == 0 and -14 or 14),.24,.72,.45,palette.light,Enum.Material.Neon)
 				lamp.CanCollide, lamp.CanQuery = false,false
-				new("PointLight","GalleryLight",lamp,{Range=36,Brightness=.84})
+				new("PointLight","GalleryLight",lamp,{Range=32,Brightness=.72,Color=ctx.color(palette.light)})
 			end
 		end
 	end
@@ -54,9 +95,13 @@ local function build(ctx, world)
 		for z = 1, dig.width do
 			local b = dig.describe(x,1,z,7)
 			local xx, yy, zz = dig.center(x,1,z)
-			part(blocks,"GroundBlock",V.new(xx,yy,zz),V.new(dig.cell,dig.cell,dig.cell),b.color,{
+			local block = part(blocks,"GroundBlock",V.new(xx,yy,zz),V.new(dig.cell,dig.cell,dig.cell),b.color,{
 				Material=b.ore and Enum.Material.Rock or Enum.Material.Ground,
 			})
+			if b.ore then
+				local turn = (x*9 + 5 + z*2)%16 * math.pi/8
+				ctx.crystal.cluster(ctx, block, "Above", C.new(xx,yy+dig.cell*.5-.04,zz)*C.Angles(0,turn,0), b.tier, 1.12, b.rare)
+			end
 		end
 	end
 end

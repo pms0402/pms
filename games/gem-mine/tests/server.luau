@@ -25,8 +25,9 @@ local works = load(scripts.MineWorks, {script = {Parent = {Money = money, Rebirt
 local rules = load(scripts.Rules, {script = {Parent = {Money = money, MineWorks = works, Rebirth = rebirth}}, require = passThrough})
 local config = load(scripts.Config, {game = {GetService = function() return json end}})
 local dig = load(scripts.DigLayout)
+local crystal = load(scripts.CrystalArt)
 local terrainModule = load(scripts.DigTerrain, {
-	script={Parent={DigLayout=dig}},require=passThrough,
+	script={Parent={DigLayout=dig,CrystalArt=crystal}},require=passThrough,
 	Enum=roblox.Enum,Vector3=roblox.Vector3,CFrame=roblox.CFrame,Color3=roblox.Color3,Instance=roblox.Instance,
 })
 local runtimeTerrain

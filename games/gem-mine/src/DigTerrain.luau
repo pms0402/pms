@@ -1,12 +1,34 @@
 local Dig = require(script.Parent.DigLayout)
+local Crystal = require(script.Parent.CrystalArt)
 local Terrain = {}
 Terrain.__index = Terrain
 
 local DIRECTIONS = {
-	{-1,0,0},{1,0,0},{0,-1,0},{0,1,0},{0,0,-1},{0,0,1},
+	{1,0,0,"East"},{-1,0,0,"West"},{0,1,0,"Below"},
+	{0,-1,0,"Above"},{0,0,1,"South"},{0,0,-1,"North"},
 }
 local MATERIALS = {Enum.Material.Ground, Enum.Material.Slate, Enum.Material.Basalt}
-local CRYSTAL = {Color3.fromRGB(134,217,156),Color3.fromRGB(183,150,246),Color3.fromRGB(253,188,104),Color3.fromRGB(223,162,241)}
+local artApi = {Instance = Instance, Color3 = Color3, Vector3 = Vector3, CFrame = CFrame, Enum = Enum}
+
+function Terrain:revealVeins(part, block)
+	if not block.ore then return end
+	for _, side in DIRECTIONS do
+		local dx, dr, dz, name = table.unpack(side)
+		local rowInLayer = (block.row - 1) % Dig.rowsPerLayer + 1
+		local entrance = dx == 1 and block.x == Dig.width and block.z >= 4 and block.z <= 6
+			and block.layer < 3 and rowInLayer >= Dig.rowsPerLayer - 1
+		local surface = dr == -1 and block.row == 1
+		local neighbor = Dig.key(block.x + dx, block.row + dr, block.z + dz)
+		if (entrance or surface or self.cleared[neighbor]) and not part:FindFirstChild(name) then
+			local normal = Vector3.new(dx, -dr, dz)
+			local tangent = dx == 0 and Vector3.xAxis or Vector3.zAxis
+			local origin = CFrame.fromMatrix(part.Position + normal * (Dig.cell*.5-.04), tangent, normal)
+			local turn = (block.x * 9 + block.row * 5 + block.z * 2) % 16
+			Crystal.cluster(artApi, part, name, origin * CFrame.Angles(0, turn * math.pi/8, 0), block.tier,
+				block.rare and 1.45 or 1.12, block.rare)
+		end
+	end
+end
 
 function Terrain.new(root, seed)
 	local self = setmetatable({
@@ -45,37 +67,9 @@ function Terrain:spawn(x, row, z)
 	block.x, block.row, block.z = x,row,z
 	block.key, block.health = key,block.hardness
 
-	if block.ore then
-		local hex = CRYSTAL[block.tier]
-		for index, offset in {{-.9,.7,.8},{.62,-.6,-.45}} do
-			local chip = Instance.new("Part")
-			chip.Name = "CrystalChip"
-			chip.Size = Vector3.new(.28,index == 1 and 1.2 or .75,.65)
-			chip.CFrame = CFrame.new(position + Vector3.new(offset[1],offset[2],Dig.cell/2 + .006 + offset[3]*.02))
-				* CFrame.Angles(0, .45*index, .6*index)
-			chip.Anchored = true
-			chip.CanCollide = false
-			chip.CanQuery = false
-			chip.CanTouch = false
-			chip.CastShadow = false
-			chip.Color = hex
-			chip.Material = block.rare and Enum.Material.Neon or Enum.Material.Glass
-			chip.Parent = part
-		end
-		local crown = Instance.new("Part")
-		crown.Name = "CrystalCrown"
-		crown.Size = Vector3.new(.95,.11,.54)
-		crown.CFrame = CFrame.new(position + Vector3.new(.55,Dig.cell/2+.04, -.46)) * CFrame.Angles(0,.55,0)
-		crown.Anchored = true
-		crown.CanCollide, crown.CanTouch, crown.CanQuery = false,false,false
-		crown.CastShadow = false
-		crown.Color = hex
-		crown.Material = Enum.Material.Glass
-		crown.Parent = part
-	end
-
 	self.byKey[key] = part
 	self.byPart[part] = block
+	self:revealVeins(part, block)
 	part.Parent = self.root
 	return part
 end
@@ -121,7 +115,13 @@ function Terrain:hit(part, power, canCollect)
 	self.broken += 1
 	part:Destroy()
 	for _, dir in DIRECTIONS do
-		self:spawn(block.x+dir[1],block.row+dir[2],block.z+dir[3])
+		local x, row, z = block.x+dir[1], block.row+dir[2], block.z+dir[3]
+		local neighbor = self.byKey[Dig.key(x,row,z)]
+		if neighbor then
+			self:revealVeins(neighbor, self.byPart[neighbor])
+		else
+			self:spawn(x,row,z)
+		end
 	end
 	return "Broken", block
 end

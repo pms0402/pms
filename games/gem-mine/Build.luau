@@ -7,6 +7,7 @@ local UDim, UDim2, Enum = roblox.UDim, roblox.UDim2, roblox.Enum
 local source = "src/"
 local dig = require("./src/DigLayout")
 local layout = require("./src/PlotLayout")
+local crystal = require("./src/CrystalArt")
 local function color(hex)
 	return Color3.fromHex(hex)
 end
@@ -15,7 +16,7 @@ local config = {
 	id = "GemMine", mode = "Mine", title = "보석 광산", gear = "곡괭이",
 	instruction = "내 작업장의 이동 안내판에서 공용 갱도로 갈 수 있어요. 땅을 클릭해 채굴하세요.",
 	action = "채굴", accent = "EDCA87", ink = "202B28",
-	sky = "D2E3D6", clock = 14.4,
+	sky = "D7E8F3", clock = 14.7,
 	orderGoal = 13, firstOrderGoal = 9, expeditionGoal = 11, tokenReward = 2,
 	training = true, rankBoard = true,
 	industry = {
@@ -168,25 +169,27 @@ local function buildWorld(model, config)
 	workspace:SetAttribute("SupporterPassId", 0)
 	local lighting = model:GetService("Lighting")
 	lighting.ClockTime = config.clock
-	lighting.Brightness = 2.6
-	lighting.Ambient = color("8D8E75")
-	lighting.OutdoorAmbient = color("BBBA9F")
+	lighting.Brightness = 2.5
+	lighting.Ambient = color("6C6B7C")
+	lighting.OutdoorAmbient = color("AAAEC0")
 	lighting.GlobalShadows = true
 	new("Atmosphere", "Dust", lighting, {
-		Density = 0.17, Offset = 0.06, Color = color(config.sky), Haze = 0.53, Glare = 0.08,
+		Density = 0.19, Offset = 0.07, Color = color(config.sky), Decay = color("C2B49B"), Haze = 0.55, Glare = 0.08,
 	})
 	new("ColorCorrectionEffect","QuarryGrade",lighting,{
-		Brightness=.023,Contrast=.029,Saturation=.08,TintColor=color("FFF5E1"),
+		Brightness=.016,Contrast=.08,Saturation=.15,TintColor=color("FFF8ED"),
 	})
+	new("BloomEffect","MineralGlow",lighting,{Intensity=.24,Size=24,Threshold=1.35})
 
 	local world = new("Folder", "GrindWorld", workspace)
 	part(world,"CampBedrock",Vector3.new(0,-5,0),Vector3.new(76,10,66),"675847",{Material=Enum.Material.Rock})
-	part(world,"CampGround",Vector3.new(0,-.29,0),Vector3.new(76,.55,66),"76644F",{Material=Enum.Material.Ground})
+	part(world,"CampGround",Vector3.new(0,-.29,0),Vector3.new(76,.55,66),"766957",{Material=Enum.Material.Ground})
 	local context={
 		new=new,part=part,sign=sign,prompt=addPrompt,Vector3=Vector3,CFrame=CFrame,Enum=Enum,color=color,dig=dig,layout=layout,
+		Instance=roblox.Instance,Color3=Color3,crystal=crystal,
 	}
 	require("./src/QuarryArt")(context,world)
-	part(world,"Trail",Vector3.new(0,.03,-4.2),Vector3.new(9,.07,55),"A18669",{Material=Enum.Material.Ground,CanCollide=false,CanQuery=false})
+	part(world,"Trail",Vector3.new(0,.03,-4.2),Vector3.new(10.8,.07,55),"A2937C",{Material=Enum.Material.Cobblestone,CanCollide=false,CanQuery=false})
 	local spawn = new("SpawnLocation", "StartSpawn", workspace, {
 		Anchored = true, Neutral = true, Duration = 0, Material = Enum.Material.SmoothPlastic,
 		Size = Vector3.new(7,.2,6), CFrame = CFrame.new(0,.12,17), Transparency = 1,
@@ -207,13 +210,13 @@ local function buildWorld(model, config)
 		part(world,"MineCrate",CFrame.new(position[1],.95,position[2])*CFrame.Angles(0,.22,0),Vector3.new(1.8,1.9,2.1),"806142",{Material=Enum.Material.WoodPlanks})
 	end
 
-	local seller = booth(world,"Market",-10,"63705D")
+	local seller = booth(world,"Market",-10,"447B65")
 	sign(seller,"광물 매입","가방 속 자원 판매","E6D4A8")
 
-	local upgrades = booth(world,"Upgrades",10,"9A744D")
+	local upgrades = booth(world,"Upgrades",10,"A36A45")
 	sign(upgrades,"장비점","곡괭이 · 가방 강화","F5D59F")
 
-	local earnedAura = booth(world,"TokenShop",-24,"7C624E")
+	local earnedAura = booth(world,"TokenShop",-24,"5F6280")
 	sign(earnedAura,"작업 토큰 상점","골드 오라 · 160토큰","F5D59F")
 	addPrompt(earnedAura,"EarnAura","토큰으로 구매","골드 오라")
 	local pass=part(world,"Supporter",Vector3.new(27,1.2,15),Vector3.new(3.2,2.4,2.8),"C19B65",{
@@ -222,12 +225,9 @@ local function buildWorld(model, config)
 	sign(pass,"골드 오라","로벅스 게임 패스","F5D59F").Enabled=false
 	addPrompt(pass,"Supporter","로벅스로 구매","골드 오라").Enabled=false
 
-	local ctx={
-		new=new,part=part,sign=sign,prompt=addPrompt,Vector3=Vector3,CFrame=CFrame,Enum=Enum,color=color,dig=dig,layout=layout,
-	}
-	require("./src/IndustryWorld")(ctx,world,config)
-	require("./src/ShaftWorld")(ctx,world)
-	require("./src/SocialWorld")(ctx,world)
+	require("./src/IndustryWorld")(context,world,config)
+	require("./src/ShaftWorld")(context,world)
+	require("./src/SocialWorld")(context,world)
 end
 
 local function buildHud(model, config)
@@ -342,6 +342,7 @@ new("ModuleScript", "MineGuide", folder, {Source = fs.readFile(source .. "MineGu
 new("ModuleScript", "PlotLayout", folder, {Source = fs.readFile(source .. "PlotLayout.luau")})
 new("ModuleScript", "MineWorks", folder, {Source = fs.readFile(source .. "MineWorks.luau")})
 new("ModuleScript", "DigLayout", folder, {Source = fs.readFile(source .. "DigLayout.luau")})
+new("ModuleScript", "CrystalArt", folder, {Source = fs.readFile(source .. "CrystalArt.luau")})
 new("ModuleScript", "DigTerrain", folder, {Source = fs.readFile(source .. "DigTerrain.luau")})
 new("ModuleScript", "Rules", folder, {Source = fs.readFile(source .. "Rules.luau")})
 new("Script", "Server", folder, {Source = fs.readFile(source .. "Server.luau")})

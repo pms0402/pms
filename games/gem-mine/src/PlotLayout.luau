@@ -5,7 +5,7 @@ Layout.startZ = 97
 Layout.radius = 44
 Layout.plazaRadius = 56
 
-local roofColors = {"567569", "8C7058", "607879", "978765", "776A7C"}
+local roofColors = {"3C7971", "A7734F", "4B728F", "98915A", "776A93"}
 
 function Layout.slot(index)
 	-- The approach road is north of the plaza, between slots 3 and 4.

@@ -48,9 +48,11 @@ local function build(ctx, world)
 			local tall=(index*7%11)+8
 			local cx=side*(42+(index%3)*2.9)
 			stone("CliffShoulder",cx,tall*.38-2,z,12.5,tall,13.8,side*(15-index*8),side*(index%3-1)*7,
-				index%3==0 and "758279" or "67716A",true)
-			stone("CliffStratum",cx+side*7,tall*.54,z-3,13,tall*.57,15,side*(index*9),8,"879181",true)
-			facet("BrokenCliffCrown",cx+side*6.7,tall*.84,z-3,12.7,tall*.53,14,side*(index*9),"81917F")
+				index%3==0 and "788584" or "657674",true)
+			stone("CliffStratum",cx+side*7,tall*.54,z-3,13,tall*.57,15,side*(index*9),8,"929888",true)
+			facet("BrokenCliffCrown",cx+side*6.7,tall*.84,z-3,12.7,tall*.53,14,side*(index*9),"778976")
+			facet("SkarnTalus",side*(36+index%3*2),.8,z+3,4.7,2.5+index%3,7.3,side*(70+index*14),"6D7D76")
+			facet("TalusBreak",side*(37.3+index%3*2),1.8,z+1.8,3.3,3.4,5.2,side*(118-index*5),"87938A")
 			pine(side*(51+(index%3)*4.1),z+3,tall*.43,1+index%4*.16,"735742",{"3F6250","4D7459","5E8060"})
 		end
 	end
@@ -60,7 +62,8 @@ local function build(ctx, world)
 		local x=(i-6.5)*9.5
 		local high=8+(i*7)%16
 		stone("NorthernRidge",x,high*.38,-101-i%3*5,16,high,14,19*i,5,"667871",true)
-		facet("RidgeCap",x+4,high*.73,-111-i%2*3,15,high*.63,13,-15*i,"869181")
+		facet("RidgeCap",x+4,high*.73,-111-i%2*3,15,high*.63,13,-15*i,"8C9687")
+		facet("QuarryFace",x+(i%3-1)*2.7,high*.17,-94-i%2*3,10.5,high*.48,8.7,137.5*i,"7D8B85")
 		if i%3~=0 then
 			pine(x,-99+((i%2)*5),high*.5,.87+i%4*.11,"785D45",{"456755","547D60","6E926B"})
 		end

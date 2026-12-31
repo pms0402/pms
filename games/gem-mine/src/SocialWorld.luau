@@ -17,9 +17,11 @@ local function build(ctx, world)
 		})
 	end
 
-	cylinder(commons,"CircularPlaza",0,-.93,center,layout.plazaRadius*2,2.03,"777B68",Enum.Material.Cobblestone,true)
-	cylinder(ring,"SunkenCourt",0,.122,center,55,.09,"646F60",Enum.Material.Cobblestone,false)
-	cylinder(ring,"GovernorDais",0,.229,center,18,.19,"B0A184",Enum.Material.Slate,false)
+	cylinder(commons,"PlazaFoundation",0,-4.4,center,(layout.plazaRadius-.4)*2,7,"4D5550",Enum.Material.Slate,true)
+	cylinder(commons,"CircularPlaza",0,-.93,center,layout.plazaRadius*2,2.03,"65785F",Enum.Material.Grass,true)
+	cylinder(ring,"SunkenCourt",0,.122,center,55,.09,"677E78",Enum.Material.Cobblestone,false)
+	cylinder(ring,"DaisEdge",0,.196,center,19.32,.13,"B98C59",Enum.Material.Metal,false)
+	cylinder(ring,"GovernorDais",0,.249,center,18,.19,"4A6364",Enum.Material.Slate,false)
 
 	local ledge=layout.plazaRadius-2
 	for index=1,24 do
@@ -27,7 +29,7 @@ local function build(ctx, world)
 		local x,z=math.sin(angle)*ledge,center+math.cos(angle)*ledge
 		if math.abs(x)>7 then
 			local cf=C.lookAt(V.new(x,.42,z),V.new(0,.42,center))
-			trim(ring,"OuterCurb",cf,V.new(11.7,.56,1.3),"A69877",Enum.Material.Slate,true)
+			trim(ring,"OuterCurb",cf,V.new(11.7,.56,1.3),"758477",Enum.Material.Slate,true)
 		end
 	end
 	for index=1,layout.capacity do
@@ -35,11 +37,29 @@ local function build(ctx, world)
 		local radial=V.new(x,0,z-center).Unit
 		local foot=V.new(0,.22,center)+radial*27.65
 		local facing=C.lookAt(foot,V.new(0,.22,center))
-		trim(ring,"SpokePaving",facing,V.new(3.25,.08,23.3),"A79E82",Enum.Material.Cobblestone,false)
-		local light=part(ring,"TrailMarker",facing*C.new(1.75,.24,5.8),V.new(.22,.39,.62),"E8BE79",{
+		trim(ring,"SpokePaving",facing,V.new(4.85,.08,23.3),"9B9A85",Enum.Material.Cobblestone,false)
+		for _, side in {-1,1} do
+			trim(ring,"SpokeBorder",facing*C.new(side*2.57,-.037,0),V.new(.32,.2,23.3),"4D665C",Enum.Material.Slate,false)
+		end
+		local light=part(ring,"TrailMarker",facing*C.new(2.65,.24,5.8),V.new(.22,.39,.62),"E8BE79",{
 			Material=Enum.Material.Neon,CanCollide=false,CanQuery=false,CanTouch=false,
 		})
 		light.CastShadow=false
+	end
+	-- The north gap stays open to the quarry road.
+	for _, gap in {1,2,4,5} do
+		local angle=(gap-.5)*2*math.pi/layout.capacity
+		local x,z=math.sin(angle)*34,center+math.cos(angle)*34
+		local patch=C.lookAt(V.new(x,.18,z),V.new(0,.18,center))
+		trim(ring,"PlanterBed",patch,V.new(8.6,.32,4.65),"53665D",Enum.Material.Slate,false)
+		trim(ring,"PlanterSoil",patch*C.new(0,.2,0),V.new(7.9,.17,3.94),"455649",Enum.Material.Ground,false)
+		for _, dx in {-2.6,-1.25,1.2,2.6} do
+			local size=1.82-math.abs(dx)*.19
+			part(ring,"Shrub",patch*C.new(dx,.56,.19),V.new(size,.86,size*.86),"657E59",{
+				Shape=Enum.PartType.Ball,Material=Enum.Material.Grass,CanCollide=false,CanQuery=false,
+			})
+		end
+		ctx.crystal.cluster(ctx,ring,"PlazaJade",patch*C.new(0,.28,.15),1,1.62,false)
 	end
 
 	trim(commons,"QuarryCauseway",C.new(0,.17,53),V.new(8.9,.26,49),"A79E82",Enum.Material.Cobblestone,true)
@@ -49,7 +69,7 @@ local function build(ctx, world)
 
 	for _, x in {-3.8,3.8} do
 		trim(ring,"LiftPylonFoot",C.new(x,.46,center-1.2),V.new(1.6,.82,1.85),"6E7469",Enum.Material.Slate,true)
-		trim(ring,"LiftPylon",C.new(x,3.95,center-1.2),V.new(.78,7,1.05),"3C5250",Enum.Material.Metal,true)
+		trim(ring,"LiftPylon",C.new(x,3.95,center-1.2),V.new(.91,7,1.18),"28454B",Enum.Material.Metal,true)
 		trim(ring,"LiftRivetStrip",C.new(x,3.9,center-.63),V.new(.23,6.35,.11),"AAB5A4",Enum.Material.Metal,false)
 		for _, height in {1.55,6.4} do
 			trim(ring,"LiftBrace",C.new(x,height,center-1.2),V.new(1.16,.24,1.29),"C29D62",Enum.Material.Metal,false)
@@ -62,11 +82,12 @@ local function build(ctx, world)
 			Shape=Enum.PartType.Cylinder,Material=Enum.Material.Metal,CanCollide=false,CanQuery=false,
 		})
 		new("PointLight","MechanismLight",pulley,{Range=12,Brightness=.46,Color=ctx.color("FFD3A0")})
+		trim(ring,"LiftHangingCable",C.new(x,3.9,center-.19),V.new(.12,4.9,.12),"1F3539",Enum.Material.Metal,false)
 	end
 	local lift=part(ring,"CommonsLift",V.new(0,1.58,center+1.65),V.new(3.25,2.45,1.08),"576B60",{
 		Material=Enum.Material.Metal,
 	})
-	trim(ring,"LiftControlFace",C.new(0,2,center+2.22),V.new(1.45,.67,.1),"B7D2A8",Enum.Material.Neon,false)
+	trim(ring,"LiftControlFace",C.new(0,2,center+2.22),V.new(1.45,.67,.1),"97E4BF",Enum.Material.Neon,false)
 	trim(ring,"LiftLanding",C.new(0,.35,center-.37),V.new(6.45,.23,3.3),"85877B",Enum.Material.DiamondPlate,true)
 	local guide=sign(lift,"공용 갱도","광산 입구로 바로 이동","EDC786")
 	guide.StudsOffsetWorldSpace=V.new(0,3.8,0)
