@@ -35,6 +35,12 @@ for tier = 1, 3 do
 end
 assert(math.abs(industry.Floor3.Arrival.CFrame.Position.Y - industry.Floor2.Arrival.CFrame.Position.Y + 180) < .1)
 assert(industry.Workshop.Interact:GetAttribute("Action") == "Workshop")
+local line = industry.OreLine
+for _, branch in {"Sale","Forge","Reserve"} do
+	assert(line.Waypoints[branch].Transparency == 1 and line.Indicators[branch].Material == roblox.Enum.Material.Neon)
+end
+assert(line.Roller.Shape == roblox.Enum.PartType.Cylinder and not line.Roller.CanCollide)
+assert(industry.Furnace.ProgressPane.ProgressPanel.Fill.Size.X.Scale == 0)
 
 local profile = rules.newProfile()
 local swing = {damage = {}}
@@ -55,6 +61,7 @@ assert(profile.coins == "0" and rules.miningPower(profile) == 3)
 for _ = 1, 8 do haul(profile, 1, 3, false) end
 assert(profile.bag == 8)
 assert(works.smelt(profile, config, 1):find("제련 시작"))
+assert(works.snapshot(profile,config).jobTier==1)
 assert(profile.bag == 0 and profile.value == "0")
 assert(works.smelt(profile, config, 1):find("제련 중"))
 works.advance(profile, config, 100, false)
@@ -63,6 +70,7 @@ assert(profile.works.parts[1] == 0)
 assert(works.craftDrill(profile, config, 1):find("2개 더"))
 works.advance(profile, config, 124, false)
 assert(profile.works.parts[1] == 2)
+assert(not works.snapshot(profile,config).jobTier)
 assert(works.socket(profile, config, 1, rules.capacity(profile)):find("제작하세요"))
 assert(not profile.works.floors[1].drill and profile.works.parts[1] == 2)
 assert(works.craftDrill(profile, config, 1):find("제작 완료"))

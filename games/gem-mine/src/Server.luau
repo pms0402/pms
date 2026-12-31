@@ -121,6 +121,7 @@ local function syncIndustry(player, profile)
 	state.saleValue = Rebirth.sales(profile, profile.value)
 	state.level = profile.level
 	player:SetAttribute("MineWorks", HttpService:JSONEncode(state))
+	plots:updateStock(player, state.floors[1])
 	local objective, detail = Guide.next(Config, profile, state)
 	player:SetAttribute("MineObjective", objective)
 	player:SetAttribute("MineObjectiveDetail", detail)

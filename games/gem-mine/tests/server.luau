@@ -40,7 +40,7 @@ local guide=load(scripts.MineGuide,{script={Parent={Money=money}},require=passTh
 local plotLayout=load(scripts.PlotLayout)
 local plotModule=load(scripts.Plots, {
 	script={Parent={PlotLayout=plotLayout}},require=passThrough,
-	Vector3=roblox.Vector3,CFrame=roblox.CFrame,Color3=roblox.Color3,
+	Color3=roblox.Color3,UDim2=roblox.UDim2,
 })
 local mineRemote = {OnServerEvent=signal()}
 local rebirthPayload
@@ -209,6 +209,7 @@ assert(attrs.PlotSlot==1 and idleAttrs.PlotSlot==2 and root.Position~=idleRoot.P
 assert(commons.Plots.Plot1:GetAttribute("OwnerUserId")==1 and commons.Plots.Plot2:GetAttribute("OwnerUserId")==2)
 assert(idleAttrs.Status:find("오프라인 생산"))
 assert(json:JSONDecode(idleAttrs.MineWorks).floors[1].chest == 24)
+assert(commons.Plots.Plot2.StockMeter.Stock.Count.Text=="24 / 24")
 assert(not json:JSONDecode(idleAttrs.MineWorks).floors[1].crafted)
 local third, _, thirdAttrs = player(4)
 local fourth, _, fourthAttrs = player(5)

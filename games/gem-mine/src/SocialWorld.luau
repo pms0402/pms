@@ -143,18 +143,46 @@ local function build(ctx, world)
 	trim(template,"GatePlate",C.new(-3.8,2.12,-1.1),V.new(1.88,.18,1.69),"A89365",Enum.Material.Metal,false)
 	trim(template,"GateBeacon",C.new(-3.8,2.27,-1.1),V.new(.37,.2,.33),"CAE5A6",Enum.Material.Neon,false)
 	prompt(gate,"PlotMine","공용 갱도로","이동")
-	trim(template,"OreChest",C.new(4.75,.92,2.35),V.new(1.52,1.03,1.45),"9D7852",Enum.Material.WoodPlanks,true)
+	trim(template,"OreChest",C.new(4.75,.92,2.35),V.new(1.52,1.03,1.45),"49676C",Enum.Material.Metal,true)
 	for _, x in {4.28,5.24} do
-		trim(template,"ChestIron",C.new(x,1.45,2.35),V.new(.13,.05,1.48),"67716B",Enum.Material.Metal,false)
+		trim(template,"ChestIron",C.new(x,1.45,2.35),V.new(.13,.05,1.48),"B88959",Enum.Material.Metal,false)
 	end
+	local meter=trim(template,"StockMeter",C.new(4.75,1.34,1.58),V.new(1.53,.36,.16),"243A3E",Enum.Material.Metal,false)
+	local display=new("SurfaceGui","Stock",meter,{
+		Face=Enum.NormalId.Front,SizingMode=Enum.SurfaceGuiSizingMode.FixedSize,
+		CanvasSize=ctx.Vector2.new(165,42),LightInfluence=0,MaxDistance=22,
+	})
+	new("Frame","Fill",display,{
+		Size=ctx.UDim2.fromScale(0,1),BackgroundColor3=ctx.color("3A8166"),BorderSizePixel=0,
+	})
+	new("TextLabel","Count",display,{
+		Size=ctx.UDim2.fromScale(1,1),BackgroundTransparency=1,Text="드릴 상자",TextSize=24,
+		TextColor3=ctx.color("F2F6EE"),ZIndex=2,
+		FontFace=ctx.Font.new("rbxasset://fonts/families/BuilderSans.json",Enum.FontWeight.Bold,Enum.FontStyle.Normal),
+	})
 	local drill=new("Folder","DrillParts",template)
-	for _, pieces in {
-		{"LeftStand",1.26,1.83,.38,2.22,"52665D"},
-		{"RightStand",3.91,1.83,.38,2.22,"52665D"},
-		{"DrillBeam",2.55,3.04,3.2,.45,"CEA773"},
-		{"DrillBit",2.55,2,.83,1.44,"D2D2BA"},
-	} do
-		trim(drill,pieces[1],C.new(pieces[2],pieces[3],-1.12),V.new(pieces[4],pieces[5],.78),pieces[6],Enum.Material.Metal,false).Transparency=1
+	local function machine(name, pose, size, hex, shape)
+		return part(drill,name,pose,size,hex,{
+			Shape=shape or Enum.PartType.Block,Material=Enum.Material.Metal,Transparency=1,
+			CanCollide=false,CanQuery=false,CanTouch=false,
+		})
+	end
+	for _, x in {1.19,3.91} do
+		machine("CastFoot",C.new(x,1.06,-1.12),V.new(.9,.34,1.65),"344B50")
+		machine("DrillFrame",C.new(x,2,-1.12),V.new(.47,2.05,1.22),"496A70")
+		machine("CopperShoe",C.new(x,2.9,-1.12),V.new(.65,.32,1.42),"B78459")
+	end
+	machine("DrillBeam",C.new(2.55,3.17,-1.12),V.new(3.4,.46,1.44),"3C5B64")
+	machine("MotorHousing",C.new(2.55,3.52,-1.12),V.new(1.45,.38,1.23),"BA875A")
+	machine("Coupler",C.new(2.55,2.78,-1.12)*C.Angles(0,0,math.pi*.5),V.new(.52,1.12,1.12),"3F7C6B",Enum.PartType.Cylinder)
+	machine("DrillBit",C.new(2.55,2,-1.12),V.new(.78,1.29,.81),"C1C9BB")
+	local head=V.new(3.2,1.65,-.34)
+	local bin=V.new(4.68,1.51,1.83)
+	local chute=C.lookAt((head+bin)*.5,bin)
+	local length=(bin-head).Magnitude
+	machine("OreChute",chute,V.new(.92,.16,length),"526D71")
+	for _, side in {-1,1} do
+		machine("ChuteRail",chute*C.new(side*.46,.19,0),V.new(.15,.32,length),"9B7356")
 	end
 	require("./TrainingWorld")(ctx,template)
 

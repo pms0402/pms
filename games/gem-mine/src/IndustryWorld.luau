@@ -146,28 +146,7 @@ local function build(ctx, world, config)
 	local workshop = part(industry, "Workshop", V.new(-11,1.7,-13), V.new(6.5,3.4,4.7), "665149", {Material = Enum.Material.Brick})
 	sign(workshop,"제련소","광석 제련 · 드릴 제작","FAC68C")
 	prompt(workshop,"Workshop","작업대 열기","제련소")
-	local function forgeDetail(name, pose, size, hex, material)
-		return part(industry,name,pose,size,hex,{Material=material or Enum.Material.Metal,CanCollide=false,CanQuery=false})
-	end
-	forgeDetail("FurnaceCollar",V.new(-11,1.55,-10.58),V.new(3.79,1.89,.37),"303F43")
-	local ember = forgeDetail("ForgeGlow",V.new(-11,1.53,-10.36),V.new(2.77,1.18,.07),"FF9B52",Enum.Material.Neon)
-	new("PointLight","ForgeLight",ember,{Range=14,Brightness=1.2,Color=ctx.color("FF9B52")})
-	for _, x in {-11.86,-11.29,-10.71,-10.14} do
-		forgeDetail("Grate",V.new(x,1.53,-10.31),V.new(.12,1.22,.15),"433731")
-	end
-	forgeDetail("FurnaceCap", V.new(-11,3.59,-13), V.new(7,.66,4.9), "31494F")
-	forgeDetail("Chimney",V.new(-12.65,5.04,-14),V.new(1.24,3.4,1.24),"374A4D")
-	forgeDetail("ChimneyHood",V.new(-12.65,6.55,-14),V.new(1.68,.31,1.62),"AE784C")
-	for _, route in {
-		{C.new(10,-.02,-4),V.new(12,.16,1.2),"6C6561"},
-		{C.new(13,.02,-1.5)*C.Angles(0,.7,0),V.new(6,.16,1.15),"AE875A"},
-		{C.new(13,.02,-6)*C.Angles(0,-.7,0),V.new(6,.16,1.15),"847558"},
-	} do
-		part(industry,"SortTrack",route[1],route[2],route[3],{Material=Enum.Material.Metal,CanCollide=false,CanQuery=false})
-	end
-	part(industry,"Divider",V.new(11,.5,-4),V.new(.18,.55,2.1),"DFBF82",{
-		CanCollide=false,CanQuery=false,Transparency=1,Material=Enum.Material.Metal,
-	})
+	require("./FactoryWorld")(ctx,industry,workshop)
 end
 
 return build

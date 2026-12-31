@@ -409,6 +409,7 @@ function Works.snapshot(profile, config)
 	local data = {owned = state.owned, parts = state.parts, power = state.power, floors = {}}
 	if state.job then
 		data.job = state.job.left
+		data.jobTier = state.job.tier
 	end
 	for tier, floor in ipairs(state.floors) do
 		data.floors[tier] = {

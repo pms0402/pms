@@ -54,6 +54,16 @@ function Plots:update(player, hasDrill)
 	end
 end
 
+function Plots:updateStock(player, floor)
+	local site = self:site(player)
+	if not site then return end
+	local display = site.StockMeter.Stock
+	local ratio = floor and floor.drill and floor.chest / floor.cap or 0
+	display.Count.Text = floor and floor.drill and ("%d / %d"):format(floor.chest,floor.cap) or "드릴 상자"
+	display.Fill.Size = UDim2.fromScale(ratio,1)
+	display.Fill.BackgroundColor3 = Color3.fromHex(ratio >= 1 and "9C5A31" or "3A8166")
+end
+
 function Plots:updateEquipment(player, key, level, xp, price)
 	local site = self:site(player)
 	if not site then return end
@@ -81,6 +91,7 @@ function Plots:release(player)
 		return
 	end
 	self:update(player, false)
+	self:updateStock(player)
 	self:updateEquipment(player, "Treadmill", 0, 0, "60")
 	self:updateEquipment(player, "SquatRack", 0, 0, "75")
 	self.occupied[plot.index] = nil

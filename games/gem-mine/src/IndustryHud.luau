@@ -3,6 +3,7 @@ local Replicated = game:GetService("ReplicatedStorage")
 local HttpService = game:GetService("HttpService")
 local RunService = game:GetService("RunService")
 local UserInput = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
 
 local player = Players.LocalPlayer
 local industry = workspace:WaitForChild("GrindWorld"):WaitForChild("MineIndustry")
@@ -156,6 +157,32 @@ local state
 local floors = {}
 local colors = {Color3.fromRGB(125,235,175), Color3.fromRGB(181,147,255), Color3.fromRGB(247,170,89)}
 local visuals = create("Folder", "LocalCargo", industry)
+local line = industry:WaitForChild("OreLine")
+local furnace = industry:WaitForChild("Furnace")
+local indicators = line.Indicators
+local gateArm = line.GateArm
+local restGate = gateArm.CFrame
+local progressFill = furnace.ProgressPane.ProgressPanel.Fill
+local heat = furnace.Crucible.Heat
+local furnaceFraction = 0
+local progressTween
+local paths = {}
+for _, destination in {"Sale","Forge","Reserve"} do
+	local markers = line.Waypoints
+	local junction = markers.Junction.Position
+	local finish = markers[destination].Position
+	local positions = {markers.Intake.Position,markers.RampEnd.Position,junction,finish}
+	local lengths,total = {},0
+	for index=1,#positions-1 do
+		local length=(positions[index+1]-positions[index]).Magnitude
+		lengths[index]=length
+		total+=length
+	end
+	paths[destination] = {
+		positions=positions,lengths=lengths,total=total,
+		steer=CFrame.lookAt(restGate.Position,restGate.Position+(finish-junction))*CFrame.Angles(0,math.pi*.5,0),
+	}
+end
 local activeCargo = {}
 local ownPlot, personalBit, bitStart
 local plotModels = workspace:WaitForChild("GrindWorld"):WaitForChild("MiningCommons"):WaitForChild("Plots")
@@ -175,13 +202,15 @@ for tier = 1, 3 do
 	floors[tier] = {floor = floor, machine = machine, bit = machine.Bit, origin = machine.Bit.CFrame}
 end
 
-local function cargo(tier, rare, sentToForge)
+local function cargo(tier, destination, rare, delay)
 	if #activeCargo >= 22 then return end
-	local chunk = create("Part", "OreInTransit", visuals, {
-		Size = Vector3.new(.55,.55,.55), Anchored = true, CanCollide = false, CanTouch = false, CanQuery = false,
-		Color = rare and gold or colors[tier], Material = Enum.Material.Neon,
+	local path = paths[destination]
+	local chunk = create("WedgePart", "OreInTransit", visuals, {
+		CFrame = CFrame.new(path.positions[1]), Size = Vector3.new(.64,.48,.72),
+		Anchored = true, CanCollide = false, CanTouch = false, CanQuery = false,
+		Color = rare and gold or colors[tier], Material = Enum.Material.Slate,
 	})
-	table.insert(activeCargo, {part = chunk, started = os.clock(), rare = rare, forge = sentToForge})
+	table.insert(activeCargo, {part=chunk,started=os.clock()+delay,path=path,destination=destination})
 end
 
 local function showStatus()
@@ -206,11 +235,24 @@ local function refresh()
 	end
 	scan.Visible = updated.owned.Scanner
 	wallet.Text = ("%s코인  ·  코어 %d  ·  렌즈 %d  ·  합금 %d"):format(updated.coins, table.unpack(updated.parts))
-	industry.Divider.Transparency = updated.owned.Sorter and 0 or 1
+	gateArm.Transparency = updated.owned.Sorter and 0 or 1
+	local jobTier=updated.jobTier
+	local fraction=jobTier and math.clamp(1-updated.job/config.floors[jobTier].seconds,0,1) or 0
+	if furnaceFraction~=fraction then
+		if progressTween then progressTween:Cancel() end
+		progressTween=TweenService:Create(progressFill,TweenInfo.new(.3,Enum.EasingStyle.Linear),{
+			Size=UDim2.fromScale(fraction,1),
+		})
+		progressTween:Play()
+		furnaceFraction=fraction
+	end
+	furnace.Crucible.Material=jobTier and Enum.Material.Neon or Enum.Material.Metal
+	furnace.Crucible.Color=jobTier and gold or Color3.fromRGB(117,65,42)
+	heat.Brightness=jobTier and 1.27 or .13
 	for tier, recipe in ipairs(config.floors) do
 		local data = updated.floors[tier]
 		ovens[tier].Text = ("원광 %d/%d · %d개 · %d초"):format(data.available, recipe.input, recipe.output, recipe.seconds)
-		if updated.job then
+		if jobTier == tier then
 			ovens[tier].Text ..= " · 제련로 " .. updated.job .. "초"
 		end
 		local drill = drillRows[tier]
@@ -238,8 +280,14 @@ local function refresh()
 		end
 		if state and floorIndex == 1 and updated.owned.Cart then
 			local before = state.floors[tier]
-			if data.movedRegular > before.movedRegular then cargo(tier,false,data.route == "Forge") end
-			if data.movedRare > before.movedRare then cargo(tier,updated.owned.Sorter,false) end
+			local wasSorting = state.owned.Sorter
+			local regularDestination = wasSorting and before.route == "Forge" and "Forge" or "Sale"
+			for i=1,math.min(data.movedRegular-before.movedRegular,4) do
+				cargo(tier,regularDestination,false,(i-1)*.19)
+			end
+			for i=1,math.min(data.movedRare-before.movedRare,3) do
+				cargo(tier,wasSorting and "Reserve" or "Sale",true,.12+(i-1)*.23)
+			end
 		end
 	end
 	for key, button in pairs(buyButtons) do
@@ -258,7 +306,7 @@ for _, attr in {"MineWorks","MineFloor","PlotSlot"} do
 end
 refresh()
 
-RunService.RenderStepped:Connect(function()
+RunService.RenderStepped:Connect(function(dt)
 	if not state then return end
 	local now = os.clock()
 	local tier = player:GetAttribute("MineFloor") or 1
@@ -266,28 +314,39 @@ RunService.RenderStepped:Connect(function()
 	local data = state.floors[tier]
 	if data.drill and data.chest < data.cap then
 		floor.bit.CFrame = floor.origin * CFrame.Angles(0, now * 4, 0) + Vector3.new(0, math.sin(now * 9) * .28, 0)
+	elseif floor.bit.CFrame ~= floor.origin then
+		floor.bit.CFrame = floor.origin
 	end
 	local surface = state.floors[1]
 	if personalBit and surface.drill and surface.chest < surface.cap then
 		personalBit.CFrame = bitStart * CFrame.Angles(0,now*4,0) + Vector3.new(0,math.sin(now*9)*.22,0)
+	elseif personalBit and personalBit.CFrame ~= bitStart then
+		personalBit.CFrame = bitStart
 	end
+	local branch, gatePose
 	for index = #activeCargo, 1, -1 do
 		local ore = activeCargo[index]
-		local progress = (now - ore.started) / 2.0
-		if progress >= 1 then
+		local distance = (now-ore.started)*(state.owned.Hoist and 16 or 11)
+		if distance >= ore.path.total then
 			ore.part:Destroy()
 			table.remove(activeCargo,index)
-		else
-			local start = Vector3.new(4, .47, -4)
-			local split = Vector3.new(11, .47, -4)
-			local sink = Vector3.new(15, .47, ore.rare and -.3 or ore.forge and -7.5 or -4)
-			ore.part.Position = progress < .55 and start:Lerp(split, progress/.55) or split:Lerp(sink,(progress-.55)/.45)
-			if ore.rare and progress > .48 and progress < .72 then
-				industry.Divider.CFrame = CFrame.new(11,.5,-4) * CFrame.Angles(0, .95, 0)
+		elseif distance >= 0 then
+			for leg, length in ipairs(ore.path.lengths) do
+				if distance < length then
+					local ratio=distance/length
+					local p=ore.path.positions
+					ore.part.CFrame=CFrame.new(p[leg]:Lerp(p[leg+1],ratio))*CFrame.Angles(.18,now*3.3+index,.32)
+					if leg == 3 or (leg == 2 and ratio > .72) then
+						branch,gatePose=ore.destination,ore.path.steer
+					end
+					break
+				end
+				distance-=length
 			end
 		end
 	end
-	if #activeCargo == 0 and state.owned.Sorter then
-		industry.Divider.CFrame = CFrame.new(11,.5,-4)
+	if state.owned.Sorter then gateArm.CFrame=gateArm.CFrame:Lerp(gatePose or restGate,1-math.exp(-dt*15)) end
+	for destination in pairs(paths) do
+		indicators[destination].Transparency=branch==destination and 0 or .58
 	end
 end)
